@@ -29,10 +29,13 @@ FinSight/
 │   └── .env                 # Local environment config (API URL)
 │
 ├── backend/                 # Python FastAPI backend
+│   ├── alembic/             # Database migration environment & versions
 │   ├── app/
 │   │   ├── __init__.py
-│   │   └── main.py          # FastAPI application with CORS and /api/health
+│   │   ├── database.py      # SQLAlchemy engine, session, and connection check
+│   │   └── main.py          # FastAPI application with CORS and health endpoints
 │   ├── .venv/               # Python virtual environment
+│   ├── alembic.ini          # Alembic migration configuration
 │   ├── requirements.txt     # Python backend dependencies
 │   └── .env.example         # Template for backend environment variables
 │
@@ -116,6 +119,36 @@ When testing on a real phone via the **Expo Go** app:
   cd mobile
   npx.cmd tsc --noEmit
   ```
+
+---
+
+## 🗄 Database Migrations (Alembic)
+
+Database schema migrations are managed via **Alembic** and integrated with SQLAlchemy `Base.metadata` and `backend/.env`.
+
+To manage migrations, open a PowerShell terminal in `backend/`:
+
+```powershell
+cd backend
+.\.venv\Scripts\Activate.ps1
+
+# Check current migration revision applied to database
+alembic current
+
+# Show available migration heads
+alembic heads
+
+# Create a new migration revision based on SQLAlchemy models (autogenerate)
+alembic revision --autogenerate -m "migration_description"
+
+# Apply all pending migrations to the database
+alembic upgrade head
+
+# Roll back the latest migration revision
+alembic downgrade -1
+```
+
+> **Security Note:** Alembic dynamically loads database configuration from `app.database`, utilizing `backend/.env` at runtime. Database credentials are never stored in `alembic.ini` or migration scripts.
 
 ---
 
