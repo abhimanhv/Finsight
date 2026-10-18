@@ -10,6 +10,7 @@ if str(backend_dir) not in sys.path:
     sys.path.insert(0, str(backend_dir))
 
 from app.database import Base, create_db_engine, get_database_url
+import app.models  # noqa: F401 — must import so all models register with Base.metadata
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
