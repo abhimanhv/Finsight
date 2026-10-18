@@ -131,9 +131,9 @@ class User(Base):
     __tablename__ = "users"
 
     id: Mapped[str] = mapped_column(
-        UUID(as_uuid=False),
-        primary_key=True,
-        server_default=text("gen_random_uuid()"),
+    UUID(as_uuid=False),
+    primary_key=True,
+    server_default=text("gen_random_uuid()"),
     )
     email: Mapped[str] = mapped_column(
         String(254),
@@ -210,7 +210,7 @@ class Account(Base):
     __tablename__ = "accounts"
 
     id: Mapped[str] = mapped_column(
-        UUID(as_uuid=False), primary_key=True, server_default="gen_random_uuid()"
+        UUID(as_uuid=False), primary_key=True, server_default=text("gen_random_uuid()")
     )
     user_id: Mapped[str] = mapped_column(
         UUID(as_uuid=False),
@@ -283,7 +283,7 @@ class Category(Base):
     __tablename__ = "categories"
 
     id: Mapped[str] = mapped_column(
-        UUID(as_uuid=False), primary_key=True, server_default="gen_random_uuid()"
+        UUID(as_uuid=False), primary_key=True, server_default=text("gen_random_uuid()")
     )
     user_id: Mapped[str] = mapped_column(
         UUID(as_uuid=False),
@@ -373,7 +373,7 @@ class Transaction(Base):
     __tablename__ = "transactions"
 
     id: Mapped[str] = mapped_column(
-        UUID(as_uuid=False), primary_key=True, server_default="gen_random_uuid()"
+        UUID(as_uuid=False), primary_key=True, server_default=text("gen_random_uuid()")
     )
     user_id: Mapped[str] = mapped_column(
         UUID(as_uuid=False),
@@ -547,7 +547,7 @@ class LedgerEntry(Base):
     __tablename__ = "ledger_entries"
 
     id: Mapped[str] = mapped_column(
-        UUID(as_uuid=False), primary_key=True, server_default="gen_random_uuid()"
+        UUID(as_uuid=False), primary_key=True, server_default=text("gen_random_uuid()")
     )
     transaction_id: Mapped[str] = mapped_column(
         UUID(as_uuid=False),
@@ -594,3 +594,4 @@ class LedgerEntry(Base):
             f"<LedgerEntry id={self.id!r} account_id={self.account_id!r} "
             f"direction={self.direction.value!r} amount_paise={self.amount_paise!r}>"
         )
+
