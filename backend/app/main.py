@@ -1,5 +1,8 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+
+from app.database import check_db_connection
 
 app = FastAPI(
     title="FinSight API",
@@ -24,6 +27,28 @@ def health_check():
         "status": "ok",
         "service": "FinSight API",
     }
+
+
+@app.get("/api/health/database")
+def database_health_check():
+    """
+    Database connectivity check endpoint.
+    Returns 200 OK when database is reachable, or 503 Service Unavailable when unreachable.
+    Does not expose credentials or connection details.
+    """
+    is_connected = check_db_connection()
+    if is_connected:
+        return {
+            "status": "ok",
+            "database": "connected",
+        }
+    return JSONResponse(
+        status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+        content={
+            "status": "unhealthy",
+            "database": "disconnected",
+        },
+    )
 
 
 if __name__ == "__main__":
