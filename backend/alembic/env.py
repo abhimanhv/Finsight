@@ -16,6 +16,14 @@ import app.models  # noqa: F401 — must import so all models register with Base
 # access to the values within the .ini file in use.
 config = context.config
 
+
+def get_migration_database_url():
+    """Prefer an explicit Alembic URL over the application's default URL."""
+    url = config.get_main_option("sqlalchemy.url")
+    if url and url.strip():
+        return url
+    return get_database_url()
+
 # Interpret the config file for Python logging.
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
@@ -30,7 +38,7 @@ def run_migrations_offline() -> None:
     Configures the context with the URL constructed dynamically from
     app.database without requiring credentials in alembic.ini.
     """
-    url = get_database_url()
+    url = get_migration_database_url()
     context.configure(
         url=url,
         target_metadata=target_metadata,
@@ -48,7 +56,7 @@ def run_migrations_online() -> None:
     Creates an Engine using app.database.create_db_engine() which safely
     loads credentials from environment variables.
     """
-    connectable = create_db_engine()
+    connectable = create_db_engine(get_migration_database_url())
 
     with connectable.connect() as connection:
         context.configure(
