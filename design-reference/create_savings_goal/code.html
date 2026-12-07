@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><title>FinSight</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#0f131d;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary-fixed-variant": "#005137", "tertiary-container": "#00b982", "error": "#ffb4ab", "secondary-fixed": "#e0e0ff", "surface-tint": "#4edea3", "surface-variant": "#313540", "on-secondary": "#131e8c", "tertiary-fixed-dim": "#45dfa4", "secondary-fixed-dim": "#bdc2ff", "on-primary-container": "#00422b", "on-secondary-container": "#a8afff", "on-secondary-fixed": "#000767", "on-tertiary-container": "#00422c", "primary-container": "#10b981", "on-surface": "#dfe2f1", "inverse-surface": "#dfe2f1", "on-secondary-fixed-variant": "#2f3aa3", "on-error": "#690005", "inverse-on-surface": "#2c303b", "outline": "#86948a", "inverse-primary": "#006c49", "on-tertiary-fixed": "#002114", "on-tertiary": "#003825", "on-primary-fixed": "#002113", "error-container": "#93000a", "on-primary-fixed-variant": "#005236", "surface-container-high": "#262a35", "secondary": "#bdc2ff", "secondary-container": "#2f3aa3", "primary-fixed": "#6ffbbe", "primary-fixed-dim": "#4edea3", "outline-variant": "#3c4a42", "surface-container-low": "#171b26", "tertiary-fixed": "#68fcbf", "surface-bright": "#353944", "on-background": "#dfe2f1", "surface-container-lowest": "#0a0e18", "on-error-container": "#ffdad6", "surface-container": "#1c1f2a", "surface-container-highest": "#313540", "on-primary": "#003824", "surface": "#0f131d", "background": "#0f131d", "surface-dim": "#0f131d", "tertiary": "#45dfa4", "on-surface-variant": "#bbcabf", "primary": "#4edea3" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-md": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "space-xl": "2rem", "margin": "1rem", "gutter": "1rem", "space-lg": "1.5rem" }, "fontFamily": { "currency-display": ["Inter"], "body-lg": ["Inter"], "headline-lg": ["Inter"], "headline-xl": ["Inter"], "headline-sm": ["Inter"], "headline-md": ["Inter"], "label-md": ["Inter"], "label-caps": ["Inter"], "body-sm": ["Inter"], "label-sm": ["Inter"], "body-md": ["Inter"], "currency-body": ["Inter"], "currency-large": ["Inter"] }, "fontSize": { "currency-display": ["32px", {"lineHeight": "38px", "fontWeight": "700"}], "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}], "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}], "headline-xl": ["36px", {"lineHeight": "44px", "fontWeight": "700"}], "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}], "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}], "label-md": ["13px", {"lineHeight": "16px", "fontWeight": "600"}], "label-caps": ["10px", {"lineHeight": "12px", "fontWeight": "700"}], "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}], "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}], "currency-body": ["16px", {"lineHeight": "24px", "fontWeight": "600"}], "currency-large": ["24px", {"lineHeight": "32px", "fontWeight": "600"}] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 left-0 right-0 z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.18)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="FinSight Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1Ujole-qgznv5vtOoJhPFfIjSDl5aFDdb1L60zbP_FUsUwkxgQXFAO0Xz5cB0FdXzDK0d_hR5VgSkbELKskcom-kSGBEEK8j02FFE_9ff9Cjl5YxD9MWaNOju9_haiuvuOgO0jVHGwvtP_68PQGmCpOs4iNSbHFAF1qINgjPVAj-diF53O2oDrWij0LyUaA3G8NAWPCqO8JrkXW_j31RNCbh3b2xiBJhellM6gBH_s"/><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">FinSight</span><span class="px-1.5 py-0.5 rounded-full bg-secondary-container/40 text-secondary font-label-caps text-label-caps uppercase tracking-wider">AI</span></div><span class="sr-only">Home</span></div><div class="flex items-center gap-space-sm"><span class="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-surface-container-high/60 text-outline font-label-caps text-label-caps uppercase tracking-wider">SANDBOX</span><button aria-label="Notifications" class="relative w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary-container ring-2 ring-surface"></span></button><div class="relative flex items-center justify-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary/40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2PBvYTGO9SH1W2knpW1wqhMTMH8I13pLGNoxvguG2GgTFfEBL_B84CEc06fUlNfX2DsHh_68vy6Y9VEFEP_cQoj0Z0Fq01vxclgh92dwEFWIJrxPHWRKoLMVk3tnS1kO6OIAOb3Tq92PPvypmSzaI6IN9DuyxW1P8EndlElu2zc0kuXY49HiZjKEHMLkO3B3PxDi5GfTRwIIbQWJSPULfRTUcmHYksh7IGP3TIxQ"/></div></div></div></header><main class="flex-1 flex flex-col w-full max-w-[390px] mx-auto px-margin pt-16 pb-28 bg-surface"><div class="flex flex-col w-full text-on-surface">
+<!-- Top Navigation & Flow Header -->
+<div class="flex items-center justify-between py-space-sm mb-space-sm">
+<button aria-label="Go Back" class="w-10 h-10 -ml-2 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</button>
+<div class="flex flex-col items-center text-center">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">Create Goal</span>
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider mt-0.5">Step 1 of 1</span>
+</div>
+<button class="font-label-md text-label-md text-outline hover:text-on-surface transition-colors py-1 px-2 rounded-lg hover:bg-surface-container active:scale-95" type="button">
+      Cancel
+    </button>
+</div>
+<!-- Motivational Intro Strip -->
+<div class="mb-space-md bg-surface-container-low rounded-xl p-space-sm shadow-sm flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-secondary-container/30 text-secondary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">track_changes</span>
+</div>
+<div class="flex flex-col">
+<p class="font-label-md text-label-md text-on-surface font-semibold">Define your milestone</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Set your target sum and let FinAI dynamically calibrate your pace.</p>
+</div>
+</div>
+<form class="flex flex-col gap-space-md" onsubmit="event.preventDefault();">
+<!-- 1. Goal Name Field -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-caps text-label-caps uppercase tracking-wider text-outline" for="goal-name-input">
+        Goal Name
+      </label>
+<div class="relative bg-surface-container-low rounded-xl px-space-md py-3 flex items-center transition-all focus-within:bg-surface-container">
+<input class="w-full bg-transparent font-body-lg text-body-lg text-on-surface placeholder:text-outline-variant focus:outline-none" id="goal-name-input" placeholder="e.g. Dream House, Bali Trip" type="text" value="Emergency Fund"/>
+<span class="material-symbols-outlined text-tertiary text-[20px] ml-2">check_circle</span>
+</div>
+</div>
+<!-- 2. Goal Category Grid -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-outline">
+          Goal Category
+        </span>
+<span class="font-label-caps text-label-caps text-tertiary">Emergency Selected</span>
+</div>
+<div class="grid grid-cols-3 gap-2" id="category-selector">
+<!-- Emergency (Selected) -->
+<button class="category-btn flex flex-col items-center justify-center py-3 px-2 rounded-xl bg-tertiary-container/15 text-primary shadow-sm transition-all active:scale-95 group" data-category="emergency" type="button">
+<div class="w-9 h-9 rounded-full bg-primary-container/20 flex items-center justify-center mb-1 text-primary group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+<span class="font-label-sm text-label-sm font-semibold tracking-tight text-on-surface">Emergency</span>
+</button>
+<!-- Home -->
+<button class="category-btn flex flex-col items-center justify-center py-3 px-2 rounded-xl bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 group" data-category="home" type="button">
+<div class="w-9 h-9 rounded-full bg-surface-variant/40 flex items-center justify-center mb-1 text-outline group-hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">home</span>
+</div>
+<span class="font-label-sm text-label-sm font-medium tracking-tight">Home</span>
+</button>
+<!-- Travel -->
+<button class="category-btn flex flex-col items-center justify-center py-3 px-2 rounded-xl bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 group" data-category="travel" type="button">
+<div class="w-9 h-9 rounded-full bg-surface-variant/40 flex items-center justify-center mb-1 text-outline group-hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">flight_takeoff</span>
+</div>
+<span class="font-label-sm text-label-sm font-medium tracking-tight">Travel</span>
+</button>
+<!-- Education -->
+<button class="category-btn flex flex-col items-center justify-center py-3 px-2 rounded-xl bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 group" data-category="education" type="button">
+<div class="w-9 h-9 rounded-full bg-surface-variant/40 flex items-center justify-center mb-1 text-outline group-hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">school</span>
+</div>
+<span class="font-label-sm text-label-sm font-medium tracking-tight">Education</span>
+</button>
+<!-- Vehicle -->
+<button class="category-btn flex flex-col items-center justify-center py-3 px-2 rounded-xl bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 group" data-category="vehicle" type="button">
+<div class="w-9 h-9 rounded-full bg-surface-variant/40 flex items-center justify-center mb-1 text-outline group-hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">directions_car</span>
+</div>
+<span class="font-label-sm text-label-sm font-medium tracking-tight">Vehicle</span>
+</button>
+<!-- Other -->
+<button class="category-btn flex flex-col items-center justify-center py-3 px-2 rounded-xl bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all active:scale-95 group" data-category="other" type="button">
+<div class="w-9 h-9 rounded-full bg-surface-variant/40 flex items-center justify-center mb-1 text-outline group-hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+</div>
+<span class="font-label-sm text-label-sm font-medium tracking-tight">Other</span>
+</button>
+</div>
+</div>
+<!-- 3. Target Amount Hero Module -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-caps text-label-caps uppercase tracking-wider text-outline" for="target-amount-input">
+        Target Amount
+      </label>
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-3 shadow-md">
+<div class="flex items-baseline gap-1.5 focus-within:opacity-100">
+<span class="font-currency-large text-currency-large text-outline select-none font-bold">₹</span>
+<input class="w-full bg-transparent font-currency-display text-currency-display text-on-surface focus:outline-none tracking-tight font-bold" id="target-amount-input" inputmode="numeric" type="text" value="50,000"/>
+</div>
+<!-- Quick Amount Suggestion Pills -->
+<div class="flex items-center gap-1.5 overflow-x-auto pt-1 pb-0.5 no-scrollbar">
+<button class="whitespace-nowrap px-3 py-1 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-bright font-label-sm text-label-sm transition-all active:scale-95" onclick="adjustAmount(10000)" type="button">
+            +₹10,000
+          </button>
+<button class="whitespace-nowrap px-3 py-1 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-bright font-label-sm text-label-sm transition-all active:scale-95" onclick="adjustAmount(25000)" type="button">
+            +₹25,000
+          </button>
+<button class="whitespace-nowrap px-3 py-1 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-bright font-label-sm text-label-sm transition-all active:scale-95" onclick="adjustAmount(50000)" type="button">
+            +₹50,000
+          </button>
+<button class="whitespace-nowrap px-3 py-1 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-bright font-label-sm text-label-sm transition-all active:scale-95" onclick="adjustAmount(100000)" type="button">
+            +₹1,00,000
+          </button>
+</div>
+</div>
+</div>
+<!-- 4. Current Savings / Initial Seed -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-caps text-label-caps uppercase tracking-wider text-outline" for="initial-deposit-input">
+          Initial Deposit / Already Saved
+        </label>
+<span class="font-label-caps text-label-caps text-outline bg-surface-container px-1.5 py-0.5 rounded">Optional</span>
+</div>
+<div class="bg-surface-container-low rounded-xl px-space-md py-3 flex items-center justify-between transition-colors focus-within:bg-surface-container">
+<div class="flex items-center gap-1.5 flex-1 min-w-0">
+<span class="font-currency-body text-currency-body text-outline font-semibold">₹</span>
+<input class="w-full bg-transparent font-currency-body text-currency-body text-on-surface focus:outline-none" id="initial-deposit-input" inputmode="numeric" placeholder="0" type="text" value="15,000"/>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary bg-tertiary-container/15 px-2 py-0.5 rounded-full font-semibold">
+          30% Headstart
+        </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant px-1">
+        Existing liquid funds earmarked immediately for this milestone.
+      </p>
+</div>
+<!-- 5. Target Completion Date -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-caps text-label-caps uppercase tracking-wider text-outline">
+        Target Completion Date
+      </label>
+<div class="bg-surface-container-low rounded-xl px-space-md py-3 flex items-center justify-between cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md text-on-surface font-semibold">31 December 2025</span>
+<span class="font-label-caps text-label-caps text-outline">Pace: 14 months timeline</span>
+</div>
+</div>
+<span class="px-2 py-1 rounded-full bg-secondary-container/25 text-secondary font-label-caps text-label-caps font-semibold">
+          14 mo remaining
+        </span>
+</div>
+</div>
+<!-- 6. Monthly Contribution & FinAI Smart Timeline Projection -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-caps text-label-caps uppercase tracking-wider text-outline" for="monthly-contrib-input">
+        Planned Monthly Contribution
+      </label>
+<div class="bg-surface-container-low rounded-xl px-space-md py-3 flex items-center justify-between focus-within:bg-surface-container">
+<div class="flex items-center gap-1.5 flex-1 min-w-0">
+<span class="font-currency-body text-currency-body text-outline font-semibold">₹</span>
+<input class="w-full bg-transparent font-currency-body text-currency-body text-on-surface focus:outline-none" id="monthly-contrib-input" inputmode="numeric" type="text" value="2,500"/>
+</div>
+<span class="font-label-sm text-label-sm text-outline-variant font-medium">/ month</span>
+</div>
+<!-- FinAI Smart Recommendation Strip -->
+<div class="mt-1 bg-surface-container rounded-xl p-space-sm flex items-start gap-space-sm shadow-sm relative overflow-hidden">
+<div class="w-7 h-7 rounded-full bg-secondary-container/30 text-secondary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">auto_awesome</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-caps text-label-caps text-secondary font-bold tracking-wider uppercase">FinAI Forecast</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 leading-snug">
+            At <span class="text-on-surface font-semibold">₹2,500/mo</span>, you reach ₹50k by <span class="text-primary font-semibold">November 2025</span> — 1 full month ahead of your goal deadline!
+          </p>
+</div>
+</div>
+</div>
+<!-- 7. Dynamic Goal Summary & Visual Milestone Gauge -->
+<div class="mt-space-xs bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-sm shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-semibold text-on-surface">Goal Health &amp; Milestone Breakdown</span>
+<span class="font-label-caps text-label-caps text-tertiary bg-tertiary-container/15 px-2 py-0.5 rounded-full font-bold">On Track</span>
+</div>
+<!-- Inline Progress Visualization -->
+<div class="w-full flex flex-col gap-1.5">
+<div class="w-full h-2.5 rounded-full bg-surface-variant overflow-hidden flex">
+<div class="h-full bg-primary rounded-full transition-all duration-500" style="width: 30%;"></div>
+</div>
+<div class="flex justify-between items-center text-outline font-label-caps text-label-caps">
+<span>₹15,000 (30% Seeded)</span>
+<span>Target ₹50,000</span>
+</div>
+</div>
+<!-- Quick Metrics Row -->
+<div class="grid grid-cols-3 gap-2 pt-space-xs text-center">
+<div class="bg-surface-container rounded-lg p-2">
+<span class="font-label-caps text-label-caps text-outline block mb-0.5">Total Goal</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface">₹50,000</span>
+</div>
+<div class="bg-surface-container rounded-lg p-2">
+<span class="font-label-caps text-label-caps text-outline block mb-0.5">Deposit</span>
+<span class="font-label-md text-label-md font-semibold text-primary">₹15,000</span>
+</div>
+<div class="bg-surface-container rounded-lg p-2">
+<span class="font-label-caps text-label-caps text-outline block mb-0.5">Remaining</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface-variant">₹35,000</span>
+</div>
+</div>
+</div>
+<!-- 8. Interactive Actions -->
+<div class="flex flex-col gap-2.5 pt-space-sm pb-8">
+<button class="w-full h-[52px] rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary-container/20 hover:brightness-105 active:scale-[0.98] transition-all" id="save-goal-cta" type="button">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>Save &amp; Activate Goal</span>
+</button>
+<button class="w-full py-2.5 text-center font-label-md text-label-md text-outline hover:text-on-surface transition-colors" type="button">
+        Save as Draft
+      </button>
+</div>
+</form>
+</div>
+<script>
+  function adjustAmount(delta) {
+    const input = document.getElementById('target-amount-input');
+    if (!input) return;
+    let raw = parseInt(input.value.replace(/,/g, ''), 10) || 0;
+    raw += delta;
+    input.value = raw.toLocaleString('en-IN');
+  }
+
+  // Interactive Category Selection
+  document.querySelectorAll('.category-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.category-btn').forEach(b => {
+        b.classList.remove('bg-tertiary-container/15', 'text-primary');
+        b.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        const iconWrap = b.querySelector('div');
+        if (iconWrap) {
+          iconWrap.classList.remove('bg-primary-container/20', 'text-primary');
+          iconWrap.classList.add('bg-surface-variant/40', 'text-outline');
+        }
+      });
+      btn.classList.add('bg-tertiary-container/15', 'text-primary');
+      btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+      const activeIcon = btn.querySelector('div');
+      if (activeIcon) {
+        activeIcon.classList.add('bg-primary-container/20', 'text-primary');
+        activeIcon.classList.remove('bg-surface-variant/40', 'text-outline');
+      }
+    });
+  });
+
+  // Simple feedback on save CTA
+  const saveBtn = document.getElementById('save-goal-cta');
+  if (saveBtn) {
+    saveBtn.addEventListener('click', () => {
+      saveBtn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">refresh</span><span>Activating Mandate...</span>';
+      setTimeout(() => {
+        saveBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">done_all</span><span>Goal Activated!</span>';
+        saveBtn.classList.remove('bg-primary-container');
+        saveBtn.classList.add('bg-tertiary-container');
+      }, 700);
+    });
+  }
+</script></main><nav class="fixed bottom-0 left-0 right-0 z-50 pb-safe pointer-events-none flex justify-center" data-active-classes="text-primary font-semibold"><div class="pointer-events-auto w-[358px] mb-4 h-16 rounded-full bg-surface-container-low/85 backdrop-blur-2xl shadow-[0_12px_32px_rgba(0,0,0,0.55)] px-space-xs flex items-center justify-between"><a class="flex-1 flex flex-col items-center justify-center h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-0.5 group" data-path="home" href="#"><span class="material-symbols-outlined text-[20px]">home</span><span class="font-label-caps text-label-caps tracking-wide">Home</span></a><a class="flex-1 flex flex-col items-center justify-center h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-0.5 group" data-path="payments" href="#"><span class="material-symbols-outlined text-[20px]">north_east</span><span class="font-label-caps text-label-caps tracking-wide">Payments</span></a><a class="flex-1 flex flex-col items-center justify-center h-12 rounded-full text-secondary hover:text-secondary-fixed transition-all gap-0.5 group relative" data-path="finai" href="#"><div class="absolute -top-1.5 w-8 h-8 rounded-full bg-secondary-container/20 blur-sm pointer-events-none"></div><span class="material-symbols-outlined text-[22px] text-secondary">auto_awesome</span><span class="font-label-caps text-label-caps tracking-wide text-secondary">FinAI</span></a><a class="flex-1 flex flex-col items-center justify-center h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-0.5 group" data-path="insights" href="#"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span class="font-label-caps text-label-caps tracking-wide">Insights</span></a><a class="flex-1 flex flex-col items-center justify-center h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-0.5 group" data-path="goals" href="#"><span class="material-symbols-outlined text-[20px]">flag</span><span class="font-label-caps text-label-caps tracking-wide">Goals</span></a></div></nav></body></html>

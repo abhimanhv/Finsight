@@ -2,6 +2,10 @@ from fastapi import FastAPI, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from app.auth import router as auth_router
+from app.finance_api import router as finance_router
+from app.personal_finance_api import router as personal_finance_router
+from app.analytics_api import router as analytics_router
 from app.database import check_db_connection
 
 app = FastAPI(
@@ -18,6 +22,11 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(auth_router)
+app.include_router(finance_router)
+app.include_router(personal_finance_router)
+app.include_router(analytics_router)
 
 
 @app.get("/api/health")

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><title>Finai Assistant - FinSight</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#0f131d;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary-fixed-variant": "#005137", "tertiary-container": "#00b982", "error": "#ffb4ab", "secondary-fixed": "#e0e0ff", "surface-tint": "#4edea3", "surface-variant": "#313540", "on-secondary": "#131e8c", "tertiary-fixed-dim": "#45dfa4", "secondary-fixed-dim": "#bdc2ff", "on-primary-container": "#00422b", "on-secondary-container": "#a8afff", "on-secondary-fixed": "#000767", "on-tertiary-container": "#00422c", "primary-container": "#10b981", "on-surface": "#dfe2f1", "inverse-surface": "#dfe2f1", "on-secondary-fixed-variant": "#2f3aa3", "on-error": "#690005", "inverse-on-surface": "#2c303b", "outline": "#86948a", "inverse-primary": "#006c49", "on-tertiary-fixed": "#002114", "on-tertiary": "#003825", "on-primary-fixed": "#002113", "error-container": "#93000a", "on-primary-fixed-variant": "#005236", "surface-container-high": "#262a35", "secondary": "#bdc2ff", "secondary-container": "#2f3aa3", "primary-fixed": "#6ffbbe", "primary-fixed-dim": "#4edea3", "outline-variant": "#3c4a42", "surface-container-low": "#171b26", "tertiary-fixed": "#68fcbf", "surface-bright": "#353944", "on-background": "#dfe2f1", "surface-container-lowest": "#0a0e18", "on-error-container": "#ffdad6", "surface-container": "#1c1f2a", "surface-container-highest": "#313540", "on-primary": "#003824", "surface": "#0f131d", "background": "#0f131d", "surface-dim": "#0f131d", "tertiary": "#45dfa4", "on-surface-variant": "#bbcabf", "primary": "#4edea3" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-md": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "space-xl": "2rem", "margin": "1rem", "gutter": "1rem", "space-lg": "1.5rem" }, "fontFamily": { "currency-display": ["Inter"], "body-lg": ["Inter"], "headline-lg": ["Inter"], "headline-xl": ["Inter"], "headline-sm": ["Inter"], "headline-md": ["Inter"], "label-md": ["Inter"], "label-caps": ["Inter"], "body-sm": ["Inter"], "label-sm": ["Inter"], "body-md": ["Inter"], "currency-body": ["Inter"], "currency-large": ["Inter"] }, "fontSize": { "currency-display": ["32px", {"lineHeight": "38px", "fontWeight": "700"}], "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}], "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}], "headline-xl": ["36px", {"lineHeight": "44px", "fontWeight": "700"}], "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}], "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}], "label-md": ["13px", {"lineHeight": "16px", "fontWeight": "600"}], "label-caps": ["10px", {"lineHeight": "12px", "fontWeight": "700"}], "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}], "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}], "currency-body": ["16px", {"lineHeight": "24px", "fontWeight": "600"}], "currency-large": ["24px", {"lineHeight": "32px", "fontWeight": "600"}] } } } };</script><style>body { min-height: max(884px, 100dvh); }</style></head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 left-0 right-0 z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.18)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="FinSight Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1Ujole-qgznv5vtOoJhPFfIjSDl5aFDdb1L60zbP_FUsUwkxgQXFAO0Xz5cB0FdXzDK0d_hR5VgSkbELKskcom-kSGBEEK8j02FFE_9ff9Cjl5YxD9MWaNOju9_haiuvuOgO0jVHGwvtP_68PQGmCpOs4iNSbHFAF1qINgjPVAj-diF53O2oDrWij0LyUaA3G8NAWPCqO8JrkXW_j31RNCbh3b2xiBJhellM6gBH_s"/><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">FinSight</span><span class="px-1.5 py-0.5 rounded-full bg-secondary-container/40 text-secondary font-label-caps text-label-caps uppercase tracking-wider">AI</span></div><span class="sr-only">Home</span></div><div class="flex items-center gap-space-sm"><span class="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-surface-container-high/60 text-outline font-label-caps text-label-caps uppercase tracking-wider">SANDBOX</span><button aria-label="Notifications" class="relative w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary-container ring-2 ring-surface"></span></button><div class="relative flex items-center justify-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary/40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2PBvYTGO9SH1W2knpW1wqhMTMH8I13pLGNoxvguG2GgTFfEBL_B84CEc06fUlNfX2DsHh_68vy6Y9VEFEP_cQoj0Z0Fq01vxclgh92dwEFWIJrxPHWRKoLMVk3tnS1kO6OIAOb3Tq92PPvypmSzaI6IN9DuyxW1P8EndlElu2zc0kuXY49HiZjKEHMLkO3B3PxDi5GfTRwIIbQWJSPULfRTUcmHYksh7IGP3TIxQ"/></div></div></div></header><main class="flex-1 flex flex-col w-full max-w-[390px] mx-auto px-margin pt-16 pb-32 bg-surface"><div class="flex flex-col w-full pb-8">
+<div class="flex flex-col gap-1 mb-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">FinAI Assistant</h1>
+<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-secondary-container text-secondary">
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</span>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-secondary">Sandbox Model</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Your personal financial intelligence</p>
+<span class="text-on-surface-variant font-label-caps text-label-caps">•</span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant/80">Illustrative Data</span>
+</div>
+</div>
+<div class="relative overflow-hidden rounded-xl bg-surface-container-low p-3.5 mb-4 shadow-md">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-secondary-container/30 blur-xl pointer-events-none"></div>
+<div class="flex items-start gap-3 relative z-10">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-secondary shadow-sm">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">neurology</span>
+</div>
+<div class="flex flex-col gap-0.5 min-w-0">
+<p class="font-label-md text-label-md text-on-surface font-semibold">Proactive Wealth Pilot</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          FinAI continuously stress-tests your discretionary spends against target milestones using verified sandbox transactions.
+        </p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 mb-5">
+<div class="flex items-center justify-between px-0.5">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Suggested Inquiries</span>
+<span class="font-label-caps text-label-caps text-secondary">TAP TO ASK</span>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-1 -mx-margin px-margin no-scrollbar">
+<button class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-surface-container hover:bg-surface-container-high transition-colors shrink-0 shadow-sm group text-left" onclick="fillPrompt('Analyze my spending this month')" type="button">
+<span class="material-symbols-outlined text-[15px] text-primary group-hover:scale-110 transition-transform">insights</span>
+<span class="font-label-sm text-label-sm text-on-surface">Analyze my spending</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-surface-container hover:bg-surface-container-high transition-colors shrink-0 shadow-sm group text-left" onclick="fillPrompt('How can I save more?')" type="button">
+<span class="material-symbols-outlined text-[15px] text-secondary group-hover:scale-110 transition-transform">savings</span>
+<span class="font-label-sm text-label-sm text-on-surface">How can I save more?</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-surface-container hover:bg-surface-container-high transition-colors shrink-0 shadow-sm group text-left" onclick="fillPrompt('Can I afford my savings goal?')" type="button">
+<span class="material-symbols-outlined text-[15px] text-tertiary group-hover:scale-110 transition-transform">flag</span>
+<span class="font-label-sm text-label-sm text-on-surface">Afford goals?</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-surface-container hover:bg-surface-container-high transition-colors shrink-0 shadow-sm group text-left" onclick="fillPrompt('Summarize October cash flow')" type="button">
+<span class="material-symbols-outlined text-[15px] text-on-secondary-container group-hover:scale-110 transition-transform">summarize</span>
+<span class="font-label-sm text-label-sm text-on-surface">Summarize month</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-4 mb-5">
+<div class="flex items-center justify-center my-1">
+<span class="px-3 py-0.5 rounded-full bg-surface-container-low font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest shadow-sm">
+        Today • 11:42 AM
+      </span>
+</div>
+<div class="flex flex-col items-end w-full pl-8">
+<div class="rounded-2xl rounded-tr-sm bg-surface-container-high px-4 py-3 shadow-md max-w-[92%]">
+<p class="font-body-md text-body-md text-on-surface leading-snug">
+          Can I afford to increase my Emergency Fund contribution by <span class="font-semibold text-primary">₹5,000</span> this month?
+        </p>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1 mr-1">Delivered</span>
+</div>
+<div class="flex flex-col items-start w-full pr-1">
+<div class="flex items-center gap-2 mb-1.5">
+<div class="w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center text-secondary shadow-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-medium">FinAI Intelligence</span>
+<span class="w-1 h-1 rounded-full bg-outline"></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Active Sandbox</span>
+</div>
+<div class="rounded-2xl rounded-tl-sm bg-surface-container-low p-4 shadow-lg w-full flex flex-col gap-3">
+<p class="font-body-md text-body-md text-on-surface leading-normal">
+          Based on your October liquidity and recurring cash flow, <span class="font-semibold text-primary">yes, comfortably!</span> Here is the projected model from your connected accounts:
+        </p>
+<div class="rounded-xl bg-surface-container p-3.5 flex flex-col gap-3 shadow-inner">
+<div class="grid grid-cols-2 gap-2">
+<div class="flex flex-col rounded-lg bg-surface-container-high/60 p-2.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant mb-0.5">Liquid Balance</span>
+<span class="font-currency-body text-currency-body text-on-surface">₹1,42,450</span>
+<span class="font-label-caps text-label-caps text-primary mt-0.5">Across 2 accounts</span>
+</div>
+<div class="flex flex-col rounded-lg bg-surface-container-high/60 p-2.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant mb-0.5">Oct Net Delta</span>
+<span class="font-currency-body text-currency-body text-primary">+₹56,680</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant mt-0.5">After all mandates</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface">Emergency Fund Progress</span>
+<span class="font-label-sm text-label-sm text-primary">74% of ₹5,00,000</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full rounded-full bg-primary-container" style="width: 74%;"></div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-caps text-label-caps">Current: ₹3,60,000</span>
+<span class="font-label-caps text-label-caps text-secondary font-semibold">New Pace: +₹20,000/mo</span>
+</div>
+</div>
+<div class="flex items-start gap-2 p-2.5 rounded-lg bg-surface-container-high/40 text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0 mt-0.5">schedule</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-snug">
+              Increasing from ₹15,000 to <strong class="text-on-surface">₹20,000/mo</strong> achieves your ₹5,00,000 target by <strong class="text-secondary">October 2024</strong> (2 months earlier than scheduled).
+            </p>
+</div>
+<div class="flex items-start gap-2 p-2.5 rounded-lg bg-surface-container-lowest/60 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary shrink-0 mt-0.5">verified_user</span>
+<p class="font-body-sm text-body-sm leading-snug">
+              Retains your discretionary buffer at a safe <span class="text-on-surface font-semibold">38%</span> after fixed commitments (Rent: ₹28,000, SIPs: ₹22,000).
+            </p>
+</div>
+<div class="flex flex-col gap-2 pt-1">
+<button class="w-full py-2.5 px-4 rounded-full bg-primary-container hover:bg-tertiary-container active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-md" onclick="triggerSimulation(this)" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-md text-label-md text-on-primary-container font-semibold">Apply to Emergency Fund</span>
+</button>
+<button class="w-full py-2 px-4 rounded-full bg-surface-container-high hover:bg-surface-bright active:scale-[0.98] transition-all flex items-center justify-center gap-1.5" onclick="showProjectionToast()" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">tune</span>
+<span class="font-label-sm text-label-sm text-on-surface">Simulate Alternative Amounts</span>
+</button>
+</div>
+</div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 ml-1">FinAI generated from 14 bank records</span>
+</div>
+</div>
+<div class="rounded-xl bg-surface-container p-3 mb-6 flex items-center justify-between shadow-sm cursor-pointer hover:bg-surface-container-high transition-colors" onclick="fillPrompt('Find recurring subscription duplicates')">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[16px]">tips_and_updates</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+<span class="text-on-surface font-semibold">Pro tip:</span> Ask me to spot duplicate OTT subscriptions
+      </p>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0 ml-1">chevron_right</span>
+</div>
+<div class="hidden mb-4 p-3 rounded-xl bg-secondary-container/90 text-on-secondary shadow-lg flex items-center justify-between animate-fade-in" id="simulationToast">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="font-label-sm text-label-sm">Mandate updated to ₹20,000/month for Sandbox testing</span>
+</div>
+<button class="p-1" onclick="hideToast()" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+<div class="sticky bottom-16 z-30 w-full mb-1">
+<div class="rounded-2xl bg-surface-container-high/95 backdrop-blur-xl p-2 shadow-2xl flex items-center gap-2">
+<button aria-label="Voice input" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors shrink-0" type="button">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</button>
+<input class="flex-1 min-w-0 bg-transparent text-on-surface placeholder:text-on-surface-variant/70 font-body-sm text-body-sm focus:outline-none px-1" id="aiChatInput" onkeydown="handleInputKey(event)" placeholder="Ask FinAI about spends, budgets, or SIPs..." type="text"/>
+<button aria-label="Send message" class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container hover:bg-tertiary-container active:scale-95 transition-all flex items-center justify-center shrink-0 shadow-md" id="sendActionBtn" onclick="submitUserMessage()" type="button">
+<span class="material-symbols-outlined text-[18px] translate-x-[1px]">send</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  function fillPrompt(text) {
+    const input = document.getElementById('aiChatInput');
+    if (input) {
+      input.value = text;
+      input.focus();
+    }
+  }
+
+  function handleInputKey(e) {
+    if (e.key === 'Enter') {
+      submitUserMessage();
+    }
+  }
+
+  function submitUserMessage() {
+    const input = document.getElementById('aiChatInput');
+    if (input && input.value.trim().length > 0) {
+      const prompt = input.value.trim();
+      input.value = '';
+      showProjectionToast(prompt);
+    }
+  }
+
+  function triggerSimulation(btn) {
+    if (btn) {
+      btn.innerHTML = '<span class="material-symbols-outlined text-[18px] text-on-primary-container animate-spin">sync</span><span class="font-label-md text-label-md text-on-primary-container font-semibold">Updating Mandate...</span>';
+      setTimeout(() => {
+        btn.innerHTML = '<span class="material-symbols-outlined text-[18px] text-on-primary-container">done_all</span><span class="font-label-md text-label-md text-on-primary-container font-semibold">Mandate Configured!</span>';
+        showProjectionToast('Emergency Fund SIP increased by ₹5,000/mo.');
+      }, 700);
+    }
+  }
+
+  function showProjectionToast(msg) {
+    const toast = document.getElementById('simulationToast');
+    if (toast) {
+      if (msg) {
+        const textSpan = toast.querySelector('span.font-label-sm');
+        if (textSpan) textSpan.textContent = msg;
+      }
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4500);
+    }
+  }
+
+  function hideToast() {
+    const toast = document.getElementById('simulationToast');
+    if (toast) toast.classList.add('hidden');
+  }
+</script></main><nav class="fixed bottom-0 left-0 right-0 z-50 pb-safe pointer-events-none flex justify-center" data-active-classes="text-primary font-semibold"><div class="pointer-events-auto w-[358px] mb-4 h-16 rounded-full bg-surface-container-low/85 backdrop-blur-2xl shadow-[0_12px_32px_rgba(0,0,0,0.55)] px-space-xs flex items-center justify-between"><a class="flex-1 flex flex-col items-center justify-center h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-0.5 group" data-path="home-dashboard" href="#"><span class="material-symbols-outlined text-[20px]">home</span><span class="font-label-caps text-label-caps tracking-wide">Home</span></a><a class="flex-1 flex flex-col items-center justify-center h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-0.5 group" data-path="payments-hub" href="#"><span class="material-symbols-outlined text-[20px]">north_east</span><span class="font-label-caps text-label-caps tracking-wide">Payments</span></a><a aria-current="page" class="flex-1 flex flex-col items-center justify-center h-12 rounded-full transition-all gap-0.5 group relative text-primary font-semibold" data-path="finai-assistant" href="#"><div class="absolute -top-1.5 w-8 h-8 rounded-full bg-secondary-container/20 blur-sm pointer-events-none"></div><span class="material-symbols-outlined text-[22px] text-secondary">auto_awesome</span><span class="font-label-caps text-label-caps tracking-wide text-secondary">FinAI</span></a><a class="flex-1 flex flex-col items-center justify-center h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-0.5 group" data-path="financial-insights" href="#"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span class="font-label-caps text-label-caps tracking-wide">Insights</span></a><a class="flex-1 flex flex-col items-center justify-center h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-0.5 group" data-path="savings-goals" href="#"><span class="material-symbols-outlined text-[20px]">flag</span><span class="font-label-caps text-label-caps tracking-wide">Goals</span></a></div></nav></body></html>

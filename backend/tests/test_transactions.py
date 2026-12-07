@@ -6,28 +6,68 @@ import pytest
 from alembic import command
 from alembic.config import Config
 from sqlalchemy import create_engine, select, text
-from sqlalchemy.engine import URL
+from sqlalchemy.engine import URL, make_url
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import sessionmaker
+from dotenv import dotenv_values
 
 # Load application environment (including .env) before constructing test DB URL.
 import app.database as _db_mod
 
-# Build test URL using existing environment variables but force the test database name.
-# Password is read from the loaded .env; it is not printed in diagnostics.
-user = os.getenv("DB_USER", "postgres")
-password = os.getenv("DB_PASSWORD", "")
-host = os.getenv("DB_HOST", "localhost")
-port = int(os.getenv("DB_PORT", "5432")) if os.getenv("DB_PORT") else 5432
-# SQLAlchemy's URL object safely handles special characters in credentials.
-test_url = URL.create(
-    "postgresql+psycopg",
-    username=user,
-    password=password,
-    host=host,
-    port=port,
-    database="test_finsight",
-)
+TEST_DATABASE_NAME = "finsight_test_disposable"
+
+
+def _configured_test_url():
+    raw_url = os.getenv("FINSIGHT_TEST_DATABASE_URL")
+    if not raw_url:
+        raise RuntimeError(
+            "FINSIGHT_TEST_DATABASE_URL must explicitly identify the disposable test database."
+        )
+
+    try:
+        configured_url = make_url(raw_url)
+    except Exception:
+        raise RuntimeError(
+            "Could not safely parse the configured test database URL."
+        ) from None
+
+    env_values = dotenv_values(_db_mod.env_path) if _db_mod.env_path.exists() else {}
+    configured_application_url = env_values.get("DATABASE_URL")
+    if configured_application_url:
+        application_url = make_url(configured_application_url)
+    else:
+        application_url = URL.create(
+            "postgresql+psycopg",
+            username=env_values.get("DB_USER") or os.getenv("DB_USER", "postgres"),
+            password=env_values.get("DB_PASSWORD") or os.getenv("DB_PASSWORD", ""),
+            host=env_values.get("DB_HOST") or os.getenv("DB_HOST", "localhost"),
+            port=int(env_values.get("DB_PORT") or os.getenv("DB_PORT", "5432")),
+            database=env_values.get("DB_NAME") or os.getenv("DB_NAME", "postgres"),
+        )
+
+    if configured_url.drivername not in {"postgresql", "postgresql+psycopg"}:
+        raise RuntimeError("The disposable test database URL must use PostgreSQL with psycopg.")
+    if not configured_url.host or configured_url.port is None or not configured_url.database:
+        raise RuntimeError(
+            "FINSIGHT_TEST_DATABASE_URL must include a host, port, and database name."
+        )
+    if configured_url.database != TEST_DATABASE_NAME:
+        raise RuntimeError(
+            f"The test database name must be exactly '{TEST_DATABASE_NAME}'."
+        )
+    if (
+        configured_url.database == application_url.database
+        and (configured_url.host or "").casefold() == (application_url.host or "").casefold()
+        and (configured_url.port or 5432) == (application_url.port or 5432)
+    ):
+        raise RuntimeError(
+            "The disposable test database must not match the application database target."
+        )
+
+    return configured_url
+
+
+test_url = _configured_test_url()
 
 _test_engine = create_engine(test_url, pool_pre_ping=True, connect_args={"connect_timeout": 3})
 
@@ -43,6 +83,15 @@ Base = _db_mod.Base
 from app import models
 from app.services import transactions
 
+
+def _assert_disposable_database(connection) -> None:
+    database_name = connection.execute(text("SELECT current_database()")).scalar_one()
+    if database_name != TEST_DATABASE_NAME:
+        raise RuntimeError(
+            f"Refusing destructive test setup outside '{TEST_DATABASE_NAME}'."
+        )
+
+
 # The application schema is migration-managed.  Do not use Base.metadata.create_all()
 # here: on PostgreSQL it attempts ENUM DDL checks/creation outside Alembic and can
 # block on the enum lock.  Only the dedicated test database is rebuilt from the
@@ -50,10 +99,20 @@ from app.services import transactions
 def _prepare_test_database() -> None:
     try:
         with engine.begin() as connection:
-            database_name = connection.execute(text("SELECT current_database()")).scalar_one()
-            if database_name != "test_finsight":
-                raise RuntimeError("Refusing to rebuild a database other than test_finsight")
-            for table_name in ("ledger_entries", "transactions", "categories", "accounts", "users"):
+            _assert_disposable_database(connection)
+            for table_name in (
+                "finai_chat_messages",
+                "notifications",
+                "savings_goals",
+                "recurring_expenses",
+                "budgets",
+                "auth_sessions",
+                "ledger_entries",
+                "transactions",
+                "categories",
+                "accounts",
+                "users",
+            ):
                 connection.execute(text(f"DROP TABLE IF EXISTS {table_name} CASCADE"))
             for type_name in (
                 "ledger_direction_enum",
@@ -62,7 +121,8 @@ def _prepare_test_database() -> None:
                 "account_type_enum",
             ):
                 connection.execute(text(f"DROP TYPE IF EXISTS {type_name}"))
-            connection.execute(text("DELETE FROM alembic_version"))
+            if connection.execute(text("SELECT to_regclass('public.alembic_version')")).scalar_one() is not None:
+                connection.execute(text("DELETE FROM alembic_version"))
 
         config = Config(str(Path(__file__).resolve().parents[1] / "alembic.ini"))
         # ConfigParser treats '%' specially; escape it only for Alembic's config layer.
@@ -72,10 +132,9 @@ def _prepare_test_database() -> None:
         )
         command.upgrade(config, "head")
     except OperationalError:
-        # Suppress low-level driver exception text that may contain connection details.
         raise RuntimeError(
-            "Could not connect to isolated test database 'test_finsight'. "
-            "Check PostgreSQL availability and DB_HOST, DB_PORT, DB_USER, and DB_PASSWORD."
+            f"Could not connect to the configured disposable database '{TEST_DATABASE_NAME}'. "
+            "Check FINSIGHT_TEST_DATABASE_URL."
         ) from None
 
 @pytest.fixture(scope="session", autouse=True)
@@ -86,10 +145,13 @@ def migrated_test_database():
 
 
 def _truncate_test_data() -> None:
-    # CASCADE is confined to test_finsight and preserves the Alembic schema.
     with engine.begin() as connection:
+        _assert_disposable_database(connection)
         connection.execute(
-            text("TRUNCATE TABLE ledger_entries, transactions, categories, accounts, users CASCADE")
+            text(
+                "TRUNCATE TABLE finai_chat_messages, notifications, savings_goals, recurring_expenses, budgets, "
+                "auth_sessions, ledger_entries, transactions, categories, accounts, users CASCADE"
+            )
         )
 
 

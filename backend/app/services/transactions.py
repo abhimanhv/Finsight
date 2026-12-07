@@ -28,8 +28,7 @@ from sqlalchemy import select, func, case
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.database import SessionLocal
-from app import models
+from app import database, models
 
 # ---------------------------------------------------------------------------
 # Custom exception classes used by the service layer
@@ -146,10 +145,17 @@ def create_transaction(
     description: Optional[str] = None,
     idempotency_key: Optional[str] = None,
     original_transaction_id: Optional[str] = None,
+    allow_cross_user_destination: bool = False,
+    counterparty_upi_id: Optional[str] = None,
+    counterparty_name: Optional[str] = None,
+    upi_reference: Optional[str] = None,
 ) -> models.Transaction:
     """Create a transaction with full validation, balance checks, and idempotency.
     """
-    with SessionLocal() as db:
+    # Resolve the factory at call time.  This keeps service writes aligned with
+    # the application/test database configuration instead of retaining a stale
+    # factory imported before the isolated test fixture installs its engine.
+    with database.SessionLocal() as db:
         # ---------------------- Idempotency handling ----------------------
         if idempotency_key:
             # Fetch existing transaction with a row‑level lock to serialize concurrent retries
@@ -181,6 +187,9 @@ def create_transaction(
         # Determine required/forbidden accounts per type and validate supported types
         type_requirements = {
             models.TransactionType.TRANSFER: ("source", "destination"),
+            # Internal P2P payments use the same balanced two-entry ledger shape
+            # as transfers; the caller must opt in to a cross-user destination.
+            models.TransactionType.UPI_PAYMENT: ("source", "destination"),
             models.TransactionType.DEPOSIT: (None, "destination"),
             models.TransactionType.WITHDRAWAL: ("source", None),
             models.TransactionType.REFUND: (None, "destination"),
@@ -203,15 +212,26 @@ def create_transaction(
         accounts = {}
         for aid in account_ids:
             acct = _lock_account(db, aid)
-            _ensure_user_owns_account(user_id, acct)
+            is_cross_user_p2p_destination = (
+                transaction_type == models.TransactionType.UPI_PAYMENT
+                and allow_cross_user_destination
+                and aid == destination_account_id
+            )
+            if not is_cross_user_p2p_destination:
+                _ensure_user_owns_account(user_id, acct)
             if not acct.is_active:
                 raise InactiveAccountError(f"Account {aid!r} is inactive")
             accounts[aid] = acct
         source_account = accounts.get(source_account_id)
         destination_account = accounts.get(destination_account_id)
         # Reject transfers where source and destination accounts are the same
-        if transaction_type == models.TransactionType.TRANSFER and source_account_id == destination_account_id:
+        if transaction_type in (models.TransactionType.TRANSFER, models.TransactionType.UPI_PAYMENT) and source_account_id == destination_account_id:
             raise InvalidTransactionError("Source and destination accounts must differ for a transfer")
+        if transaction_type == models.TransactionType.UPI_PAYMENT:
+            if not allow_cross_user_destination:
+                raise InvalidTransactionError("UPI payments must use the internal P2P payment flow")
+            if destination_account is None or destination_account.user_id == user_id:
+                raise InvalidTransactionError("Cannot make a payment to yourself")
 
         # ---------------------- Category validation ----------------------
         category = None
@@ -222,7 +242,7 @@ def create_transaction(
             _ensure_user_owns_category(user_id, category)
 
         # ---------------------- Balance checks ----------------------
-        if transaction_type in (models.TransactionType.WITHDRAWAL, models.TransactionType.TRANSFER):
+        if transaction_type in (models.TransactionType.WITHDRAWAL, models.TransactionType.TRANSFER, models.TransactionType.UPI_PAYMENT):
             if not source_account:
                 raise InvalidTransactionError("Source account required for balance check")
             if _account_balance(db, source_account.id) < amount_paise:
@@ -297,6 +317,9 @@ def create_transaction(
             destination_account_id=destination_account_id,
             category_id=category_id,
             description=description,
+            counterparty_upi_id=counterparty_upi_id,
+            counterparty_name=counterparty_name,
+            upi_reference=upi_reference,
             idempotency_key=idempotency_key,
             original_transaction_id=original_transaction_id,
             transacted_at=datetime.now(timezone.utc),
@@ -340,7 +363,7 @@ def create_transaction(
             ) from exc
 
         # ---------------------- Ledger entries ----------------------
-        if transaction_type == models.TransactionType.TRANSFER:
+        if transaction_type in (models.TransactionType.TRANSFER, models.TransactionType.UPI_PAYMENT):
             debit = models.LedgerEntry(
                 transaction_id=txn.id,
                 account_id=source_account.id,

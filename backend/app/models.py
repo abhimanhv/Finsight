@@ -17,15 +17,17 @@ Idempotency:
 """
 
 import enum
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 from sqlalchemy import (
     BigInteger,
     Boolean,
     CheckConstraint,
+    Date,
     DateTime,
     Enum,
     ForeignKey,
+    Float,
     Index,
     Integer,
     String,
@@ -125,8 +127,8 @@ class User(Base):
     and unique when present.
 
     is_active allows soft-deactivation without cascading deletes.
-    password_hash is intentionally a placeholder column; authentication
-    will be implemented in a later milestone.
+    phone_e164 is optional at the schema level so existing rows can be migrated
+    safely, but new registrations always require a normalized E.164 number.
     """
     __tablename__ = "users"
 
@@ -141,6 +143,11 @@ class User(Base):
         comment="Stored lower-cased. Service layer must normalise before write.",
     )
     display_name: Mapped[str] = mapped_column(String(120), nullable=False)
+    phone_e164: Mapped[str | None] = mapped_column(
+        String(16),
+        nullable=True,
+        comment="Normalized E.164 phone number; verification is a future milestone",
+    )
     upi_id: Mapped[str | None] = mapped_column(
         String(64),
         nullable=True,
@@ -149,7 +156,7 @@ class User(Base):
     password_hash: Mapped[str | None] = mapped_column(
         String(255),
         nullable=True,
-        comment="bcrypt hash – populated when auth milestone is implemented",
+        comment="Argon2id password hash",
     )
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     created_at: Mapped[datetime] = mapped_column(
@@ -169,18 +176,81 @@ class User(Base):
     transactions: Mapped[list["Transaction"]] = relationship(
         "Transaction", back_populates="user", cascade="all, delete-orphan"
     )
+    auth_sessions: Mapped[list["AuthSession"]] = relationship(
+        "AuthSession", back_populates="user", cascade="all, delete-orphan"
+    )
+    budgets: Mapped[list["Budget"]] = relationship(
+        "Budget", back_populates="user", cascade="all, delete-orphan"
+    )
+    recurring_expenses: Mapped[list["RecurringExpense"]] = relationship(
+        "RecurringExpense", back_populates="user", cascade="all, delete-orphan"
+    )
+    savings_goals: Mapped[list["SavingsGoal"]] = relationship(
+        "SavingsGoal", back_populates="user", cascade="all, delete-orphan"
+    )
+    notifications: Mapped[list["Notification"]] = relationship(
+        "Notification", back_populates="user", cascade="all, delete-orphan"
+    )
+    finai_chat_messages: Mapped[list["FinAIChatMessage"]] = relationship(
+        "FinAIChatMessage", back_populates="user", cascade="all, delete-orphan"
+    )
 
     __table_args__ = (
         UniqueConstraint("email", name="uq_users_email"),
+        UniqueConstraint("phone_e164", name="uq_users_phone_e164"),
         UniqueConstraint("upi_id", name="uq_users_upi_id"),
         # Enforce lower-case storage at DB level
         CheckConstraint("email = lower(email)", name="ck_users_email_lowercase"),
+        CheckConstraint(
+            "phone_e164 IS NULL OR phone_e164 ~ '^\\+[1-9][0-9]{7,14}$'",
+            name="ck_users_phone_e164_format",
+        ),
+        CheckConstraint(
+            "upi_id IS NULL OR upi_id = lower(upi_id)",
+            name="ck_users_upi_id_lowercase",
+        ),
         # upi_id uniqueness index ignores NULLs automatically in PostgreSQL
         Index("ix_users_email", "email"),
     )
 
     def __repr__(self) -> str:
         return f"<User id={self.id!r} email={self.email!r}>"
+
+
+class AuthSession(Base):
+    """A server-stored, rotating refresh-token session.
+
+    Only a SHA-256 digest of the opaque refresh token is stored. A revoked
+    session can never be refreshed again, which detects token replay after a
+    successful rotation.
+    """
+    __tablename__ = "auth_sessions"
+
+    id: Mapped[str] = mapped_column(
+        UUID(as_uuid=False), primary_key=True, server_default=text("gen_random_uuid()")
+    )
+    user_id: Mapped[str] = mapped_column(
+        UUID(as_uuid=False), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    token_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    rotated_from_session_id: Mapped[str | None] = mapped_column(
+        UUID(as_uuid=False),
+        ForeignKey("auth_sessions.id", ondelete="SET NULL"),
+        nullable=True,
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=_utcnow
+    )
+
+    user: Mapped["User"] = relationship("User", back_populates="auth_sessions")
+
+    __table_args__ = (
+        UniqueConstraint("token_hash", name="uq_auth_sessions_token_hash"),
+        Index("ix_auth_sessions_user_id", "user_id"),
+        Index("ix_auth_sessions_expires_at", "expires_at"),
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -257,6 +327,10 @@ class Account(Base):
 
     __table_args__ = (
         UniqueConstraint("upi_vpa", name="uq_accounts_upi_vpa"),
+        CheckConstraint(
+            "upi_vpa IS NULL OR upi_vpa = lower(upi_vpa)",
+            name="ck_accounts_upi_vpa_lowercase",
+        ),
         Index("ix_accounts_user_id", "user_id"),
         Index("ix_accounts_user_id_active", "user_id", "is_active"),
     )
@@ -291,7 +365,9 @@ class Category(Base):
         nullable=False,
     )
     name: Mapped[str] = mapped_column(String(80), nullable=False)
+    kind: Mapped[str] = mapped_column(String(16), nullable=False, default="expense", server_default="expense")
     icon: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    icon_symbol: Mapped[str | None] = mapped_column(String(64), nullable=True)
     color_hex: Mapped[str | None] = mapped_column(String(7), nullable=True)
     is_system: Mapped[bool] = mapped_column(
         Boolean,
@@ -594,4 +670,233 @@ class LedgerEntry(Base):
             f"<LedgerEntry id={self.id!r} account_id={self.account_id!r} "
             f"direction={self.direction.value!r} amount_paise={self.amount_paise!r}>"
         )
+
+
+# ---------------------------------------------------------------------------
+# Budget
+# ---------------------------------------------------------------------------
+
+class Budget(Base):
+    """
+    User budget configured per category and month (YYYY-MM).
+    """
+    __tablename__ = "budgets"
+
+    id: Mapped[str] = mapped_column(
+        UUID(as_uuid=False), primary_key=True, server_default=text("gen_random_uuid()")
+    )
+    user_id: Mapped[str] = mapped_column(
+        UUID(as_uuid=False),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    category_name: Mapped[str] = mapped_column(String(80), nullable=False)
+    month_key: Mapped[str] = mapped_column(String(7), nullable=False, comment="YYYY-MM")
+    limit_paise: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    alert_threshold_pct: Mapped[int] = mapped_column(Integer, nullable=False, default=80)
+    flexibility_weight: Mapped[float] = mapped_column(
+        Float, default=0.6, server_default="0.6", nullable=False
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=_utcnow
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=_utcnow, onupdate=_utcnow
+    )
+
+    user: Mapped["User"] = relationship("User", back_populates="budgets")
+
+    __table_args__ = (
+        CheckConstraint("limit_paise > 0", name="ck_budgets_limit_positive"),
+        CheckConstraint(
+            "alert_threshold_pct >= 1 AND alert_threshold_pct <= 100",
+            name="ck_budgets_threshold_pct",
+        ),
+        UniqueConstraint("user_id", "category_name", "month_key", name="uq_budgets_user_category_month"),
+        Index("ix_budgets_user_id", "user_id"),
+        Index("ix_budgets_category_name", "category_name"),
+        Index("ix_budgets_month_key", "month_key"),
+    )
+
+    def __repr__(self) -> str:
+        return f"<Budget id={self.id!r} category={self.category_name!r} month={self.month_key!r}>"
+
+
+# ---------------------------------------------------------------------------
+# RecurringExpense
+# ---------------------------------------------------------------------------
+
+class RecurringExpense(Base):
+    """
+    Subscription or scheduled bill expected on a recurring cadence.
+    """
+    __tablename__ = "recurring_expenses"
+
+    id: Mapped[str] = mapped_column(
+        UUID(as_uuid=False), primary_key=True, server_default=text("gen_random_uuid()")
+    )
+    user_id: Mapped[str] = mapped_column(
+        UUID(as_uuid=False),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    account_id: Mapped[str | None] = mapped_column(
+        UUID(as_uuid=False),
+        ForeignKey("accounts.id", ondelete="SET NULL"),
+        nullable=True,
+    )
+    title: Mapped[str] = mapped_column(String(120), nullable=False)
+    category_name: Mapped[str] = mapped_column(String(80), nullable=False)
+    amount_paise: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    cadence: Mapped[str] = mapped_column(String(16), nullable=False, default="monthly")
+    next_due_date: Mapped[date] = mapped_column(Date, nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=_utcnow
+    )
+
+    user: Mapped["User"] = relationship("User", back_populates="recurring_expenses")
+    account: Mapped["Account | None"] = relationship("Account")
+
+    __table_args__ = (
+        CheckConstraint("amount_paise > 0", name="ck_recurring_expenses_amount_positive"),
+        Index("ix_recurring_expenses_user_id", "user_id"),
+        Index("ix_recurring_expenses_next_due_date", "next_due_date"),
+        Index("ix_recurring_expenses_user_active", "user_id", "is_active"),
+    )
+
+    def __repr__(self) -> str:
+        return f"<RecurringExpense id={self.id!r} title={self.title!r} cadence={self.cadence!r}>"
+
+
+# ---------------------------------------------------------------------------
+# SavingsGoal
+# ---------------------------------------------------------------------------
+
+class SavingsGoal(Base):
+    """
+    User savings target with progress tracking and milestone alerts.
+    """
+    __tablename__ = "savings_goals"
+
+    id: Mapped[str] = mapped_column(
+        UUID(as_uuid=False), primary_key=True, server_default=text("gen_random_uuid()")
+    )
+    user_id: Mapped[str] = mapped_column(
+        UUID(as_uuid=False),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    name: Mapped[str] = mapped_column(String(120), nullable=False)
+    category: Mapped[str] = mapped_column(String(64), nullable=False)
+    target_paise: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    current_paise: Mapped[int] = mapped_column(BigInteger, nullable=False, default=0)
+    deadline_label: Mapped[str] = mapped_column(String(64), nullable=False)
+    monthly_pace_paise: Mapped[int] = mapped_column(BigInteger, nullable=False, default=0)
+    priority_weight: Mapped[float] = mapped_column(
+        Float, default=1.0, server_default="1.0", nullable=False
+    )
+    target_months: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    icon_symbol: Mapped[str] = mapped_column(String(16), nullable=False, default="🎯")
+    is_auto_debit: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default="active")
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=_utcnow
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=_utcnow, onupdate=_utcnow
+    )
+
+    user: Mapped["User"] = relationship("User", back_populates="savings_goals")
+
+    __table_args__ = (
+        CheckConstraint("target_paise > 0", name="ck_savings_goals_target_positive"),
+        CheckConstraint("current_paise >= 0", name="ck_savings_goals_current_non_negative"),
+        CheckConstraint("monthly_pace_paise >= 0", name="ck_savings_goals_pace_non_negative"),
+        Index("ix_savings_goals_user_id", "user_id"),
+        Index("ix_savings_goals_user_status", "user_id", "status"),
+    )
+
+    def __repr__(self) -> str:
+        return f"<SavingsGoal id={self.id!r} name={self.name!r} status={self.status!r}>"
+
+
+# ---------------------------------------------------------------------------
+# Notification
+# ---------------------------------------------------------------------------
+
+class Notification(Base):
+    """
+    In-app notification for budget alerts, milestone achievements, and bills.
+    """
+    __tablename__ = "notifications"
+
+    id: Mapped[str] = mapped_column(
+        UUID(as_uuid=False), primary_key=True, server_default=text("gen_random_uuid()")
+    )
+    user_id: Mapped[str] = mapped_column(
+        UUID(as_uuid=False),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    type: Mapped[str] = mapped_column(String(32), nullable=False)
+    title: Mapped[str] = mapped_column(String(160), nullable=False)
+    body: Mapped[str] = mapped_column(Text, nullable=False)
+    is_read: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=_utcnow
+    )
+
+    user: Mapped["User"] = relationship("User", back_populates="notifications")
+
+    __table_args__ = (
+        Index("ix_notifications_user_id", "user_id"),
+        Index("ix_notifications_user_is_read", "user_id", "is_read"),
+        Index("ix_notifications_created_at", "created_at"),
+    )
+
+    def __repr__(self) -> str:
+        return f"<Notification id={self.id!r} type={self.type!r} is_read={self.is_read!r}>"
+
+
+# ---------------------------------------------------------------------------
+# FinAI Chat Message
+# ---------------------------------------------------------------------------
+
+class FinAIChatMessage(Base):
+    """Persisted deterministic FinAI conversation scoped to one user."""
+
+    __tablename__ = "finai_chat_messages"
+
+    id: Mapped[str] = mapped_column(
+        UUID(as_uuid=False), primary_key=True, server_default=text("gen_random_uuid()")
+    )
+    user_id: Mapped[str] = mapped_column(
+        UUID(as_uuid=False),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    role: Mapped[str] = mapped_column(String(16), nullable=False)
+    content: Mapped[str] = mapped_column(Text, nullable=False)
+    intent: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    grounded_metrics_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=_utcnow
+    )
+
+    user: Mapped["User"] = relationship(
+        "User", back_populates="finai_chat_messages"
+    )
+
+    __table_args__ = (
+        CheckConstraint("role IN ('user', 'assistant')", name="ck_finai_chat_messages_role"),
+        Index("ix_finai_chat_messages_user_id", "user_id"),
+    )
+
+    def __repr__(self) -> str:
+        return f"<FinAIChatMessage id={self.id!r} role={self.role!r}>"
+
+
+FinAIMessage = FinAIChatMessage
+finai_messages = FinAIChatMessage.__table__
 

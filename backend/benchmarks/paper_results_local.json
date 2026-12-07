@@ -1,0 +1,109 @@
+{
+  "benchmark_version": "2.0",
+  "database": "finsight_test_disposable",
+  "generated_at_utc": "2026-11-19T17:28:48.777651+00:00",
+  "part": "local",
+  "part_1_property_torture": {
+    "max_conservation_drift_paise": 0.0,
+    "operations": 10000,
+    "pass_count": 10000,
+    "pass_pct": 100.0,
+    "runtime_seconds": 416.399
+  },
+  "part_2_longitudinal": {
+    "damped_engine_shock": {
+      "delta_exp": 0.1,
+      "delta_inc": 0.2,
+      "delta_shock_fraction_of_monthly_income": 0.5,
+      "threshold_sensitivity": {
+        "0.1": {
+          "recourse_feasibility_rate_pct": 100.0,
+          "runway_accuracy_pct": 96.6667
+        },
+        "0.2": {
+          "recourse_feasibility_rate_pct": 100.0,
+          "runway_accuracy_pct": 96.6667
+        },
+        "0.3": {
+          "recourse_feasibility_rate_pct": 100.0,
+          "runway_accuracy_pct": 96.6667
+        }
+      }
+    },
+    "profiles": 30,
+    "table_iv": {
+      "3-Month SMA": {
+        "archetype_mae_pct": {
+          "Debt-Constrained Household": 8.4418,
+          "Salaried Early-Career": 11.0561,
+          "Variable Freelancer": 8.3631
+        },
+        "one_month_income_normalized_mae_pct": 9.287,
+        "three_month_income_normalized_rmse_pct": 11.1264
+      },
+      "FinSight Damped Engine": {
+        "archetype_mae_pct": {
+          "Debt-Constrained Household": 7.9162,
+          "Salaried Early-Career": 9.4899,
+          "Variable Freelancer": 8.1271
+        },
+        "one_month_income_normalized_mae_pct": 8.5111,
+        "three_month_income_normalized_rmse_pct": 11.1649
+      },
+      "Holt-Winters ETS": {
+        "archetype_mae_pct": {
+          "Debt-Constrained Household": 17.6193,
+          "Salaried Early-Career": 15.2457,
+          "Variable Freelancer": 7.3413
+        },
+        "one_month_income_normalized_mae_pct": 13.4021,
+        "three_month_income_normalized_rmse_pct": 15.76
+      },
+      "Naive Last-Month": {
+        "archetype_mae_pct": {
+          "Debt-Constrained Household": 12.4624,
+          "Salaried Early-Career": 5.8154,
+          "Variable Freelancer": 8.6613
+        },
+        "one_month_income_normalized_mae_pct": 8.9797,
+        "three_month_income_normalized_rmse_pct": 12.9109
+      },
+      "Seasonal ARIMA": {
+        "archetype_mae_pct": {
+          "Debt-Constrained Household": 10.833,
+          "Salaried Early-Career": 16.1399,
+          "Variable Freelancer": 12.1798
+        },
+        "one_month_income_normalized_mae_pct": 13.0509,
+        "three_month_income_normalized_rmse_pct": 13.7834
+      }
+    },
+    "test_months": 6,
+    "train_months": 24
+  },
+  "part_4_latency_profiler": {
+    "Double-Entry Ledger Write": {
+      "mean_ms": 29.752,
+      "n": 500,
+      "p50_ms": 25.474,
+      "p95_ms": 55.618,
+      "std_ms": 14.665
+    },
+    "Multi-Horizon Forecast + Risk": {
+      "mean_ms": 41.208,
+      "n": 500,
+      "p50_ms": 34.322,
+      "p95_ms": 82.265,
+      "std_ms": 24.352
+    },
+    "Shock Stress-Test + Recourse": {
+      "mean_ms": 41.1,
+      "n": 500,
+      "p50_ms": 34.268,
+      "p95_ms": 80.125,
+      "std_ms": 25.417
+    }
+  },
+  "random_seed": 20261119,
+  "runtime_seconds": 473.114
+}

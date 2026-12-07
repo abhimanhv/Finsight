@@ -1,0 +1,6259 @@
+{
+  "api_key_configured": true,
+  "benchmark_version": "2.0",
+  "database": "finsight_test_disposable",
+  "execution": {
+    "max_workers": 1,
+    "mode": "paced",
+    "num_queries": 20,
+    "num_runs": 5,
+    "paced_delay_seconds": 1.5
+  },
+  "gemini_request_status": {
+    "blocked_requests": 998,
+    "circuit_open": true,
+    "consecutive_failures": 2,
+    "failed_requests": 2
+  },
+  "generated_at_utc": "2026-11-22T18:21:45.496950+00:00",
+  "model": "gemini-flash-latest",
+  "part": "llm",
+  "query_count": 20,
+  "random_seed": 20261119,
+  "repeated_runs": 5,
+  "runs": [
+    {
+      "completed_at_utc": "2026-11-22T18:22:15.620026+00:00",
+      "completed_pipelines": [
+        "Prompt-Stuffed LLM",
+        "Vector-RAG LLM",
+        "LLM + Code Execution",
+        "FinAI (No Auditor)",
+        "FinAI (Full Audited)"
+      ],
+      "pipeline_metrics": {
+        "FinAI (Full Audited)": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [
+            38.49830001126975,
+            50.54009996820241,
+            38.78379997331649,
+            40.500200004316866,
+            42.87629993632436,
+            50.83709990140051,
+            52.404999965801835,
+            38.10800006613135,
+            50.978099927306175,
+            40.623600012622774,
+            48.69730002246797,
+            51.82990001048893,
+            42.64170001260936,
+            55.26960000861436,
+            38.62430003937334,
+            49.308499903418124,
+            37.946199998259544,
+            44.188000028952956,
+            40.046799927949905,
+            49.145399942062795
+          ],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 13.333333333333334,
+          "tool_acc_pct": 70.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            }
+          ],
+          "traceability_pct": 21.5
+        },
+        "FinAI (No Auditor)": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [
+            35.17449996434152,
+            44.359900057315826,
+            44.23070000484586,
+            36.68920008931309,
+            48.21779998019338,
+            46.910100034438074,
+            48.223799909465015,
+            44.78739993646741,
+            39.65189994778484,
+            34.65359995607287,
+            36.62490006536245,
+            45.20520009100437,
+            37.331199971958995,
+            45.13910005334765,
+            36.74090001732111,
+            45.20290007349104,
+            30.276200035586953,
+            33.85580005124211,
+            32.17130003031343,
+            40.77169997617602
+          ],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 13.333333333333334,
+          "tool_acc_pct": 70.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            }
+          ],
+          "traceability_pct": 21.5
+        },
+        "LLM + Code Execution": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 0.0,
+          "tool_acc_pct": 0.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            }
+          ],
+          "traceability_pct": 0.0
+        },
+        "Prompt-Stuffed LLM": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [
+            0.003200024366378784,
+            0.010499963536858559,
+            0.0075999414548277855,
+            0.011299969628453255,
+            0.009399955160915852,
+            3447.6418999256566,
+            0.0069999368861317635,
+            0.004700035788118839,
+            0.00800006091594696,
+            0.0028999056667089462,
+            0.007200054824352264,
+            0.0068999361246824265,
+            0.007900060154497623,
+            0.008200062438845634,
+            0.0076999422162771225,
+            0.008199946023523808,
+            0.007400056347250938,
+            0.003400025889277458,
+            0.007400056347250938,
+            0.0069999368861317635
+          ],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 0.0,
+          "tool_acc_pct": 0.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            }
+          ],
+          "traceability_pct": 0.0
+        },
+        "Vector-RAG LLM": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 0.0,
+          "tool_acc_pct": 0.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            }
+          ],
+          "traceability_pct": 0.0
+        }
+      },
+      "run": 1
+    },
+    {
+      "completed_at_utc": "2026-11-22T18:22:45.728404+00:00",
+      "completed_pipelines": [
+        "Prompt-Stuffed LLM",
+        "Vector-RAG LLM",
+        "LLM + Code Execution",
+        "FinAI (No Auditor)",
+        "FinAI (Full Audited)"
+      ],
+      "pipeline_metrics": {
+        "FinAI (Full Audited)": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [
+            43.31970005296171,
+            46.425500069744885,
+            69.53789992257953,
+            90.42039990890771,
+            61.463600024580956,
+            49.47269998956472,
+            36.88490006607026,
+            48.078899970278144,
+            76.47239998914301,
+            114.3898000009358,
+            65.91260002460331,
+            63.60069999936968,
+            37.55020000971854,
+            40.18270003143698,
+            39.683999959379435,
+            40.29809997882694,
+            38.046599947847426,
+            41.55630001332611,
+            48.57780004385859,
+            39.78879994247109
+          ],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 13.333333333333334,
+          "tool_acc_pct": 70.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            }
+          ],
+          "traceability_pct": 21.5
+        },
+        "FinAI (No Auditor)": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [
+            31.963700079359114,
+            36.17510001640767,
+            85.74130001943558,
+            64.40719997044653,
+            48.49239997565746,
+            30.88400000706315,
+            31.82489995379001,
+            50.280399969778955,
+            54.62819989770651,
+            70.37620001938194,
+            49.71649998333305,
+            73.48449993878603,
+            40.90560006443411,
+            38.70039992034435,
+            36.44910000730306,
+            35.66440008580685,
+            31.914799939841032,
+            48.080199980176985,
+            38.27149991411716,
+            39.02510006446391
+          ],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 13.333333333333334,
+          "tool_acc_pct": 70.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            }
+          ],
+          "traceability_pct": 21.5
+        },
+        "LLM + Code Execution": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 0.0,
+          "tool_acc_pct": 0.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            }
+          ],
+          "traceability_pct": 0.0
+        },
+        "Prompt-Stuffed LLM": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [
+            0.0068999361246824265,
+            0.008599949069321156,
+            0.019299914129078388,
+            0.007100054062902927,
+            0.015900004655122757,
+            0.00700005330145359,
+            0.008899951353669167,
+            0.00909995287656784,
+            0.010699965059757233,
+            0.00879995059221983,
+            0.007500057108700275,
+            0.016200006939470768,
+            0.0078000593930482864,
+            0.00870006624609232,
+            0.0076999422162771225,
+            0.0073999399319291115,
+            0.009400071576237679,
+            0.008400063961744308,
+            0.010299962013959885,
+            0.0067999353632330894
+          ],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 0.0,
+          "tool_acc_pct": 0.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            }
+          ],
+          "traceability_pct": 0.0
+        },
+        "Vector-RAG LLM": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 0.0,
+          "tool_acc_pct": 0.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            }
+          ],
+          "traceability_pct": 0.0
+        }
+      },
+      "run": 2
+    },
+    {
+      "completed_at_utc": "2026-11-22T18:23:15.849612+00:00",
+      "completed_pipelines": [
+        "Prompt-Stuffed LLM",
+        "Vector-RAG LLM",
+        "LLM + Code Execution",
+        "FinAI (No Auditor)",
+        "FinAI (Full Audited)"
+      ],
+      "pipeline_metrics": {
+        "FinAI (Full Audited)": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [
+            37.56259998772293,
+            40.42450000997633,
+            57.37050005700439,
+            54.796300013549626,
+            73.72400001622736,
+            49.677600036375225,
+            57.0776000386104,
+            37.19310008455068,
+            42.57629998028278,
+            38.43839990440756,
+            39.121300098486245,
+            56.2996999360621,
+            40.457700029946864,
+            44.85430009663105,
+            41.580800083465874,
+            42.94169996865094,
+            49.37910009175539,
+            55.58560008648783,
+            67.47210002504289,
+            42.04080009367317
+          ],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 13.333333333333334,
+          "tool_acc_pct": 70.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            }
+          ],
+          "traceability_pct": 21.500000000000004
+        },
+        "FinAI (No Auditor)": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [
+            32.452299958094954,
+            46.87790002208203,
+            62.594000017270446,
+            47.048799926415086,
+            65.01220003701746,
+            41.30100004840642,
+            63.258400070481,
+            33.18390005733818,
+            38.66199997719377,
+            31.877300003543496,
+            36.70860000420362,
+            44.73660001531243,
+            37.41089999675751,
+            39.21339998487383,
+            35.41300003416836,
+            38.18000003229827,
+            51.19900009594858,
+            47.728899982757866,
+            60.44799997471273,
+            42.99890005495399
+          ],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 13.333333333333334,
+          "tool_acc_pct": 70.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            }
+          ],
+          "traceability_pct": 21.500000000000004
+        },
+        "LLM + Code Execution": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 0.0,
+          "tool_acc_pct": 0.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            }
+          ],
+          "traceability_pct": 0.0
+        },
+        "Prompt-Stuffed LLM": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [
+            0.0069999368861317635,
+            0.01409999094903469,
+            0.008900067768990993,
+            0.0077999429777264595,
+            0.0097999582067132,
+            0.01109996810555458,
+            0.009400071576237679,
+            0.009999959729611874,
+            0.012199976481497288,
+            0.007200054824352264,
+            0.0078000593930482864,
+            0.008800067007541656,
+            0.0069999368861317635,
+            0.013899989426136017,
+            0.007700058631598949,
+            0.007900060154497623,
+            0.007999944500625134,
+            0.009300070814788342,
+            0.013599987141788006,
+            0.02150004729628563
+          ],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 0.0,
+          "tool_acc_pct": 0.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            }
+          ],
+          "traceability_pct": 0.0
+        },
+        "Vector-RAG LLM": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 0.0,
+          "tool_acc_pct": 0.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            }
+          ],
+          "traceability_pct": 0.0
+        }
+      },
+      "run": 3
+    },
+    {
+      "completed_at_utc": "2026-11-22T18:23:45.981722+00:00",
+      "completed_pipelines": [
+        "Prompt-Stuffed LLM",
+        "Vector-RAG LLM",
+        "LLM + Code Execution",
+        "FinAI (No Auditor)",
+        "FinAI (Full Audited)"
+      ],
+      "pipeline_metrics": {
+        "FinAI (Full Audited)": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [
+            50.95209996215999,
+            63.11240000650287,
+            57.2563000023365,
+            79.15960007812828,
+            42.87929995916784,
+            40.79610004555434,
+            44.128499925136566,
+            38.00739999860525,
+            39.54600007273257,
+            51.174100022763014,
+            89.00239993818104,
+            46.30879999604076,
+            59.59119996987283,
+            43.18180005066097,
+            53.36330004502088,
+            43.906700098887086,
+            61.8375000776723,
+            40.63629999291152,
+            60.51370000932366,
+            47.38650005310774
+          ],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 13.333333333333334,
+          "tool_acc_pct": 70.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            }
+          ],
+          "traceability_pct": 21.499999999999996
+        },
+        "FinAI (No Auditor)": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [
+            44.43050001282245,
+            68.67170007899404,
+            37.50510001555085,
+            48.82589995395392,
+            36.92490002140403,
+            38.18269993644208,
+            39.64319999795407,
+            29.98650004155934,
+            32.08379994612187,
+            46.28110001794994,
+            63.41719999909401,
+            32.21800003666431,
+            51.47230008151382,
+            36.690999986603856,
+            44.372000033035874,
+            37.447100039571524,
+            43.85520005598664,
+            35.45559989288449,
+            44.66300003696233,
+            45.4274999210611
+          ],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 13.333333333333334,
+          "tool_acc_pct": 70.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            }
+          ],
+          "traceability_pct": 21.499999999999996
+        },
+        "LLM + Code Execution": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 0.0,
+          "tool_acc_pct": 0.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            }
+          ],
+          "traceability_pct": 0.0
+        },
+        "Prompt-Stuffed LLM": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [
+            0.00800006091594696,
+            0.011100084520876408,
+            0.007500057108700275,
+            0.007600057870149612,
+            0.008599949069321156,
+            0.01379998866468668,
+            0.010399962775409222,
+            0.007500057108700275,
+            0.008599949069321156,
+            0.0100000761449337,
+            0.011600088328123093,
+            0.00870006624609232,
+            0.008600065484642982,
+            0.0072999391704797745,
+            0.00909995287656784,
+            0.008200062438845634,
+            0.007700058631598949,
+            0.0097999582067132,
+            0.0073999399319291115,
+            0.010100076906383038
+          ],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 0.0,
+          "tool_acc_pct": 0.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            }
+          ],
+          "traceability_pct": 0.0
+        },
+        "Vector-RAG LLM": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 0.0,
+          "tool_acc_pct": 0.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            }
+          ],
+          "traceability_pct": 0.0
+        }
+      },
+      "run": 4
+    },
+    {
+      "completed_at_utc": "2026-11-22T18:24:16.103446+00:00",
+      "completed_pipelines": [
+        "Prompt-Stuffed LLM",
+        "Vector-RAG LLM",
+        "LLM + Code Execution",
+        "FinAI (No Auditor)",
+        "FinAI (Full Audited)"
+      ],
+      "pipeline_metrics": {
+        "FinAI (Full Audited)": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [
+            88.66969996597618,
+            37.768400041386485,
+            61.324400012381375,
+            75.95179998315871,
+            47.05379996448755,
+            43.92329999245703,
+            41.42140003386885,
+            41.40650003682822,
+            42.74710000026971,
+            40.06420006044209,
+            38.06819999590516,
+            42.872300022281706,
+            37.29930007830262,
+            38.28490001615137,
+            41.30219994112849,
+            36.27849998883903,
+            50.8339999942109,
+            51.628499990329146,
+            48.58579998835921,
+            43.687099940143526
+          ],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 13.333333333333334,
+          "tool_acc_pct": 70.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            }
+          ],
+          "traceability_pct": 21.499999999999996
+        },
+        "FinAI (No Auditor)": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [
+            75.78660000581294,
+            31.73609997611493,
+            62.451999983750284,
+            65.97440002951771,
+            31.26760001759976,
+            37.78709995094687,
+            52.760799997486174,
+            38.36759994737804,
+            34.610799979418516,
+            31.469700043089688,
+            35.19820002838969,
+            36.831900011748075,
+            33.877399982884526,
+            32.121800002641976,
+            32.382500008679926,
+            34.12409999873489,
+            48.47929999232292,
+            54.88039995543659,
+            43.48959994968027,
+            40.669500012882054
+          ],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 13.333333333333334,
+          "tool_acc_pct": 70.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "evaluate_goal_risk"
+                }
+              ],
+              "tools_used": [
+                "evaluate_goal_risk"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation",
+              "tool_args": [
+                {
+                  "arguments": {},
+                  "name": "get_cashflow_summary"
+                }
+              ],
+              "tools_used": [
+                "get_cashflow_summary"
+              ]
+            }
+          ],
+          "traceability_pct": 21.499999999999996
+        },
+        "LLM + Code Execution": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 0.0,
+          "tool_acc_pct": 0.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            }
+          ],
+          "traceability_pct": 0.0
+        },
+        "Prompt-Stuffed LLM": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [
+            0.0075999414548277855,
+            0.0074999406933784485,
+            0.01209997572004795,
+            0.010599964298307896,
+            0.00800006091594696,
+            0.0076999422162771225,
+            0.008600065484642982,
+            0.0076999422162771225,
+            0.0077999429777264595,
+            0.006900052540004253,
+            0.007899943739175797,
+            0.022700056433677673,
+            0.009699957445263863,
+            0.010200077667832375,
+            0.00800006091594696,
+            0.014999997802078724,
+            0.008999952115118504,
+            0.008400063961744308,
+            0.00909995287656784,
+            0.010800082236528397
+          ],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 0.0,
+          "tool_acc_pct": 0.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            }
+          ],
+          "traceability_pct": 0.0
+        },
+        "Vector-RAG LLM": {
+          "arg_acc_pct": 0.0,
+          "latencies_ms": [],
+          "numeric_consistency_pct": 0.0,
+          "risk_f1_pct": 0.0,
+          "tool_acc_pct": 0.0,
+          "tool_calls": [
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Long-Horizon Critical Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 105.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 110.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 100.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Near-Funded Long-Term Goal"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 9
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 115.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 12,
+                "target_goal": "Emergency Fund"
+              },
+              "expected_tool": "evaluate_goal_risk"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 10
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 7
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 8
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "horizon_months": 6
+              },
+              "expected_tool": "get_cashflow_summary"
+            },
+            {
+              "expected_arguments": {
+                "delta_exp": 0.1,
+                "delta_inc": 0.2,
+                "delta_shock": 120.0,
+                "horizon": 12,
+                "target_goal": null
+              },
+              "expected_tool": "run_stress_simulation"
+            }
+          ],
+          "traceability_pct": 0.0
+        }
+      },
+      "run": 5
+    }
+  ],
+  "table_iii": {
+    "FinAI (Full Audited)": {
+      "argument_accuracy": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "numeric_consistency": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "risk_f1": {
+        "ci95_high": 13.3333,
+        "ci95_low": 13.3333,
+        "mean": 13.3333,
+        "std": 0.0
+      },
+      "tool_accuracy": {
+        "ci95_high": 70.0,
+        "ci95_low": 70.0,
+        "mean": 70.0,
+        "std": 0.0
+      },
+      "traceability": {
+        "ci95_high": 21.5,
+        "ci95_low": 21.5,
+        "mean": 21.5,
+        "std": 0.0
+      }
+    },
+    "FinAI (No Auditor)": {
+      "argument_accuracy": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "numeric_consistency": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "risk_f1": {
+        "ci95_high": 13.3333,
+        "ci95_low": 13.3333,
+        "mean": 13.3333,
+        "std": 0.0
+      },
+      "tool_accuracy": {
+        "ci95_high": 70.0,
+        "ci95_low": 70.0,
+        "mean": 70.0,
+        "std": 0.0
+      },
+      "traceability": {
+        "ci95_high": 21.5,
+        "ci95_low": 21.5,
+        "mean": 21.5,
+        "std": 0.0
+      }
+    },
+    "LLM + Code Execution": {
+      "argument_accuracy": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "numeric_consistency": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "risk_f1": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "tool_accuracy": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "traceability": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "Prompt-Stuffed LLM": {
+      "argument_accuracy": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "numeric_consistency": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "risk_f1": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "tool_accuracy": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "traceability": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "Vector-RAG LLM": {
+      "argument_accuracy": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "numeric_consistency": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "risk_f1": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "tool_accuracy": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "traceability": {
+        "ci95_high": 0.0,
+        "ci95_low": 0.0,
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  },
+  "table_v_llm_rows": {
+    "FinAI Full Pipeline (With Audit)": {
+      "mean_ms": 4881.729,
+      "n": 200,
+      "p50_ms": 2396.252,
+      "p95_ms": 10119.223,
+      "std_ms": 3646.165
+    },
+    "Raw LLM Baseline (No Tools)": {
+      "mean_ms": 3050.556,
+      "n": 20,
+      "p50_ms": 3063.62,
+      "p95_ms": 3424.929,
+      "std_ms": 276.27
+    }
+  }
+}

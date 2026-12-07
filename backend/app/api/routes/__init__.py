@@ -1,0 +1,1 @@
+"""FinAI API routes package."""

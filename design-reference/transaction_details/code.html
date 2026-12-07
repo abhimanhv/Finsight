@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><title>Transaction Details - FinSight</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#0f131d;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary-fixed-variant": "#005137", "tertiary-container": "#00b982", "error": "#ffb4ab", "secondary-fixed": "#e0e0ff", "surface-tint": "#4edea3", "surface-variant": "#313540", "on-secondary": "#131e8c", "tertiary-fixed-dim": "#45dfa4", "secondary-fixed-dim": "#bdc2ff", "on-primary-container": "#00422b", "on-secondary-container": "#a8afff", "on-secondary-fixed": "#000767", "on-tertiary-container": "#00422c", "primary-container": "#10b981", "on-surface": "#dfe2f1", "inverse-surface": "#dfe2f1", "on-secondary-fixed-variant": "#2f3aa3", "on-error": "#690005", "inverse-on-surface": "#2c303b", "outline": "#86948a", "inverse-primary": "#006c49", "on-tertiary-fixed": "#002114", "on-tertiary": "#003825", "on-primary-fixed": "#002113", "error-container": "#93000a", "on-primary-fixed-variant": "#005236", "surface-container-high": "#262a35", "secondary": "#bdc2ff", "secondary-container": "#2f3aa3", "primary-fixed": "#6ffbbe", "primary-fixed-dim": "#4edea3", "outline-variant": "#3c4a42", "surface-container-low": "#171b26", "tertiary-fixed": "#68fcbf", "surface-bright": "#353944", "on-background": "#dfe2f1", "surface-container-lowest": "#0a0e18", "on-error-container": "#ffdad6", "surface-container": "#1c1f2a", "surface-container-highest": "#313540", "on-primary": "#003824", "surface": "#0f131d", "background": "#0f131d", "surface-dim": "#0f131d", "tertiary": "#45dfa4", "on-surface-variant": "#bbcabf", "primary": "#4edea3" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-md": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "space-xl": "2rem", "margin": "1rem", "gutter": "1rem", "space-lg": "1.5rem" }, "fontFamily": { "currency-display": ["Inter"], "body-lg": ["Inter"], "headline-lg": ["Inter"], "headline-xl": ["Inter"], "headline-sm": ["Inter"], "headline-md": ["Inter"], "label-md": ["Inter"], "label-caps": ["Inter"], "body-sm": ["Inter"], "label-sm": ["Inter"], "body-md": ["Inter"], "currency-body": ["Inter"], "currency-large": ["Inter"] }, "fontSize": { "currency-display": ["32px", {"lineHeight": "38px", "fontWeight": "700"}], "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}], "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}], "headline-xl": ["36px", {"lineHeight": "44px", "fontWeight": "700"}], "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}], "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}], "label-md": ["13px", {"lineHeight": "16px", "fontWeight": "600"}], "label-caps": ["10px", {"lineHeight": "12px", "fontWeight": "700"}], "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}], "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}], "currency-body": ["16px", {"lineHeight": "24px", "fontWeight": "600"}], "currency-large": ["24px", {"lineHeight": "32px", "fontWeight": "600"}] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style></head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 left-0 right-0 z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.18)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><a aria-label="Go back" class="w-11 h-11 -ml-1.5 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/40 transition-colors" href="#"><span class="material-symbols-outlined text-[24px]">arrow_back</span></a><div class="flex flex-col"><h1 class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight leading-tight">Transaction Details</h1><span class="font-label-caps text-label-caps text-outline tracking-wider uppercase">FinSight Voucher</span></div></div><div class="flex items-center gap-space-sm"><button aria-label="Share transaction voucher" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">share</span></button><button aria-label="Download PDF receipt" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">download</span></button></div></div></header><main class="flex-1 flex flex-col w-full max-w-[390px] mx-auto px-margin pt-16 pb-12 bg-surface"><div class="flex flex-col w-full pb-10">
+<!-- Simulation Sandbox Pill -->
+<div class="flex items-center justify-center mb-space-md">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high/60 backdrop-blur-md shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest font-semibold">Simulated Record</span>
+</div>
+</div>
+<!-- Hero Receipt Voucher Card -->
+<div class="relative bg-surface-container-low rounded-3xl p-6 mb-space-md text-center shadow-xl overflow-hidden">
+<!-- Ambient Radial Glow -->
+<div class="absolute -top-16 left-1/2 -translate-x-1/2 w-48 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Merchant Icon Frame with subtle depth -->
+<div class="relative mx-auto w-16 h-16 mb-space-sm rounded-2xl bg-surface-container flex items-center justify-center shadow-lg">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-primary-container flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-on-primary-container text-[12px] font-bold">check</span>
+</div>
+</div>
+<!-- Recipient & Subtitle -->
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">Swiggy Gourmet</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Food &amp; Dining • Online Order</p>
+<!-- Prominent Monetary Display -->
+<div class="my-space-md flex items-center justify-center gap-0.5 text-on-surface">
+<span class="font-currency-display text-currency-display font-bold tracking-tight text-on-surface">-₹840.00</span>
+</div>
+<!-- Settlement Badge -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container/20 text-primary mb-3 shadow-sm">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span class="font-label-sm text-label-sm font-medium">Simulated Instant Settlement (Completed)</span>
+</div>
+<!-- Timestamp -->
+<p class="font-body-sm text-body-sm text-outline">Tuesday, 24 October 2024 at 2:15 PM</p>
+</div>
+<!-- Balance & Cash Flow Impact Card -->
+<div class="bg-surface-container-low rounded-2xl p-4 mb-space-md shadow-md">
+<div class="flex items-center justify-between pb-3 mb-3 bg-surface-container/40 -mx-4 -mt-4 px-4 pt-4 rounded-t-2xl">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">account_balance_wallet</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Cash Flow Impact</span>
+</div>
+<span class="font-currency-body text-currency-body text-error font-semibold">-₹840.00</span>
+</div>
+<div class="space-y-3">
+<!-- Debited Account -->
+<div class="flex items-start justify-between gap-3">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Debited From</span>
+<span class="font-body-md text-body-md text-on-surface font-medium mt-0.5">FinSight Demo HDFC Salary</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-1 rounded-md mt-1">•••• 4921</span>
+</div>
+<!-- Budget Allocation Bar -->
+<div class="pt-2">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Dining Budget (Oct)</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">₹4,240 buffer left</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 74%;"></div>
+</div>
+<div class="flex items-center justify-between mt-1.5 font-body-sm text-body-sm text-on-surface-variant">
+<span>₹12,260 spent</span>
+<span class="text-outline">₹16,500 total</span>
+</div>
+</div>
+</div>
+</div>
+<!-- FinAI Spending Guard Callout -->
+<div class="bg-secondary-container/25 rounded-2xl p-4 mb-space-md relative overflow-hidden shadow-md">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-xl bg-secondary-container flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">auto_awesome</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 mb-1">
+<span class="font-label-md text-label-md text-secondary font-semibold">FinAI Spending Guard</span>
+<span class="font-label-caps text-label-caps px-1.5 py-0.5 rounded bg-secondary/20 text-secondary uppercase font-bold">Optimized</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          This order is within your ₹12,000 monthly dining recommendation. You maintain a comfortable <span class="text-secondary font-semibold">₹4,240 buffer</span> for October without affecting your systematic investment target.
+        </p>
+</div>
+</div>
+</div>
+<!-- Detailed Transaction Information Card -->
+<div class="bg-surface-container-low rounded-2xl p-4 mb-space-md shadow-md">
+<h3 class="font-label-md text-label-md text-on-surface font-semibold mb-3">Transaction Details</h3>
+<div class="space-y-3">
+<!-- Item: Type -->
+<div class="flex items-center justify-between py-1">
+<span class="font-body-md text-body-md text-outline">Transaction Type</span>
+<span class="font-body-md text-body-md text-on-surface font-medium text-right">UPI Peer-to-Merchant (P2M)</span>
+</div>
+<!-- Item: Ref ID -->
+<div class="flex items-center justify-between py-1">
+<span class="font-body-md text-body-md text-outline">Reference ID / UTR</span>
+<button class="flex items-center gap-1 text-on-surface hover:text-primary transition-colors group" id="copy-utr-btn" type="button">
+<span class="font-body-md text-body-md font-medium" id="utr-text">FS-SANDBOX-98421094821</span>
+<span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary" id="copy-icon">content_copy</span>
+</button>
+</div>
+<!-- Item: UPI ID -->
+<div class="flex items-center justify-between py-1">
+<span class="font-body-md text-body-md text-outline">VPA / UPI ID</span>
+<span class="font-body-md text-body-md text-on-surface font-medium">swiggy.orders@icici</span>
+</div>
+<!-- Item: Payment Method -->
+<div class="flex items-center justify-between py-1">
+<span class="font-body-md text-body-md text-outline">Payment Method</span>
+<span class="font-body-md text-body-md text-on-surface font-medium text-right">HDFC Simulated Salary</span>
+</div>
+<!-- Item: Mandate Category -->
+<div class="flex items-center justify-between py-1">
+<span class="font-body-md text-body-md text-outline">Mandate / Category</span>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-body-md text-body-md text-on-surface font-medium">Food &amp; Dining (AI Classified)</span>
+</div>
+</div>
+<!-- Item: Transaction Note -->
+<div class="pt-2">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block mb-1">Transaction Note</span>
+<div class="bg-surface-container p-2.5 rounded-xl font-body-sm text-body-sm text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-outline">receipt_long</span>
+<span class="truncate">Gourmet meal delivery - Order #SW-89210</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Action Buttons -->
+<div class="space-y-space-sm mb-space-md">
+<button class="w-full py-3.5 px-4 rounded-xl bg-surface-container-high hover:bg-surface-bright active:scale-[0.98] transition-all flex items-center justify-center gap-2 text-on-surface font-medium shadow-md" type="button">
+<span class="material-symbols-outlined text-[20px] text-primary">arrow_back</span>
+<span class="font-label-md text-label-md">Back to Transaction History</span>
+</button>
+<button class="w-full py-3 px-4 rounded-xl text-on-surface-variant hover:text-on-surface active:scale-[0.98] transition-all flex items-center justify-center gap-2" id="download-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+<span class="font-body-md text-body-md">Download Simulated Receipt (PDF)</span>
+</button>
+</div>
+<!-- Sandbox Legal Disclaimer -->
+<div class="text-center px-4">
+<p class="font-body-sm text-body-sm text-outline leading-relaxed">
+      Simulated sandbox transaction for demonstration purposes only. No real banking network or fiat funds were exchanged.
+    </p>
+</div>
+</div>
+<script>
+  (function() {
+    const copyBtn = document.getElementById('copy-utr-btn');
+    const utrText = document.getElementById('utr-text');
+    const copyIcon = document.getElementById('copy-icon');
+
+    if (copyBtn && utrText && copyIcon) {
+      copyBtn.addEventListener('click', function() {
+        const textToCopy = utrText.innerText;
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          copyIcon.innerText = 'done';
+          copyIcon.classList.add('text-primary');
+          setTimeout(() => {
+            copyIcon.innerText = 'content_copy';
+            copyIcon.classList.remove('text-primary');
+          }, 2000);
+        }).catch(() => {
+          copyIcon.innerText = 'done';
+          setTimeout(() => {
+            copyIcon.innerText = 'content_copy';
+          }, 1500);
+        });
+      });
+    }
+
+    const downloadBtn = document.getElementById('download-btn');
+    if (downloadBtn) {
+      downloadBtn.addEventListener('click', function() {
+        const originalText = downloadBtn.innerHTML;
+        downloadBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] text-primary animate-spin">sync</span><span class="font-body-md text-body-md text-primary">Generating PDF...</span>';
+        setTimeout(() => {
+          downloadBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] text-primary">check_circle</span><span class="font-body-md text-body-md text-primary">Receipt Downloaded</span>';
+          setTimeout(() => {
+            downloadBtn.innerHTML = originalText;
+          }, 2500);
+        }, 1200);
+      });
+    }
+  })();
+</script></main></body></html>

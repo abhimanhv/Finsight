@@ -1,15 +1,18 @@
 {
   "expo": {
-    "name": "mobile",
+    "name": "FinSight",
     "slug": "mobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "backgroundColor": "#0F172A",
     "ios": {
       "supportsTablet": true
     },
     "android": {
+      "package": "com.finsight.app",
+      "backgroundColor": "#0F172A",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -20,6 +23,32 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-status-bar",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow FinSight to access your camera to scan payment QR codes.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#0F172A"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "cd07bc6a-2d6b-461d-b604-41eeb35dd28b"
+      }
+    },
+    "owner": "abhimanhv"
   }
 }

@@ -1,0 +1,128 @@
+{
+  "anomaly_detection": {
+    "baseline_transaction_count": 105,
+    "f1": 1.0,
+    "false_negatives": 0,
+    "false_positives": 0,
+    "injected_outlier_count": 15,
+    "precision": 1.0,
+    "predicted_anomaly_count": 15,
+    "recall": 1.0,
+    "true_positives": 15
+  },
+  "architecture_comparison": {
+    "measurement_notes": {
+      "A_pure_rule_based": "Rigid canonical-phrase router; emits exact grounded figures only for queries it routes.",
+      "B_simulated_unconstrained_llm": "Deterministic synthetic comparator, not a live LLM call; curated intent routing plus seeded paise drift and occasional unsupported numbers.",
+      "C_finsight_hybrid": "Actual app.services.finai.chat with persisted, PostgreSQL-grounded metrics.",
+      "arithmetic_accuracy": "Share of queries whose relevant exact paise values match the seeded oracle; anomaly queries count as correct when the injected outlier is surfaced.",
+      "hallucination_rate": "Unsupported emitted numeric claims divided by all emitted numeric claims."
+    },
+    "paradigms": {
+      "A_pure_rule_based": {
+        "hallucinated_numeric_claim_count": 0,
+        "hallucination_rate_pct": 0.0,
+        "intent_routing_accuracy_pct": 17.5,
+        "mean_end_to_end_latency_ms": 0.012715000775642693,
+        "numeric_claim_count": 27,
+        "numerical_arithmetic_accuracy_pct": 17.5
+      },
+      "B_simulated_unconstrained_llm": {
+        "hallucinated_numeric_claim_count": 142,
+        "hallucination_rate_pct": 86.58536585365853,
+        "intent_routing_accuracy_pct": 77.5,
+        "mean_end_to_end_latency_ms": 0.017799995839595795,
+        "numeric_claim_count": 164,
+        "numerical_arithmetic_accuracy_pct": 0.0
+      },
+      "C_finsight_hybrid": {
+        "hallucinated_numeric_claim_count": 0,
+        "hallucination_rate_pct": 0.0,
+        "intent_routing_accuracy_pct": 95.0,
+        "mean_end_to_end_latency_ms": 14.455550001002848,
+        "numeric_claim_count": 182,
+        "numerical_arithmetic_accuracy_pct": 95.0
+      }
+    },
+    "query_count": 40,
+    "query_distribution": {
+      "affordability": 8,
+      "anomaly": 8,
+      "budget": 8,
+      "cashflow": 8,
+      "goals": 8
+    }
+  },
+  "auto_categorization": {
+    "accuracy": 0.9583333333333334,
+    "labels": [
+      "Fitness",
+      "Food",
+      "Housing",
+      "Income",
+      "Shopping",
+      "Transfer",
+      "Transit",
+      "Utilities"
+    ],
+    "macro_f1": 0.9585836114200964,
+    "macro_precision": 0.9598958333333334,
+    "macro_recall": 0.9583333333333334,
+    "per_class": {
+      "Fitness": {
+        "f1": 0.9655172413793104,
+        "precision": 1.0,
+        "recall": 0.9333333333333333
+      },
+      "Food": {
+        "f1": 0.967741935483871,
+        "precision": 0.9375,
+        "recall": 1.0
+      },
+      "Housing": {
+        "f1": 0.9333333333333333,
+        "precision": 0.9333333333333333,
+        "recall": 0.9333333333333333
+      },
+      "Income": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "Shopping": {
+        "f1": 0.9032258064516129,
+        "precision": 0.875,
+        "recall": 0.9333333333333333
+      },
+      "Transfer": {
+        "f1": 0.9655172413793104,
+        "precision": 1.0,
+        "recall": 0.9333333333333333
+      },
+      "Transit": {
+        "f1": 0.9333333333333333,
+        "precision": 0.9333333333333333,
+        "recall": 0.9333333333333333
+      },
+      "Utilities": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "sample_count": 120
+  },
+  "benchmark_version": 1,
+  "database": "finsight_test_disposable",
+  "expense_forecasting": {
+    "history_count": 12,
+    "mae_inr": 4583.3325,
+    "mae_paise": 458333.25,
+    "mape_pct": 5.714695553210391,
+    "months_per_history": 6,
+    "rmse_inr": 4677.070842597426,
+    "rmse_paise": 467707.08425974264
+  },
+  "generated_at_utc": "2026-11-16T17:53:29.360777+00:00",
+  "random_seed": 20261116
+}

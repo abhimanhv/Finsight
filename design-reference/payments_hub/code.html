@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><title>FinSight</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#0f131d;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary-fixed-variant": "#005137", "tertiary-container": "#00b982", "error": "#ffb4ab", "secondary-fixed": "#e0e0ff", "surface-tint": "#4edea3", "surface-variant": "#313540", "on-secondary": "#131e8c", "tertiary-fixed-dim": "#45dfa4", "secondary-fixed-dim": "#bdc2ff", "on-primary-container": "#00422b", "on-secondary-container": "#a8afff", "on-secondary-fixed": "#000767", "on-tertiary-container": "#00422c", "primary-container": "#10b981", "on-surface": "#dfe2f1", "inverse-surface": "#dfe2f1", "on-secondary-fixed-variant": "#2f3aa3", "on-error": "#690005", "inverse-on-surface": "#2c303b", "outline": "#86948a", "inverse-primary": "#006c49", "on-tertiary-fixed": "#002114", "on-tertiary": "#003825", "on-primary-fixed": "#002113", "error-container": "#93000a", "on-primary-fixed-variant": "#005236", "surface-container-high": "#262a35", "secondary": "#bdc2ff", "secondary-container": "#2f3aa3", "primary-fixed": "#6ffbbe", "primary-fixed-dim": "#4edea3", "outline-variant": "#3c4a42", "surface-container-low": "#171b26", "tertiary-fixed": "#68fcbf", "surface-bright": "#353944", "on-background": "#dfe2f1", "surface-container-lowest": "#0a0e18", "on-error-container": "#ffdad6", "surface-container": "#1c1f2a", "surface-container-highest": "#313540", "on-primary": "#003824", "surface": "#0f131d", "background": "#0f131d", "surface-dim": "#0f131d", "tertiary": "#45dfa4", "on-surface-variant": "#bbcabf", "primary": "#4edea3" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-md": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "space-xl": "2rem", "margin": "1rem", "gutter": "1rem", "space-lg": "1.5rem" }, "fontFamily": { "currency-display": ["Inter"], "body-lg": ["Inter"], "headline-lg": ["Inter"], "headline-xl": ["Inter"], "headline-sm": ["Inter"], "headline-md": ["Inter"], "label-md": ["Inter"], "label-caps": ["Inter"], "body-sm": ["Inter"], "label-sm": ["Inter"], "body-md": ["Inter"], "currency-body": ["Inter"], "currency-large": ["Inter"] }, "fontSize": { "currency-display": ["32px", {"lineHeight": "38px", "fontWeight": "700"}], "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}], "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}], "headline-xl": ["36px", {"lineHeight": "44px", "fontWeight": "700"}], "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}], "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}], "label-md": ["13px", {"lineHeight": "16px", "fontWeight": "600"}], "label-caps": ["10px", {"lineHeight": "12px", "fontWeight": "700"}], "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}], "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}], "currency-body": ["16px", {"lineHeight": "24px", "fontWeight": "600"}], "currency-large": ["24px", {"lineHeight": "32px", "fontWeight": "600"}] } } } };</script></head><body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 left-0 right-0 z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.18)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="FinSight Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1Ujole-qgznv5vtOoJhPFfIjSDl5aFDdb1L60zbP_FUsUwkxgQXFAO0Xz5cB0FdXzDK0d_hR5VgSkbELKskcom-kSGBEEK8j02FFE_9ff9Cjl5YxD9MWaNOju9_haiuvuOgO0jVHGwvtP_68PQGmCpOs4iNSbHFAF1qINgjPVAj-diF53O2oDrWij0LyUaA3G8NAWPCqO8JrkXW_j31RNCbh3b2xiBJhellM6gBH_s"/><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">FinSight</span><span class="px-1.5 py-0.5 rounded-full bg-secondary-container/40 text-secondary font-label-caps text-label-caps uppercase tracking-wider">AI</span></div><span class="sr-only">Payments</span></div><div class="flex items-center gap-space-sm"><span class="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-surface-container-high/60 text-outline font-label-caps text-label-caps uppercase tracking-wider">SANDBOX</span><button aria-label="Notifications" class="relative w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary-container ring-2 ring-surface"></span></button><div class="relative flex items-center justify-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary/40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2PBvYTGO9SH1W2knpW1wqhMTMH8I13pLGNoxvguG2GgTFfEBL_B84CEc06fUlNfX2DsHh_68vy6Y9VEFEP_cQoj0Z0Fq01vxclgh92dwEFWIJrxPHWRKoLMVk3tnS1kO6OIAOb3Tq92PPvypmSzaI6IN9DuyxW1P8EndlElu2zc0kuXY49HiZjKEHMLkO3B3PxDi5GfTRwIIbQWJSPULfRTUcmHYksh7IGP3TIxQ"/></div></div></div></header><main class="flex-1 flex flex-col w-full max-w-[390px] mx-auto px-margin pt-16 pb-28 bg-surface"><div class="flex flex-col w-full space-y-space-md">
+<!-- Sandbox Assurance Notification Banner -->
+<div class="w-full rounded-xl bg-surface-container-high px-space-md py-2.5 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse shrink-0"></div>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">
+        Simulated Sandbox <span class="text-outline">·</span> No Real Money Transferred
+      </p>
+</div>
+<span class="material-symbols-outlined text-[16px] text-outline shrink-0">verified_user</span>
+</div>
+<!-- Primary Hub Actions: Pay, Request, Show QR -->
+<div class="grid grid-cols-3 gap-space-sm w-full">
+<!-- Active Emerald Mode -->
+<button class="flex flex-col items-center justify-center p-3 rounded-xl bg-primary text-on-primary shadow-md active:scale-95 transition-all text-left" id="tab-pay" type="button">
+<div class="w-9 h-9 rounded-full bg-on-primary/10 flex items-center justify-center mb-1.5">
+<span class="material-symbols-outlined text-[20px] text-on-primary">send</span>
+</div>
+<span class="font-label-md text-label-md font-bold text-center leading-tight">Pay UPI</span>
+<span class="font-label-caps text-label-caps opacity-80 mt-0.5">Mobile / VPA</span>
+</button>
+<!-- Request Card -->
+<button class="flex flex-col items-center justify-center p-3 rounded-xl bg-surface-container text-on-surface shadow-sm active:scale-95 transition-all text-left hover:bg-surface-container-high" id="tab-request" type="button">
+<div class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center mb-1.5 text-secondary">
+<span class="material-symbols-outlined text-[20px]">call_received</span>
+</div>
+<span class="font-label-md text-label-md font-semibold text-center leading-tight">Request</span>
+<span class="font-label-caps text-label-caps text-outline mt-0.5">Split Bill</span>
+</button>
+<!-- Show My QR Card -->
+<button class="flex flex-col items-center justify-center p-3 rounded-xl bg-surface-container text-on-surface shadow-sm active:scale-95 transition-all text-left hover:bg-surface-container-high" id="tab-qr" type="button">
+<div class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center mb-1.5 text-primary">
+<span class="material-symbols-outlined text-[20px]">qr_code_2</span>
+</div>
+<span class="font-label-md text-label-md font-semibold text-center leading-tight">Show QR</span>
+<span class="font-label-caps text-label-caps text-outline mt-0.5">Receive Fast</span>
+</button>
+</div>
+<!-- Frequent Recipients Horizontal Carousel -->
+<div class="flex flex-col w-full space-y-space-xs">
+<div class="flex items-center justify-between px-0.5">
+<h2 class="font-label-md text-label-md text-on-surface-variant font-semibold">Frequent Payees</h2>
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-wider font-bold">BHIM UPI Sync</span>
+</div>
+<div class="flex items-center gap-3 overflow-x-auto py-1 scroll-smooth no-scrollbar">
+<!-- Priya Sharma -->
+<button class="recipient-btn flex flex-col items-center shrink-0 w-[68px] group text-center focus:outline-none" onclick="selectPayee('Priya Sharma', 'priya@okaxis', 'PS')" type="button">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-primary font-headline-sm text-headline-sm font-bold shadow-sm transition-transform group-active:scale-95 recipient-avatar">
+          PS
+        </div>
+<span class="font-label-sm text-label-sm text-on-surface truncate w-full mt-1.5">Priya</span>
+<span class="font-label-caps text-label-caps text-outline truncate w-full">okaxis</span>
+</button>
+<!-- Vikram Seth -->
+<button class="recipient-btn flex flex-col items-center shrink-0 w-[68px] group text-center focus:outline-none" onclick="selectPayee('Vikram Seth', 'vikram@okhdfc', 'VS')" type="button">
+<div class="w-12 h-12 rounded-full bg-secondary-container/40 flex items-center justify-center text-secondary font-headline-sm text-headline-sm font-bold shadow-sm transition-transform group-active:scale-95 recipient-avatar ring-2 ring-primary">
+          VS
+        </div>
+<span class="font-label-sm text-label-sm text-on-surface truncate w-full mt-1.5 font-semibold text-primary">Vikram</span>
+<span class="font-label-caps text-label-caps text-outline truncate w-full">okhdfc</span>
+</button>
+<!-- Ananya Roy -->
+<button class="recipient-btn flex flex-col items-center shrink-0 w-[68px] group text-center focus:outline-none" onclick="selectPayee('Ananya Roy', 'ananya@icici', 'AR')" type="button">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-on-tertiary-container bg-tertiary/20 font-headline-sm text-headline-sm font-bold shadow-sm transition-transform group-active:scale-95 recipient-avatar">
+          AR
+        </div>
+<span class="font-label-sm text-label-sm text-on-surface truncate w-full mt-1.5">Ananya</span>
+<span class="font-label-caps text-label-caps text-outline truncate w-full">icici</span>
+</button>
+<!-- Landlord -->
+<button class="recipient-btn flex flex-col items-center shrink-0 w-[68px] group text-center focus:outline-none" onclick="selectPayee('Landlord (R. K.)', 'renthouse@upi', 'RK')" type="button">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant font-headline-sm text-headline-sm font-bold shadow-sm transition-transform group-active:scale-95 recipient-avatar">
+          RK
+        </div>
+<span class="font-label-sm text-label-sm text-on-surface truncate w-full mt-1.5">Landlord</span>
+<span class="font-label-caps text-label-caps text-outline truncate w-full">renthouse</span>
+</button>
+<!-- Add New Payee Button -->
+<button class="flex flex-col items-center shrink-0 w-[68px] group text-center focus:outline-none" type="button">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-outline group-hover:text-primary group-hover:bg-surface-container-high shadow-sm transition-all group-active:scale-95">
+<span class="material-symbols-outlined text-[22px]">add</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline truncate w-full mt-1.5 font-medium">+ New</span>
+<span class="font-label-caps text-label-caps text-outline-variant truncate w-full">VPA / IFSC</span>
+</button>
+</div>
+</div>
+<!-- Dynamic Payee Card Details -->
+<div class="w-full bg-surface-container-low rounded-xl p-3 flex items-center justify-between shadow-sm" id="active-payee-card">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-full bg-secondary-container/40 text-secondary font-label-md text-label-md font-bold flex items-center justify-center shrink-0" id="target-avatar">
+        VS
+      </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate" id="target-name">Vikram Seth</span>
+<span class="font-body-sm text-body-sm text-outline truncate" id="target-vpa">vikram@okhdfc</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-caps text-label-caps uppercase font-bold tracking-wider">Verified UPI</span>
+</div>
+<!-- Interactive Payment Amount Entry Area -->
+<div class="w-full bg-surface-container rounded-xl p-4 flex flex-col items-center justify-center shadow-md relative overflow-hidden">
+<!-- Ambient micro glow -->
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-primary/10 rounded-full blur-2xl pointer-events-none"></div>
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider mb-1">Transfer Amount</span>
+<!-- Currency Display / Input Area -->
+<div class="flex items-center justify-center gap-1 my-1">
+<span class="font-currency-display text-currency-display text-outline font-bold">₹</span>
+<input class="bg-transparent font-currency-display text-currency-display text-on-surface font-bold text-center w-44 focus:outline-none selection:bg-primary-container" id="amount-input" type="text" value="2,500"/>
+</div>
+<!-- Quick Increment Chips -->
+<div class="grid grid-cols-4 gap-1.5 w-full mt-3">
+<button class="py-1.5 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-bright active:scale-95 transition-all text-center font-label-sm text-label-sm font-semibold" onclick="setQuickAmount(500)" type="button">
+        +₹500
+      </button>
+<button class="py-1.5 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-bright active:scale-95 transition-all text-center font-label-sm text-label-sm font-semibold" onclick="setQuickAmount(1000)" type="button">
+        +₹1,000
+      </button>
+<button class="py-1.5 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-bright active:scale-95 transition-all text-center font-label-sm text-label-sm font-semibold" onclick="setQuickAmount(2000)" type="button">
+        +₹2,000
+      </button>
+<button class="py-1.5 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-bright active:scale-95 transition-all text-center font-label-sm text-label-sm font-semibold" onclick="setQuickAmount(5000)" type="button">
+        +₹5,000
+      </button>
+</div>
+<!-- Note / Split Purpose Input -->
+<div class="w-full mt-3.5 flex items-center gap-2 bg-surface-container-low px-3 py-2 rounded-lg">
+<span class="material-symbols-outlined text-[18px] text-outline">description</span>
+<input class="bg-transparent w-full text-on-surface font-body-sm text-body-sm placeholder:text-outline/70 focus:outline-none" id="note-input" placeholder="Dinner bill split, groceries..." type="text"/>
+<span class="material-symbols-outlined text-[16px] text-secondary">auto_awesome</span>
+</div>
+</div>
+<!-- Source Simulated-Account Selector Card -->
+<div class="w-full bg-surface-container-low rounded-xl p-3 shadow-sm flex flex-col space-y-2">
+<div class="flex items-center justify-between text-outline px-1">
+<span class="font-label-caps text-label-caps uppercase tracking-wider font-semibold">Debiting From</span>
+<span class="font-label-caps text-label-caps text-tertiary">Sandbox Ledger</span>
+</div>
+<div class="w-full flex items-center justify-between p-2 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer" id="account-dropdown" onclick="toggleAccountMenu()">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-primary-container/20 text-primary flex items-center justify-center font-label-sm text-label-sm font-bold shrink-0" id="bank-badge">
+          HDFC
+        </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate" id="bank-name">FinSight Demo HDFC Salary Acct •••• 4821</span>
+<span class="font-body-sm text-body-sm text-outline truncate" id="bank-balance">Simulated Balance: ₹1,42,450</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px] shrink-0 transition-transform" id="dropdown-icon">expand_more</span>
+</div>
+<!-- Collapsible Alternative Account -->
+<div class="hidden flex items-center justify-between p-2 rounded-lg bg-surface-container-high/60 hover:bg-surface-container-high transition-colors cursor-pointer" id="alternate-account" onclick="switchAccount()">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-secondary-container/20 text-secondary flex items-center justify-center font-label-sm text-label-sm font-bold shrink-0">
+          ICICI
+        </div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">FinSight Demo ICICI Savings •••• 9012</span>
+<span class="font-body-sm text-body-sm text-outline truncate">Simulated Balance: ₹45,210</span>
+</div>
+</div>
+<span class="font-label-caps text-label-caps text-secondary font-bold uppercase">Switch</span>
+</div>
+</div>
+<!-- Primary Instant Settlement Action CTA -->
+<button class="w-full py-3.5 px-4 rounded-full bg-primary text-on-primary shadow-xl font-label-md text-label-md font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition-all" id="pay-button" onclick="triggerSimulationPayment()" type="button">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+<span id="cta-text">Continue to Pay ₹2,500</span>
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary/60 ml-0.5"></span>
+<span class="font-label-caps text-label-caps uppercase opacity-90 tracking-wider font-semibold">Simulated Instant</span>
+</button>
+<!-- Recent Simulated Transactions Section -->
+<div class="flex flex-col w-full space-y-space-xs pt-1">
+<div class="flex items-center justify-between px-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Recent Sandbox Activity</h3>
+<button class="font-label-md text-label-md text-primary font-semibold hover:underline" type="button">View All</button>
+</div>
+<div class="flex flex-col space-y-2 w-full">
+<!-- Vikram Seth -->
+<div class="w-full p-3 rounded-xl bg-surface-container-low flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-outline shrink-0">
+<span class="material-symbols-outlined text-[20px]">arrow_outward</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Paid to Vikram Seth</span>
+<div class="flex items-center gap-1.5 text-outline">
+<span class="font-body-sm text-body-sm">20 Oct</span>
+<span>·</span>
+<span class="px-1.5 py-0.2 rounded bg-primary/10 text-primary font-label-caps text-label-caps font-bold">Success</span>
+</div>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-currency-body text-currency-body text-on-surface font-bold">-₹1,200</span>
+<p class="font-label-caps text-label-caps text-outline">UPI Txn</p>
+</div>
+</div>
+<!-- Ananya Roy -->
+<div class="w-full p-3 rounded-xl bg-surface-container-low flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/20 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">south_west</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Split from Ananya Roy</span>
+<div class="flex items-center gap-1.5 text-outline">
+<span class="font-body-sm text-body-sm">18 Oct</span>
+<span>·</span>
+<span class="px-1.5 py-0.2 rounded bg-tertiary/10 text-tertiary font-label-caps text-label-caps font-bold">Received</span>
+</div>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-currency-body text-currency-body text-primary font-bold">+₹650</span>
+<p class="font-label-caps text-label-caps text-outline">Split Bill</p>
+</div>
+</div>
+<!-- Electricity Bill -->
+<div class="w-full p-3 rounded-xl bg-surface-container-low flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-outline shrink-0">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Electricity Bill (BESCOM)</span>
+<div class="flex items-center gap-1.5 text-outline">
+<span class="font-body-sm text-body-sm">15 Oct</span>
+<span>·</span>
+<span class="px-1.5 py-0.2 rounded bg-secondary-container/30 text-secondary font-label-caps text-label-caps font-bold">Auto-paid</span>
+</div>
+</div>
+</div>
+<div class="text-right shrink-0">
+<span class="font-currency-body text-currency-body text-on-surface font-bold">-₹1,840</span>
+<p class="font-label-caps text-label-caps text-outline">Utility Mandate</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Highlighting active Payments Tab in Bottom Shell Dock
+  (function setActiveNavTab() {
+    const navLinks = document.querySelectorAll('nav a[data-path]');
+    navLinks.forEach(link => {
+      const isPayments = link.getAttribute('data-path') === 'payments';
+      const icon = link.querySelector('.material-symbols-outlined');
+      const text = link.querySelector('span:not(.material-symbols-outlined)');
+
+      if (isPayments) {
+        link.classList.remove('text-on-surface-variant');
+        link.classList.add('text-primary');
+        if (text) {
+          text.classList.add('text-primary', 'font-bold');
+        }
+        if (icon) {
+          icon.style.fontVariationSettings = "'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24";
+        }
+      } else {
+        link.classList.remove('text-primary');
+        link.classList.add('text-on-surface-variant');
+        if (text) {
+          text.classList.remove('text-primary', 'font-bold');
+        }
+      }
+    });
+  })();
+
+  // Payee selection logic
+  function selectPayee(name, vpa, initials) {
+    document.getElementById('target-name').innerText = name;
+    document.getElementById('target-vpa').innerText = vpa;
+    document.getElementById('target-avatar').innerText = initials;
+  }
+
+  // Quick Amount Selector
+  function setQuickAmount(addValue) {
+    const input = document.getElementById('amount-input');
+    let current = parseInt(input.value.replace(/,/g, ''), 10);
+    if (isNaN(current)) current = 0;
+    const newVal = current + addValue;
+    input.value = newVal.toLocaleString('en-IN');
+    updateCta(input.value);
+  }
+
+  const amountInput = document.getElementById('amount-input');
+  amountInput.addEventListener('input', (e) => {
+    updateCta(e.target.value);
+  });
+
+  function updateCta(val) {
+    const ctaText = document.getElementById('cta-text');
+    ctaText.innerText = 'Continue to Pay ₹' + (val || '0');
+  }
+
+  // Account switching simulation
+  let isHdfc = true;
+  function toggleAccountMenu() {
+    const alternate = document.getElementById('alternate-account');
+    const icon = document.getElementById('dropdown-icon');
+    if (alternate.classList.contains('hidden')) {
+      alternate.classList.remove('hidden');
+      icon.style.transform = 'rotate(180deg)';
+    } else {
+      alternate.classList.add('hidden');
+      icon.style.transform = 'rotate(0deg)';
+    }
+  }
+
+  function switchAccount() {
+    const badge = document.getElementById('bank-badge');
+    const name = document.getElementById('bank-name');
+    const balance = document.getElementById('bank-balance');
+    
+    if (isHdfc) {
+      badge.innerText = 'ICICI';
+      badge.className = 'w-9 h-9 rounded-lg bg-secondary-container/20 text-secondary flex items-center justify-center font-label-sm text-label-sm font-bold shrink-0';
+      name.innerText = 'FinSight Demo ICICI Savings •••• 9012';
+      balance.innerText = 'Simulated Balance: ₹45,210';
+      isHdfc = false;
+    } else {
+      badge.innerText = 'HDFC';
+      badge.className = 'w-9 h-9 rounded-lg bg-primary-container/20 text-primary flex items-center justify-center font-label-sm text-label-sm font-bold shrink-0';
+      name.innerText = 'FinSight Demo HDFC Salary Acct •••• 4821';
+      balance.innerText = 'Simulated Balance: ₹1,42,450';
+      isHdfc = true;
+    }
+    toggleAccountMenu();
+  }
+
+  // Simulation CTA action
+  function triggerSimulationPayment() {
+    const btn = document.getElementById('pay-button');
+    const payee = document.getElementById('target-name').innerText;
+    const amount = document.getElementById('amount-input').value;
+    
+    btn.innerHTML = `<span class="material-symbols-outlined animate-spin text-[20px]">sync</span><span>Simulating UPI PIN Settlement...</span>`;
+    btn.classList.add('opacity-90');
+    
+    setTimeout(() => {
+      btn.className = 'w-full py-3.5 px-4 rounded-full bg-tertiary-container text-on-tertiary shadow-xl font-label-md text-label-md font-bold flex items-center justify-center gap-2 transition-all';
+      btn.innerHTML = `<span class="material-symbols-outlined text-[20px]">check_circle</span><span>Simulated ₹${amount} Sent to ${payee}!</span>`;
+      
+      setTimeout(() => {
+        btn.className = 'w-full py-3.5 px-4 rounded-full bg-primary text-on-primary shadow-xl font-label-md text-label-md font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition-all';
+        btn.innerHTML = `<span class="material-symbols-outlined text-[20px]">lock</span><span id="cta-text">Continue to Pay ₹${amount}</span><span class="w-1.5 h-1.5 rounded-full bg-on-primary/60 ml-0.5"></span><span class="font-label-caps text-label-caps uppercase opacity-90 tracking-wider font-semibold">Simulated Instant</span>`;
+      }, 3000);
+    }, 1200);
+  }
+</script></main><nav class="fixed bottom-0 left-0 right-0 z-50 pb-safe pointer-events-none flex justify-center" data-active-classes="text-primary font-semibold"><div class="pointer-events-auto w-[358px] mb-4 h-16 rounded-full bg-surface-container-low/85 backdrop-blur-2xl shadow-[0_12px_32px_rgba(0,0,0,0.55)] px-space-xs flex items-center justify-between"><a class="flex-1 flex flex-col items-center justify-center h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-0.5 group" data-path="home" href="#"><span class="material-symbols-outlined text-[20px]">home</span><span class="font-label-caps text-label-caps tracking-wide">Home</span></a><a aria-current="page" class="flex-1 flex flex-col items-center justify-center h-12 rounded-full transition-all gap-0.5 group text-primary font-semibold" data-path="payments" href="#"><span class="material-symbols-outlined text-[20px]">north_east</span><span class="font-label-caps text-label-caps tracking-wide">Payments</span></a><a class="flex-1 flex flex-col items-center justify-center h-12 rounded-full text-secondary hover:text-secondary-fixed transition-all gap-0.5 group relative" data-path="finai" href="#"><div class="absolute -top-1.5 w-8 h-8 rounded-full bg-secondary-container/20 blur-sm pointer-events-none"></div><span class="material-symbols-outlined text-[22px] text-secondary">auto_awesome</span><span class="font-label-caps text-label-caps tracking-wide text-secondary">FinAI</span></a><a class="flex-1 flex flex-col items-center justify-center h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-0.5 group" data-path="insights" href="#"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span class="font-label-caps text-label-caps tracking-wide">Insights</span></a><a class="flex-1 flex flex-col items-center justify-center h-12 rounded-full text-on-surface-variant hover:text-on-surface transition-all gap-0.5 group" data-path="goals" href="#"><span class="material-symbols-outlined text-[20px]">flag</span><span class="font-label-caps text-label-caps tracking-wide">Goals</span></a></div></nav></body></html>

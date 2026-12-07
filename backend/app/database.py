@@ -13,6 +13,19 @@ else:
     load_dotenv(override=True)
 
 
+def normalize_database_url(url: str) -> str:
+    """
+    Normalize standard PostgreSQL URLs (e.g. postgres:// or postgresql:// from
+    Render, Neon, or Supabase) to use SQLAlchemy's psycopg3 driver.
+    """
+    trimmed = url.strip()
+    if trimmed.startswith("postgres://"):
+        return "postgresql+psycopg://" + trimmed[len("postgres://"):]
+    if trimmed.startswith("postgresql://"):
+        return "postgresql+psycopg://" + trimmed[len("postgresql://"):]
+    return trimmed
+
+
 def get_database_url():
     """
     Construct the PostgreSQL connection URL from environment variables.
@@ -21,7 +34,7 @@ def get_database_url():
     """
     db_url = os.getenv("DATABASE_URL")
     if db_url:
-        return db_url
+        return normalize_database_url(db_url)
 
     user = os.getenv("DB_USER", "postgres")
     password = os.getenv("DB_PASSWORD", "")
@@ -39,15 +52,17 @@ def get_database_url():
     )
 
 
-def create_db_engine(url: str | None = None):
+def create_db_engine(url: str | URL | None = None):
     """
     Create a SQLAlchemy engine with connection timeout and pre-ping verification.
     """
     target_url = url or get_database_url()
+    if isinstance(target_url, str):
+        target_url = normalize_database_url(target_url)
     return create_engine(
         target_url,
         pool_pre_ping=True,
-        connect_args={"connect_timeout": 3},
+        connect_args={"connect_timeout": 10},
     )
 
 
