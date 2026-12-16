@@ -3,6 +3,9 @@ import {
   apiGet,
   apiPost,
   apiRequest,
+  getApiBaseUrl,
+  normalizeApiBaseUrl,
+  registerApiBaseUrlChangeHandler,
   type ApiRequestOptions,
   type MultiHorizonForecastResponse,
   type StressTestParams,
@@ -117,25 +120,65 @@ function parseAuthResponse(value: unknown): AuthResponse {
   };
 }
 
-async function persistAuthResponse(value: unknown): Promise<AuthResponse> {
+registerApiBaseUrlChangeHandler(async ({ previousUrl, nextUrl }) => {
+  if (normalizeApiBaseUrl(previousUrl) === normalizeApiBaseUrl(nextUrl)) {
+    return;
+  }
+  sessionGeneration += 1;
+  refreshInFlight = null;
+  const previousTokens = await readAuthTokens().catch(() => null);
+  await clearAuthTokens().catch(() => undefined);
+  publishUser(null);
+
+  if (previousTokens?.refreshToken && normalizeApiBaseUrl(previousUrl)) {
+    void apiPost<void>(
+      '/auth/logout',
+      { refresh_token: previousTokens.refreshToken },
+      { baseUrl: previousUrl },
+    ).catch(() => undefined);
+  }
+});
+
+async function persistAuthResponse(value: unknown, serverUrl: string): Promise<AuthResponse> {
   const response = parseAuthResponse(value);
-  await saveAuthTokens({
-    accessToken: response.access_token,
-    refreshToken: response.refresh_token,
-  });
+  await saveAuthTokens(
+    {
+      accessToken: response.access_token,
+      refreshToken: response.refresh_token,
+    },
+    serverUrl,
+  );
   await saveCachedUserProfile(response.user);
   publishUser(response.user);
   return response;
 }
 
 export async function register(credentials: RegisterCredentials): Promise<UserProfile> {
-  const response = await apiPost<unknown>('/auth/register', credentials, { timeoutMs: 55000 });
-  return (await persistAuthResponse(response)).user;
+  sessionGeneration += 1;
+  const generation = sessionGeneration;
+  const serverUrl = getApiBaseUrl();
+  const response = await apiPost<unknown>('/auth/register', credentials, {
+    baseUrl: serverUrl,
+    timeoutMs: 55000,
+  });
+  if (generation !== sessionGeneration || normalizeApiBaseUrl(getApiBaseUrl()) !== normalizeApiBaseUrl(serverUrl)) {
+    throw new ApiError('Server changed during registration. Please try again.', 'configuration');
+  }
+  return (await persistAuthResponse(response, serverUrl)).user;
 }
 
 export async function login(credentials: LoginCredentials): Promise<UserProfile> {
-  const response = await apiPost<unknown>('/auth/login', credentials, { timeoutMs: 55000 });
-  return (await persistAuthResponse(response)).user;
+  sessionGeneration += 1;
+  const generation = sessionGeneration;
+  const serverUrl = getApiBaseUrl();
+  const response = await apiPost<unknown>('/auth/login', credentials, {
+    baseUrl: serverUrl,
+    timeoutMs: 55000,
+  });
+  if (generation !== sessionGeneration || normalizeApiBaseUrl(getApiBaseUrl()) !== normalizeApiBaseUrl(serverUrl)) {
+    throw new ApiError('Server changed during sign-in. Please try again.', 'configuration');
+  }
+  return (await persistAuthResponse(response, serverUrl)).user;
 }
 
 async function rotateRefreshToken(
@@ -146,20 +189,30 @@ async function rotateRefreshToken(
   if (!refreshInFlight) {
     refreshInFlight = (async () => {
       assertSessionActive(generation);
-      const currentTokens = tokens ?? (await readAuthTokens());
+      const requestBaseUrl = getApiBaseUrl();
+      const currentTokens = tokens ?? (await readAuthTokens(requestBaseUrl));
       if (!currentTokens) {
         throw new ApiError('Your session has expired. Please sign in again.', 'http', 401);
       }
 
       try {
-        const response = await apiPost<unknown>('/auth/refresh', {
-          refresh_token: currentTokens.refreshToken,
-        });
+        const response = await apiPost<unknown>(
+          '/auth/refresh',
+          { refresh_token: currentTokens.refreshToken },
+          { baseUrl: requestBaseUrl },
+        );
+        assertSessionActive(generation);
+        if (normalizeApiBaseUrl(getApiBaseUrl()) !== normalizeApiBaseUrl(requestBaseUrl)) {
+          throw new ApiError('Server changed during session refresh. Please sign in again.', 'http', 401);
+        }
         const refreshed = parseAuthResponse(response);
-        await saveAuthTokens({
-          accessToken: refreshed.access_token,
-          refreshToken: refreshed.refresh_token,
-        });
+        await saveAuthTokens(
+          {
+            accessToken: refreshed.access_token,
+            refreshToken: refreshed.refresh_token,
+          },
+          requestBaseUrl,
+        );
         await saveCachedUserProfile(refreshed.user);
         if (!logoutInProgress && generation === sessionGeneration) {
           publishUser(refreshed.user);
@@ -189,7 +242,7 @@ export async function getOptimisticCachedSession(): Promise<{
   user: UserProfile | null;
 }> {
   const [tokens, cachedUser] = await Promise.all([
-    readAuthTokens(),
+    readAuthTokens(getApiBaseUrl()),
     readCachedUserProfile(),
   ]);
   if (!tokens) {
@@ -201,7 +254,8 @@ export async function getOptimisticCachedSession(): Promise<{
 export async function restoreSession(): Promise<UserProfile | null> {
   const generation = sessionGeneration;
   assertSessionActive(generation);
-  const tokens = await readAuthTokens();
+  const requestBaseUrl = getApiBaseUrl();
+  const tokens = await readAuthTokens(requestBaseUrl);
   assertSessionActive(generation);
   if (!tokens) {
     return null;
@@ -209,10 +263,14 @@ export async function restoreSession(): Promise<UserProfile | null> {
 
   try {
     const user = await apiGet<unknown>('/auth/me', {
+      baseUrl: requestBaseUrl,
       headers: { Authorization: `Bearer ${tokens.accessToken}` },
       timeoutMs: 25000,
     });
     assertSessionActive(generation);
+    if (normalizeApiBaseUrl(getApiBaseUrl()) !== normalizeApiBaseUrl(requestBaseUrl)) {
+      return null;
+    }
     const parsedUser = parseUser(user);
     await saveCachedUserProfile(parsedUser);
     return parsedUser;
@@ -242,28 +300,39 @@ export async function restoreSession(): Promise<UserProfile | null> {
 export async function logout(): Promise<string | null> {
   logoutInProgress = true;
   sessionGeneration += 1;
+  refreshInFlight = null;
   let logoutError: string | null = null;
+  const currentBaseUrl = getApiBaseUrl();
+  let tokens: AuthTokens | null = null;
 
   try {
-    if (refreshInFlight) {
-      await refreshInFlight.catch(() => undefined);
-    }
+    tokens = await readAuthTokens();
+  } catch {
+    tokens = null;
+  }
 
-    const tokens = await readAuthTokens();
-    if (tokens) {
-      await apiPost<void>('/auth/logout', { refresh_token: tokens.refreshToken });
+  try {
+    await clearAuthTokens();
+  } catch (error) {
+    logoutError = error instanceof Error
+      ? `Could not clear secure session storage: ${error.message}`
+      : 'Could not clear secure session storage.';
+  }
+  publishUser(null);
+
+  try {
+    if (tokens && normalizeApiBaseUrl(currentBaseUrl)) {
+      await apiPost<void>(
+        '/auth/logout',
+        { refresh_token: tokens.refreshToken },
+        { baseUrl: currentBaseUrl },
+      );
     }
   } catch (error) {
-    logoutError = error instanceof Error ? error.message : 'Could not revoke the server session.';
-  } finally {
-    try {
-      await clearAuthTokens();
-    } catch (error) {
-      logoutError = error instanceof Error
-        ? `Could not clear secure session storage: ${error.message}`
-        : 'Could not clear secure session storage.';
+    if (!logoutError) {
+      logoutError = error instanceof Error ? error.message : 'Could not revoke the server session.';
     }
-    publishUser(null);
+  } finally {
     logoutInProgress = false;
   }
 
@@ -289,14 +358,15 @@ export async function authenticatedRequest<T>(
 ): Promise<T> {
   const generation = sessionGeneration;
   assertSessionActive(generation);
-  const tokens = await readAuthTokens();
+  const requestBaseUrl = options.baseUrl ?? getApiBaseUrl();
+  const tokens = await readAuthTokens(requestBaseUrl);
   assertSessionActive(generation);
   if (!tokens) {
     throw new ApiError('Authentication is required. Please sign in.', 'http', 401);
   }
 
   try {
-    return await apiRequest<T>(path, withBearerToken(options, tokens.accessToken));
+    return await apiRequest<T>(path, withBearerToken({ ...options, baseUrl: requestBaseUrl }, tokens.accessToken));
   } catch (error) {
     if (!(error instanceof ApiError) || error.statusCode !== 401) {
       throw error;
@@ -304,6 +374,9 @@ export async function authenticatedRequest<T>(
   }
 
   assertSessionActive(generation);
+  if (normalizeApiBaseUrl(getApiBaseUrl()) !== normalizeApiBaseUrl(requestBaseUrl)) {
+    throw new ApiError('Server changed. Please sign in again.', 'http', 401);
+  }
   const refreshed = await rotateRefreshToken(tokens, generation);
   assertSessionActive(generation);
   const method = (options.method ?? 'GET').toUpperCase();
@@ -315,7 +388,7 @@ export async function authenticatedRequest<T>(
     );
   }
 
-  return apiRequest<T>(path, withBearerToken(options, refreshed.access_token));
+  return apiRequest<T>(path, withBearerToken({ ...options, baseUrl: requestBaseUrl }, refreshed.access_token));
 }
 
 export function authenticatedGet<T>(

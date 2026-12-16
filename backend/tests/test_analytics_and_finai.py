@@ -415,3 +415,51 @@ def test_finai_gemini_grounded_synthesis_and_fallback(db_session, monkeypatch):
     assert fallback_body["grounded_metrics"]["synthesis_mode"] == "deterministic_fallback"
     assert "no recorded transactions" in fallback_body["assistant_message"]["content"]
     assert calls == 6
+
+
+def test_opening_balance_not_treated_as_income_in_cashflow_or_forecast(db_session, monkeypatch):
+    from app.services import analytics
+
+    client, user, account, headers = _client_and_user(db_session, monkeypatch)
+    now = datetime.now(timezone.utc)
+    month_key = now.strftime("%Y-%m")
+
+    # Opening balance sets initial funds without inflating monthly cashflow or recurring income
+    opening_tx = Transaction(
+        user_id=user.id,
+        transaction_type=TransactionType.OPENING_BALANCE,
+        status=TransactionStatus.POSTED,
+        amount_paise=400_000,
+        destination_account_id=account.id,
+        description="Opening balance",
+        transacted_at=now,
+    )
+    db_session.add(opening_tx)
+    db_session.flush()
+    db_session.add(
+        LedgerEntry(
+            transaction_id=opening_tx.id,
+            account_id=account.id,
+            direction=LedgerDirection.CREDIT,
+            amount_paise=400_000,
+        )
+    )
+    db_session.commit()
+
+    # Regular deposit is recorded income
+    _add_posted_transaction(
+        db_session,
+        user_id=user.id,
+        account_id=account.id,
+        amount_paise=150_000,
+        transaction_type=TransactionType.DEPOSIT,
+        transacted_at=now,
+    )
+
+    cashflow = analytics.compute_monthly_cashflow(db_session, user.id, month_key)
+    assert cashflow["inflow_paise"] == 150_000
+    assert cashflow["outflow_paise"] == 0
+
+    forecast = analytics.forecast_multi_horizon_cashflow(db_session, user.id, horizon_months=3)
+    assert forecast["projections"][0]["variable_income_paise"] == 150_000
+    assert forecast["initial_unencumbered_liquid_reserves_paise"] == 550_000

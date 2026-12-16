@@ -1,11 +1,11 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, ActivityIndicator } from 'react-native';
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import * as SecureStore from 'expo-secure-store';
 import * as Crypto from 'expo-crypto';
 import { Radii, Spacing, Typography, useTheme, ThemeColors } from '../theme';
 import { ApiError } from '../services/api';
-import { authenticatedPost } from '../services/auth';
+import { authenticatedGet, authenticatedPost } from '../services/auth';
 
 type PinScreenRouteParams = {
   paymentData?: {
@@ -13,8 +13,17 @@ type PinScreenRouteParams = {
     amount: number;
     note: string;
     account: any;
+    idempotencyKey?: string;
   };
 };
+
+interface PinStatusResponse {
+  has_pin: boolean;
+  is_locked: boolean;
+  locked_until?: string | null;
+}
+
+const PIN_PATTERN = /^\d{4,6}$/;
 
 export default function VerifyPinScreen() {
   const navigation = useNavigation<any>();
@@ -24,116 +33,167 @@ export default function VerifyPinScreen() {
   const { colors, isDark } = useTheme();
   const styles = useMemo(() => getStyles(colors, isDark), [colors, isDark]);
 
-  const [storedHash, setStoredHash] = useState<string | null>(null);
   const [pin, setPin] = useState('');
   const [confirmPin, setConfirmPin] = useState('');
   const [mode, setMode] = useState<'setup' | 'verify'>('verify');
-  const [attempts, setAttempts] = useState(0);
+  const [checkingStatus, setCheckingStatus] = useState(true);
   const [locked, setLocked] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const submittingRef = useRef(false);
+  const fallbackKeyRef = useRef<string | null>(null);
+
+  const getStableIdempotencyKey = (provided?: string) => {
+    if (provided && provided.trim()) {
+      return provided.trim();
+    }
+    if (!fallbackKeyRef.current) {
+      try {
+        fallbackKeyRef.current = `fs-p2p-${Crypto.randomUUID()}`;
+      } catch {
+        fallbackKeyRef.current = `fs-p2p-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+      }
+    }
+    return fallbackKeyRef.current;
+  };
 
   useEffect(() => {
-    // load stored PIN hash
-    SecureStore.getItemAsync('userPinHash').then((hash) => {
-      if (hash) {
-        setStoredHash(hash);
+    let active = true;
+    // Remove any legacy device-local PIN hash; PIN authorization is enforced server-side.
+    void SecureStore.deleteItemAsync('userPinHash').catch(() => undefined);
+
+    authenticatedGet<PinStatusResponse>('/auth/pin/status')
+      .then((status) => {
+        if (!active) return;
+        setMode(status.has_pin ? 'verify' : 'setup');
+        setLocked(Boolean(status.is_locked));
+      })
+      .catch(() => {
+        if (!active) return;
         setMode('verify');
-      } else {
-        setMode('setup');
-      }
-    });
+      })
+      .finally(() => {
+        if (active) setCheckingStatus(false);
+      });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   const handleSetup = async () => {
-    if (!pin || pin.length < 4) {
-      Alert.alert('PIN must be at least 4 digits');
+    if (checkingStatus || isSubmitting || submittingRef.current) {
+      return;
+    }
+    if (!PIN_PATTERN.test(pin)) {
+      Alert.alert('Invalid PIN', 'Payment PIN must be 4 to 6 numeric digits.');
       return;
     }
     if (pin !== confirmPin) {
       Alert.alert('PIN entries do not match');
       return;
     }
-    const hash = await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, pin);
-    await SecureStore.setItemAsync('userPinHash', hash);
-    setStoredHash(hash);
-    setMode('verify');
-    setPin('');
-    setConfirmPin('');
-    Alert.alert('PIN set successfully');
+
+    submittingRef.current = true;
+    setIsSubmitting(true);
+    try {
+      const status = await authenticatedPost<PinStatusResponse>('/auth/pin', { pin });
+      setMode(status.has_pin ? 'verify' : 'setup');
+      setLocked(Boolean(status.is_locked));
+      setPin('');
+      setConfirmPin('');
+      Alert.alert('PIN set successfully');
+    } catch (err: unknown) {
+      Alert.alert(
+        'Could Not Save PIN',
+        err instanceof Error ? err.message : 'Unable to configure payment PIN.',
+      );
+    } finally {
+      setIsSubmitting(false);
+      submittingRef.current = false;
+    }
   };
 
   const handleVerify = async () => {
-    if (locked || isSubmitting) {
+    if (checkingStatus || locked || isSubmitting || submittingRef.current) {
       if (locked) Alert.alert('Too many failed attempts. Try again later.');
       return;
     }
-    if (!pin) {
-      Alert.alert('Enter PIN');
+    if (!PIN_PATTERN.test(pin)) {
+      Alert.alert('Invalid PIN', 'Enter your 4 to 6 digit payment PIN.');
       return;
     }
-    const hash = await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, pin);
-    if (hash === storedHash) {
-      // PIN correct – proceed with payment
-      if (!paymentData) {
-        Alert.alert(
-          'Missing Payment Details',
-          'Payment details could not be found. Returning to payments.',
-          [{ text: 'OK', onPress: () => navigation.goBack() }]
-        );
-        return;
-      }
+    if (!paymentData) {
+      Alert.alert(
+        'Missing Payment Details',
+        'Payment details could not be found. Returning to payments.',
+        [{ text: 'OK', onPress: () => navigation.goBack() }]
+      );
+      return;
+    }
 
-      const { recipient, amount, note, account } = paymentData;
-      const currentBalanceRupees = account.balance_paise != null
-        ? account.balance_paise / 100
-        : (typeof account.balanceRupees === 'number' ? account.balanceRupees : 0);
-      const balanceAfter = Math.max(0, currentBalanceRupees - amount);
-      const refId = `FS-SANDBOX-${Date.now().toString().slice(-8)}${Math.floor(1000 + Math.random() * 9000)}`;
-      const nowStr = new Date().toLocaleString('en-IN', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-        hour: 'numeric',
-        minute: 'numeric',
-        hour12: true,
-      });
+    submittingRef.current = true;
+    setIsSubmitting(true);
 
-      setIsSubmitting(true);
+    const { recipient, amount, note, account, idempotencyKey } = paymentData;
+    const stableIdempotencyKey = getStableIdempotencyKey(idempotencyKey);
+    const currentBalanceRupees = account.balance_paise != null
+      ? account.balance_paise / 100
+      : (typeof account.balanceRupees === 'number' ? account.balanceRupees : 0);
+    const balanceAfter = Math.max(0, currentBalanceRupees - amount);
+    const nowStr = new Date().toLocaleString('en-IN', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      hour: 'numeric',
+      minute: 'numeric',
+      hour12: true,
+    });
 
-      try {
-        const body = await authenticatedPost<{ reference?: string; id?: string }>(
-          '/payments',
-          {
-            source_account_id: account.id,
-            amount_paise: Math.round(amount * 100),
-            recipient_handle: recipient.handle,
-            recipient_confirmed: true,
-            idempotency_key: refId,
+    try {
+      const body = await authenticatedPost<{ reference?: string; id?: string }>(
+        '/payments',
+        {
+          source_account_id: account.id,
+          amount_paise: Math.round(amount * 100),
+          recipient_handle: recipient.handle,
+          recipient_confirmed: true,
+          pin,
+          idempotency_key: stableIdempotencyKey,
+          note,
+        },
+        { timeoutMs: 10000 },
+      );
+
+      setPin('');
+      navigation.navigate('MainTabs', {
+        screen: 'Payments',
+        params: {
+          paymentSuccess: {
+            referenceId: body.reference || body.id || stableIdempotencyKey,
+            timestamp: nowStr,
+            reconciledBalance: balanceAfter,
+            recipient,
+            amount,
             note,
+            account,
           },
-          { timeoutMs: 10000 },
-        );
-        setIsSubmitting(false);
-
-        navigation.navigate('MainTabs', {
-          screen: 'Payments',
-          params: {
-            paymentSuccess: {
-              referenceId: body.reference || body.id || refId,
-              timestamp: nowStr,
-              reconciledBalance: balanceAfter,
-              recipient,
-              amount,
-              note,
-              account,
-            },
-            paymentResultId: refId,
-          },
-        });
-      } catch (err: unknown) {
-        setIsSubmitting(false);
-        setPin('');
+          paymentResultId: stableIdempotencyKey,
+        },
+      });
+    } catch (err: unknown) {
+      setPin('');
+      if (err instanceof ApiError && err.statusCode === 429) {
+        setLocked(true);
+        Alert.alert('Maximum attempts exceeded', 'Too many failed PIN attempts. Try again later.');
+      } else if (err instanceof ApiError && err.statusCode === 403) {
+        if (err.message.toLowerCase().includes('configured')) {
+          setMode('setup');
+          Alert.alert('Set Payment PIN', 'Please create your payment PIN before sending money.');
+        } else {
+          Alert.alert('Incorrect PIN', 'Please check your payment PIN and try again.');
+        }
+      } else {
         const failureReason = err instanceof ApiError && err.kind === 'timeout'
           ? 'Connection timed out. The backend is not reachable.'
           : err instanceof Error
@@ -148,16 +208,9 @@ export default function VerifyPinScreen() {
           ],
         );
       }
-    } else {
-      const newAttempts = attempts + 1;
-      setAttempts(newAttempts);
-      if (newAttempts >= 5) {
-        setLocked(true);
-        Alert.alert('Maximum attempts exceeded. PIN entry locked.');
-      } else {
-        Alert.alert('Incorrect PIN');
-      }
-      setPin('');
+    } finally {
+      setIsSubmitting(false);
+      submittingRef.current = false;
     }
   };
 
@@ -210,12 +263,12 @@ export default function VerifyPinScreen() {
         )}
 
         <TouchableOpacity
-          style={[styles.button, (locked || isSubmitting) && styles.buttonDisabled]}
+          style={[styles.button, (checkingStatus || locked || isSubmitting) && styles.buttonDisabled]}
           onPress={mode === 'setup' ? handleSetup : handleVerify}
-          disabled={locked || isSubmitting}
+          disabled={checkingStatus || locked || isSubmitting}
           activeOpacity={0.85}
         >
-          {isSubmitting ? (
+          {checkingStatus || isSubmitting ? (
             <ActivityIndicator color={colors.onPrimary || '#ffffff'} size="small" />
           ) : (
             <Text style={styles.buttonText}>{mode === 'setup' ? 'Save PIN' : 'Verify & Pay'}</Text>

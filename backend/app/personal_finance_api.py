@@ -220,8 +220,8 @@ def _calculate_category_spent(db: Session, user_id: str, category_name: str, mon
     start_dt = datetime(year, month, 1, tzinfo=timezone.utc)
     end_dt = datetime(next_year, next_month, 1, tzinfo=timezone.utc)
 
-    # Sum debit transactions for this user within date range matching category
-    # Debit transactions have source_account_id != None or debit transaction types
+    # Sum eligible expense transactions for this user within date range matching category
+    # Exclude internal TRANSFERs and include offline CASH_EXPENSE transactions.
     stmt = (
         select(func.coalesce(func.sum(models.Transaction.amount_paise), 0))
         .join(models.Category, models.Transaction.category_id == models.Category.id, isouter=True)
@@ -230,7 +230,13 @@ def _calculate_category_spent(db: Session, user_id: str, category_name: str, mon
             models.Transaction.status == models.TransactionStatus.POSTED,
             models.Transaction.transacted_at >= start_dt,
             models.Transaction.transacted_at < end_dt,
-            models.Transaction.source_account_id.isnot(None),
+            models.Transaction.transaction_type.in_(
+                (
+                    models.TransactionType.UPI_PAYMENT,
+                    models.TransactionType.WITHDRAWAL,
+                    models.TransactionType.CASH_EXPENSE,
+                )
+            ),
             or_(
                 func.lower(models.Category.name) == category_name.lower(),
                 func.lower(models.Transaction.description) == category_name.lower(),

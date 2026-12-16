@@ -43,6 +43,44 @@ interface BackendTransaction {
   created_at: string;
 }
 
+interface OverviewResponse {
+  cashflow: {
+    month_key: string;
+    inflow_paise: number;
+    outflow_paise: number;
+    net_savings_paise: number;
+    savings_rate_pct: number;
+    transaction_count: number;
+  };
+  health_score: {
+    total_score: number;
+    grade: string;
+  };
+  anomalies?: {
+    status: string;
+    anomalies: Array<{ title: string; amount_paise: number }>;
+  };
+  forecast?: {
+    status: string;
+    predicted_outflow_paise: number;
+    trend_direction?: string;
+  };
+}
+
+interface BackendGoal {
+  id: string;
+  name: string;
+  category: string;
+  target_paise: number;
+  current_paise: number;
+  deadline_label: string;
+  monthly_pace_paise: number;
+  icon_symbol: string;
+  is_auto_debit: boolean;
+  status: string;
+  progress_pct: number;
+}
+
 interface HomeScreenProps {
   user: UserProfile;
   onLogout: () => Promise<string | null>;
@@ -55,7 +93,8 @@ interface HomeScreenProps {
 
 /** Formats paise (integer) as Indian locale rupee string e.g. ₹1,42,450.00 */
 function formatPaise(paise: number): string {
-  return `\u20B9${(paise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const sign = paise < 0 ? '-' : '';
+  return `${sign}\u20B9${(Math.abs(paise) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 /** Returns month name for a given ISO date string */
@@ -67,25 +106,25 @@ function monthName(isoDate: string): string {
   }
 }
 
-/**
- * Static design-system placeholders for sections not yet wired to backend
- * (investments, goals, FinAI card). These are explicitly labelled DEMO in the UI.
- */
-const DEMO_STATIC = {
-  healthScore: '88/100',
-  investmentsBalance: '₹3,40,000',
-  investmentsSubtext: 'Mutual Funds • SGB',
-  finAiProjected: '+₹1,780/yr',
-  finAiTitle: 'Smart Surplus Detected',
-  finAiDescription:
-    'You have ₹24,500 idle in savings earning only 3.2%. Moving to high-yield auto-sweep can earn you ₹1,780 more this year.',
-  goalTitle: 'Emergency Fund',
-  goalCategory: '6 Months Living Expenses',
-  goalProgress: 72,
-  goalCurrent: '₹3,60,000 saved',
-  goalTarget: 'Target: ₹5,00,000',
-  nextMandate: '₹15,000 • 1 Nov',
-};
+function formatMonthTitle(monthKey: string): string {
+  try {
+    const [year, month] = monthKey.split('-').map(Number);
+    if (!year || !month) return 'Monthly Cash Flow';
+    const d = new Date(Date.UTC(year, month - 1, 1));
+    return d.toLocaleString('en-IN', { month: 'long', timeZone: 'UTC' }) + ' Cash Flow';
+  } catch {
+    return 'Monthly Cash Flow';
+  }
+}
+
+const CREDIT_TRANSACTION_TYPES = new Set([
+  'DEPOSIT',
+  'UPI_RECEIPT',
+  'REFUND',
+  'CASH_INCOME',
+  'OPENING_BALANCE',
+]);
+const TRANSFER_TRANSACTION_TYPES = new Set(['TRANSFER', 'REVERSAL']);
 
 export default function HomeScreen({
   user,
@@ -111,6 +150,8 @@ export default function HomeScreen({
 
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [transactions, setTransactions] = useState<BackendTransaction[]>([]);
+  const [overview, setOverview] = useState<OverviewResponse | null>(null);
+  const [activeGoal, setActiveGoal] = useState<BackendGoal | null>(null);
   const [loadingAccounts, setLoadingAccounts] = useState(true);
   const [loadingTransactions, setLoadingTransactions] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -123,25 +164,26 @@ export default function HomeScreen({
 
   const totalLiquidBalance = accounts.reduce((s, a) => s + a.balance_paise, 0);
 
-  // Current month cash flow from real transactions
   const now = new Date();
-  const currentMonthTxs = transactions.filter((tx) => {
-    try {
-      const d = new Date(tx.transacted_at);
-      return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
-    } catch {
-      return false;
-    }
-  });
-  const inflowPaise = currentMonthTxs
-    .filter((tx) => tx.transaction_type === 'CREDIT' || tx.destination_account_id !== null && tx.source_account_id === null)
-    .reduce((s, tx) => s + tx.amount_paise, 0);
-  const outflowPaise = currentMonthTxs
-    .filter((tx) => tx.transaction_type === 'DEBIT' || tx.source_account_id !== null && tx.destination_account_id === null)
-    .reduce((s, tx) => s + tx.amount_paise, 0);
-  const netPaise = inflowPaise - outflowPaise;
-  const savingsRatio = inflowPaise > 0 ? Math.max(0, Math.min(1, netPaise / inflowPaise)) : 0;
-  const cashFlowMonth = now.toLocaleString('en-IN', { month: 'long' }) + ' Cash Flow';
+  const inflowPaise = overview?.cashflow.inflow_paise ?? 0;
+  const outflowPaise = overview?.cashflow.outflow_paise ?? 0;
+  const netPaise = overview?.cashflow.net_savings_paise ?? 0;
+  const savingsRatePct = overview?.cashflow.savings_rate_pct ?? 0;
+  const savingsRatio =
+    inflowPaise > 0
+      ? Math.max(0, Math.min(1, netPaise / inflowPaise))
+      : outflowPaise > 0
+      ? 0
+      : 0.5;
+  const expenseRatio =
+    inflowPaise > 0
+      ? Math.max(0, 1 - savingsRatio)
+      : outflowPaise > 0
+      ? 1
+      : 0.5;
+  const cashFlowMonth = overview?.cashflow.month_key
+    ? formatMonthTitle(overview.cashflow.month_key)
+    : now.toLocaleString('en-IN', { month: 'long' }) + ' Cash Flow';
 
   const fetchData = useCallback(async () => {
     setLoadError(null);
@@ -164,9 +206,11 @@ export default function HomeScreen({
     setLoadingAccounts(true);
     setLoadingTransactions(true);
 
-    const [acctResult, txResult] = await Promise.allSettled([
+    const [acctResult, txResult, overviewResult, goalsResult] = await Promise.allSettled([
       authenticatedGet<Account[]>('/accounts'),
       authenticatedGet<BackendTransaction[]>('/transactions?limit=10'),
+      authenticatedGet<OverviewResponse>('/insights/overview'),
+      authenticatedGet<BackendGoal[]>('/goals'),
     ]);
 
     if (acctResult.status === 'fulfilled') {
@@ -180,6 +224,15 @@ export default function HomeScreen({
       setTransactions(txResult.value);
     }
     setLoadingTransactions(false);
+
+    if (overviewResult.status === 'fulfilled') {
+      setOverview(overviewResult.value);
+    }
+
+    if (goalsResult.status === 'fulfilled') {
+      const nextActive = goalsResult.value.find((g) => g.status.toLowerCase() === 'active') ?? goalsResult.value[0] ?? null;
+      setActiveGoal(nextActive);
+    }
 
     authenticatedGet<{ unread_count: number }>('/notifications')
       .then((res) => setUnreadCount(res.unread_count))
@@ -345,10 +398,14 @@ export default function HomeScreen({
             <View style={styles.healthScoreRow}>
               <Text style={styles.verifiedCheck}>✓</Text>
               <Text style={styles.healthScoreText}>
-                Your financial health is optimal{' '}
-                <Text style={styles.healthScoreValue}>
-                  ({DEMO_STATIC.healthScore})
-                </Text>
+                {overview
+                  ? `Financial health: ${overview.health_score.grade} `
+                  : 'Financial health score pending '}
+                {overview ? (
+                  <Text style={styles.healthScoreValue}>
+                    ({overview.health_score.total_score}/100)
+                  </Text>
+                ) : null}
               </Text>
             </View>
           </View>
@@ -454,10 +511,10 @@ export default function HomeScreen({
                 <Text style={styles.subBalanceLabel}>Investments</Text>
               </View>
               <Text style={styles.subBalanceAmount}>
-                {DEMO_STATIC.investmentsBalance}
+                Not Linked
               </Text>
               <Text style={styles.subBalanceSubtext}>
-                {DEMO_STATIC.investmentsSubtext} • DEMO
+                No investment accounts tracked
               </Text>
             </View>
           </View>
@@ -518,14 +575,26 @@ export default function HomeScreen({
               <Text style={styles.aiBadgeSparkle}>✨</Text>
               <Text style={styles.aiBadgeText}>FINAI SMART INSIGHT</Text>
             </View>
-            <Text style={styles.aiProjectedText}>
-              Projected {DEMO_STATIC.finAiProjected}
-            </Text>
+            {overview?.forecast ? (
+              <Text style={styles.aiProjectedText}>
+                Est. Next Mo {formatPaise(overview.forecast.predicted_outflow_paise)}
+              </Text>
+            ) : null}
           </View>
 
-          <Text style={styles.aiTitle}>{DEMO_STATIC.finAiTitle}</Text>
+          <Text style={styles.aiTitle}>
+            {overview
+              ? overview.anomalies && overview.anomalies.anomalies.length > 0
+                ? `${overview.anomalies.anomalies.length} Spending Anomal${overview.anomalies.anomalies.length === 1 ? 'y' : 'ies'} Flagged`
+                : `Health Score: ${overview.health_score.total_score}/100 (${overview.health_score.grade})`
+              : 'Live Financial Intelligence'}
+          </Text>
           <Text style={styles.aiDescription}>
-            {DEMO_STATIC.finAiDescription}
+            {overview
+              ? overview.cashflow.transaction_count > 0
+                ? `Net savings this month are ${formatPaise(netPaise)} across ${overview.cashflow.transaction_count} posted transactions.`
+                : 'No posted transactions recorded this month yet. Add or simulate activity to unlock personalized insights.'
+              : 'Connect to the backend to load your live ledger-grounded forecast and anomaly summary.'}
           </Text>
 
           <View style={styles.aiActionRow}>
@@ -534,23 +603,23 @@ export default function HomeScreen({
               onPress={onNavigateToInsights}
               activeOpacity={0.8}
             >
-              <Text style={styles.aiReviewBtnText}>Review Suggestion →</Text>
+              <Text style={styles.aiReviewBtnText}>Review Insights →</Text>
             </TouchableOpacity>
-            <Text style={styles.zeroLockInText}>Zero lock-in</Text>
+            <Text style={styles.zeroLockInText}>Ledger-grounded</Text>
           </View>
         </View>
 
-        {/* Monthly Cash Flow Summary — real data if available, DEMO fallback */}
+        {/* Monthly Cash Flow Summary — authoritative backend /insights/overview */}
         <View style={styles.cashFlowCard}>
           <View style={styles.cashFlowHeader}>
             <Text style={styles.cashFlowTitle}>
-              {transactions.length > 0 ? cashFlowMonth : 'Cash Flow (DEMO)'}
+              {cashFlowMonth}
             </Text>
             <View style={styles.cashFlowPill}>
               <Text style={styles.cashFlowPillText}>
-                {transactions.length > 0 && inflowPaise > 0
-                  ? `${(savingsRatio * 100).toFixed(1)}% Retained`
-                  : '45.3% Saved'}
+                {overview && inflowPaise > 0
+                  ? `${savingsRatePct.toFixed(1)}% Retained`
+                  : '0.0% Retained'}
               </Text>
             </View>
           </View>
@@ -560,21 +629,19 @@ export default function HomeScreen({
             <View style={styles.metricCol}>
               <Text style={styles.metricLabel}>↑ INFLOW</Text>
               <Text style={[styles.metricValue, { color: colors.primary }]}>
-                {transactions.length > 0 ? `+${formatPaise(inflowPaise)}` : '+₹1,25,000'}
+                +{formatPaise(inflowPaise)}
               </Text>
             </View>
             <View style={styles.metricCol}>
               <Text style={styles.metricLabel}>↓ OUTFLOW</Text>
               <Text style={[styles.metricValue, { color: colors.error }]}>
-                {transactions.length > 0 ? `-${formatPaise(outflowPaise)}` : '-₹68,320'}
+                -{formatPaise(outflowPaise)}
               </Text>
             </View>
             <View style={styles.metricCol}>
               <Text style={styles.metricLabel}>❖ NET</Text>
               <Text style={[styles.metricValue, { color: colors.textPrimary }]}>
-                {transactions.length > 0
-                  ? (netPaise >= 0 ? '+' : '') + formatPaise(netPaise)
-                  : '+₹56,680'}
+                {(netPaise > 0 ? '+' : '') + formatPaise(netPaise)}
               </Text>
             </View>
           </View>
@@ -585,73 +652,94 @@ export default function HomeScreen({
               <View
                 style={[
                   styles.progressFillSavings,
-                  { flex: transactions.length > 0 ? savingsRatio : 0.453, backgroundColor: colors.primary },
+                  { flex: savingsRatio, backgroundColor: colors.primary },
                 ]}
               />
               <View
                 style={[
                   styles.progressFillExpense,
-                  { flex: transactions.length > 0 ? 1 - savingsRatio : 0.547, backgroundColor: colors.error },
+                  { flex: expenseRatio, backgroundColor: colors.error },
                 ]}
               />
             </View>
             <View style={styles.progressLegendRow}>
               <Text style={styles.progressLegendText}>
-                {transactions.length > 0 ? 'Net Retained' : 'Retained Savings (₹56.6k)'}
+                Net Retained ({formatPaise(Math.max(0, netPaise))})
               </Text>
               <Text style={styles.progressLegendText}>
-                {transactions.length > 0 ? 'Payments sent' : 'Expenses (₹68.3k)'}
+                Outflows ({formatPaise(outflowPaise)})
               </Text>
             </View>
           </View>
         </View>
 
         {/* Active Savings Goal Progress Card */}
-        <View style={styles.goalCard}>
-          <View style={styles.goalHeaderRow}>
-            <View style={styles.goalTitleContainer}>
-              <View style={styles.goalIconContainer}>
-                <Text style={styles.goalIcon}>🛡</Text>
+        {activeGoal ? (
+          <TouchableOpacity style={styles.goalCard} onPress={onNavigateToGoals} activeOpacity={0.85}>
+            <View style={styles.goalHeaderRow}>
+              <View style={styles.goalTitleContainer}>
+                <View style={styles.goalIconContainer}>
+                  <Text style={styles.goalIcon}>{activeGoal.icon_symbol || '🎯'}</Text>
+                </View>
+                <View>
+                  <Text style={styles.goalTitle}>
+                    {activeGoal.name}
+                  </Text>
+                  <Text style={styles.goalSubtitle}>
+                    {activeGoal.category} • {activeGoal.deadline_label}
+                  </Text>
+                </View>
               </View>
-              <View>
-                <Text style={styles.goalTitle}>
-                  {DEMO_STATIC.goalTitle}
-                </Text>
-                <Text style={styles.goalSubtitle}>
-                  {DEMO_STATIC.goalCategory} • DEMO
-                </Text>
+              <Text style={styles.goalPercent}>
+                {Math.min(100, Math.round(activeGoal.progress_pct))}%
+              </Text>
+            </View>
+
+            <View style={styles.goalProgressTrack}>
+              <View
+                style={[
+                  styles.goalProgressFill,
+                  {
+                    width: `${Math.max(0, Math.min(100, activeGoal.progress_pct))}%`,
+                    backgroundColor: colors.primary,
+                  },
+                ]}
+              />
+            </View>
+
+            <View style={styles.goalAmountsRow}>
+              <Text style={styles.goalSavedAmount}>
+                {formatPaise(activeGoal.current_paise)} saved
+              </Text>
+              <Text style={styles.goalTargetAmount}>
+                Target: {formatPaise(activeGoal.target_paise)}
+              </Text>
+            </View>
+
+            <View style={styles.mandateBox}>
+              <Text style={styles.mandateLabel}>
+                {activeGoal.is_auto_debit ? '⏱ Monthly Mandate Pace' : 'Planned Monthly Pace'}
+              </Text>
+              <Text style={styles.mandateValue}>
+                {formatPaise(activeGoal.monthly_pace_paise)}/mo
+              </Text>
+            </View>
+          </TouchableOpacity>
+        ) : (
+          <TouchableOpacity style={styles.goalCard} onPress={onNavigateToGoals} activeOpacity={0.85}>
+            <View style={styles.goalHeaderRow}>
+              <View style={styles.goalTitleContainer}>
+                <View style={styles.goalIconContainer}>
+                  <Text style={styles.goalIcon}>🎯</Text>
+                </View>
+                <View>
+                  <Text style={styles.goalTitle}>No Active Savings Goals</Text>
+                  <Text style={styles.goalSubtitle}>Tap to create a savings goal</Text>
+                </View>
               </View>
             </View>
-            <Text style={styles.goalPercent}>
-              {DEMO_STATIC.goalProgress}%
-            </Text>
-          </View>
-
-          <View style={styles.goalProgressTrack}>
-            <View
-              style={[
-                styles.goalProgressFill,
-                { width: `${DEMO_STATIC.goalProgress}%`, backgroundColor: colors.primary },
-              ]}
-            />
-          </View>
-
-          <View style={styles.goalAmountsRow}>
-            <Text style={styles.goalSavedAmount}>
-              {DEMO_STATIC.goalCurrent}
-            </Text>
-            <Text style={styles.goalTargetAmount}>
-              {DEMO_STATIC.goalTarget}
-            </Text>
-          </View>
-
-          <View style={styles.mandateBox}>
-            <Text style={styles.mandateLabel}>⏱ Next Auto-Debit Mandate</Text>
-            <Text style={styles.mandateValue}>
-              {DEMO_STATIC.nextMandate}
-            </Text>
-          </View>
-        </View>
+          </TouchableOpacity>
+        )}
 
         {/* Recent Activity List */}
         <View style={styles.recentSection}>
@@ -675,8 +763,11 @@ export default function HomeScreen({
               </View>
             ) : (
               transactions.slice(0, 10).map((tx, idx) => {
-                const isCredit = tx.transaction_type === 'CREDIT' || tx.destination_account_id !== null && tx.source_account_id === null;
-                const amountStr = isCredit
+                const isCredit = CREDIT_TRANSACTION_TYPES.has(tx.transaction_type);
+                const isTransfer = TRANSFER_TRANSACTION_TYPES.has(tx.transaction_type);
+                const amountStr = isTransfer
+                  ? formatPaise(tx.amount_paise)
+                  : isCredit
                   ? `+${formatPaise(tx.amount_paise)}`
                   : `-${formatPaise(tx.amount_paise)}`;
                 const dateStr = (() => {
@@ -686,6 +777,13 @@ export default function HomeScreen({
                     });
                   } catch { return ''; }
                 })();
+                const fallbackTitle = isTransfer
+                  ? 'Internal Transfer'
+                  : tx.transaction_type === 'UPI_RECEIPT'
+                  ? 'Payment Received'
+                  : isCredit
+                  ? 'Incoming Credit'
+                  : 'Payment Sent';
                 return (
                   <View
                     key={tx.id}
@@ -702,11 +800,11 @@ export default function HomeScreen({
                           isCredit && styles.txIconContainerCredit,
                         ]}
                       >
-                        <Text style={styles.txIconText}>{isCredit ? '↓' : '↑'}</Text>
+                        <Text style={styles.txIconText}>{isTransfer ? '⇄' : isCredit ? '↓' : '↑'}</Text>
                       </View>
                       <View style={styles.txDetails}>
                         <Text style={styles.txTitle}>
-                          {tx.description || (isCredit ? 'Incoming Transfer' : 'Payment Sent')}
+                          {tx.description || fallbackTitle}
                         </Text>
                         <Text style={styles.txSubtitle}>
                           {tx.transaction_type} • {dateStr}
@@ -718,7 +816,11 @@ export default function HomeScreen({
                       <Text
                         style={[
                           styles.txAmount,
-                          isCredit ? styles.txAmountCredit : styles.txAmountDebit,
+                          isTransfer
+                            ? { color: colors.textPrimary }
+                            : isCredit
+                            ? styles.txAmountCredit
+                            : styles.txAmountDebit,
                         ]}
                       >
                         {amountStr}

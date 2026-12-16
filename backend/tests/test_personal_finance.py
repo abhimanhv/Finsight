@@ -301,3 +301,94 @@ def test_transaction_metadata_patch_preserves_amount_paise(db_session, monkeypat
         json={"amount_paise": 999999},
     )
     assert forbid.status_code == 422
+
+
+def test_budget_spent_excludes_internal_transfer_and_includes_cash_expense(db_session, monkeypatch):
+    client, headers = _user_client(monkeypatch, "budget.transfer@example.com", "+919123456799")
+    wallet = client.get("/api/accounts", headers=headers).json()[0]
+    savings = client.post(
+        "/api/accounts",
+        headers=headers,
+        json={"account_type": "SAVINGS", "name": "Goal Vault", "masked_number": "9012"},
+    ).json()
+
+    categories = client.get("/api/categories", headers=headers).json()
+    food_cat = next(c for c in categories if c["name"] == "Food")
+    month_key = datetime.now(timezone.utc).strftime("%Y-%m")
+
+    budget = client.post(
+        "/api/budgets",
+        headers=headers,
+        json={"category_name": "Food", "month_key": month_key, "limit_paise": 50_000},
+    )
+    assert budget.status_code == 201
+
+    assert client.post(
+        "/api/transactions",
+        headers=headers,
+        json={
+            "transaction_type": "DEPOSIT",
+            "amount_paise": 100_000,
+            "destination_account_id": wallet["id"],
+            "idempotency_key": "budget-seed",
+        },
+    ).status_code == 201
+
+    # Internal transfer even if tagged with Food category must NOT count as category spending
+    transfer = client.post(
+        "/api/transactions",
+        headers=headers,
+        json={
+            "transaction_type": "TRANSFER",
+            "amount_paise": 30_000,
+            "source_account_id": wallet["id"],
+            "destination_account_id": savings["id"],
+            "category_id": food_cat["id"],
+            "idempotency_key": "budget-transfer-excluded",
+        },
+    )
+    assert transfer.status_code == 201
+
+    # Cash expense tagged with Food category MUST count toward category spending
+    from sqlalchemy import select
+    from app import models
+
+    user_obj = db_session.scalar(
+        select(models.User).where(models.User.email == "budget.transfer@example.com")
+    )
+    assert user_obj is not None
+    db_session.add(
+        models.Transaction(
+            user_id=user_obj.id,
+            transaction_type=TransactionType.CASH_EXPENSE,
+            status=models.TransactionStatus.POSTED,
+            amount_paise=12_000,
+            category_id=food_cat["id"],
+            description="Cash street food",
+            transacted_at=datetime.now(timezone.utc),
+        )
+    )
+    db_session.commit()
+
+    # Withdrawal tagged with Food also counts
+    withdrawal = client.post(
+        "/api/transactions",
+        headers=headers,
+        json={
+            "transaction_type": "WITHDRAWAL",
+            "amount_paise": 5_000,
+            "source_account_id": wallet["id"],
+            "category_id": food_cat["id"],
+            "idempotency_key": "budget-withdrawal",
+        },
+    )
+    assert withdrawal.status_code == 201
+
+    budgets = client.get(f"/api/budgets?month_key={month_key}", headers=headers).json()
+    food_budget = next(b for b in budgets if b["category_name"] == "Food")
+    assert food_budget["spent_paise"] == 17_000
+    assert food_budget["remaining_paise"] == 33_000
+
+    overview = client.get(f"/api/insights/overview?month={month_key}", headers=headers).json()
+    assert overview["cashflow"]["inflow_paise"] == 100_000
+    assert overview["cashflow"]["outflow_paise"] == 17_000

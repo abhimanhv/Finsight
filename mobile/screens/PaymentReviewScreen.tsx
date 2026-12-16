@@ -18,6 +18,7 @@ interface PaymentReviewScreenProps {
     amount: number;
     note: string;
     account: BankAccount;
+    idempotencyKey?: string;
   };
   onConfirmSuccess?: (receiptData: {
     referenceId: string;
@@ -37,7 +38,7 @@ export default function PaymentReviewScreen({
   const { colors, isDark } = useTheme();
   const styles = useMemo(() => getStyles(colors, isDark), [colors, isDark]);
 
-  const { recipient, amount, note, account } = paymentData;
+  const { recipient, amount, note, account, idempotencyKey } = paymentData;
   const [isProcessing, setIsProcessing] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
@@ -48,7 +49,7 @@ export default function PaymentReviewScreen({
 
   const handleConfirm = () => {
     navigation.navigate('VerifyPin', {
-      paymentData: { recipient, amount, note, account },
+      paymentData: { recipient, amount, note, account, idempotencyKey },
     });
   };
 

@@ -10,15 +10,37 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Radii, Spacing, Typography, useTheme, ThemeColors } from '../theme';
 import { Transaction } from '../store/financialStore';
+import type { AuthoritativeCashflow } from './TransactionsFlowCoordinator';
+
+function formatPaise(paise: number): string {
+  const sign = paise < 0 ? '-' : '';
+  return `${sign}₹${(Math.abs(paise) / 100).toLocaleString('en-IN', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+}
+
+function formatMonthLabel(monthKey?: string): string {
+  if (monthKey) {
+    const [year, month] = monthKey.split('-').map(Number);
+    if (year && month) {
+      const d = new Date(Date.UTC(year, month - 1, 1));
+      return d.toLocaleString('en-IN', { month: 'long', year: 'numeric', timeZone: 'UTC' }).toUpperCase() + ' CASH FLOW';
+    }
+  }
+  return new Date().toLocaleString('en-IN', { month: 'long', year: 'numeric' }).toUpperCase() + ' CASH FLOW';
+}
 
 interface TransactionHistoryScreenProps {
   transactions: Transaction[];
+  cashflow?: AuthoritativeCashflow | null;
   onSelectTransaction: (tx: Transaction) => void;
   onBack?: () => void;
 }
 
 export default function TransactionHistoryScreen({
   transactions,
+  cashflow,
   onSelectTransaction,
   onBack,
 }: TransactionHistoryScreenProps) {
@@ -29,18 +51,47 @@ export default function TransactionHistoryScreen({
   const [searchQuery, setSearchQuery] = useState('');
   const [filterType, setFilterType] = useState<'all' | 'expenses' | 'income' | 'transfers'>('all');
 
-  // Compute summary numbers
-  const totalIncome = transactions
-    .filter((t) => t.isCredit)
-    .reduce((sum, t) => sum + t.amountRupees, 0);
+  const creditTxs = transactions.filter((t) => !t.isTransfer && t.isCredit);
+  const debitTxs = transactions.filter((t) => !t.isTransfer && !t.isCredit);
 
-  const totalExpenses = transactions
-    .filter((t) => !t.isCredit)
-    .reduce((sum, t) => sum + t.amountRupees, 0);
+  // Prefer backend-authoritative monthly cashflow; fallback excludes internal transfers and keeps paise precision
+  const totalIncomePaise =
+    cashflow?.inflow_paise ??
+    creditTxs.reduce((sum, t) => sum + t.amountPaise, 0);
 
-  const netFlow = totalIncome - totalExpenses;
-  const savingsPct = totalIncome > 0 ? ((netFlow / totalIncome) * 100).toFixed(1) : '0';
-  const spentPct = totalIncome > 0 ? ((totalExpenses / totalIncome) * 100).toFixed(1) : '0';
+  const totalExpensesPaise =
+    cashflow?.outflow_paise ??
+    debitTxs.reduce((sum, t) => sum + t.amountPaise, 0);
+
+  const netFlowPaise =
+    cashflow?.net_savings_paise ?? (totalIncomePaise - totalExpensesPaise);
+
+  const savingsPct =
+    cashflow != null
+      ? cashflow.savings_rate_pct.toFixed(1)
+      : totalIncomePaise > 0
+      ? ((netFlowPaise / totalIncomePaise) * 100).toFixed(1)
+      : '0.0';
+
+  const spentPct =
+    totalIncomePaise > 0
+      ? ((totalExpensesPaise / totalIncomePaise) * 100).toFixed(1)
+      : totalExpensesPaise > 0
+      ? '100.0'
+      : '0.0';
+
+  const spentFlex =
+    totalIncomePaise > 0
+      ? Math.min(1, Math.max(0, totalExpensesPaise / totalIncomePaise))
+      : totalExpensesPaise > 0
+      ? 1
+      : 0.5;
+  const savedFlex =
+    totalIncomePaise > 0
+      ? Math.max(0, 1 - spentFlex)
+      : totalExpensesPaise > 0
+      ? 0
+      : 0.5;
 
   // Filtered list
   const filtered = transactions.filter((tx) => {
@@ -51,9 +102,11 @@ export default function TransactionHistoryScreen({
 
     if (!matchesSearch) return false;
 
-    if (filterType === 'expenses') return !tx.isCredit;
-    if (filterType === 'income') return tx.isCredit;
-    if (filterType === 'transfers') return tx.category === 'Transfer';
+    if (filterType === 'expenses') return !tx.isTransfer && !tx.isCredit;
+    if (filterType === 'income') return !tx.isTransfer && tx.isCredit;
+    if (filterType === 'transfers') {
+      return Boolean(tx.isTransfer) || tx.badge === 'TRANSFER' || tx.badge === 'UPI_PAYMENT' || tx.badge === 'UPI_RECEIPT';
+    }
     return true;
   });
 
@@ -85,7 +138,7 @@ export default function TransactionHistoryScreen({
           <View style={styles.summaryTopRow}>
             <View style={styles.monthBadge}>
               <Text style={styles.calendarIcon}>📅</Text>
-              <Text style={styles.monthBadgeText}>OCTOBER 2026 CASH FLOW</Text>
+              <Text style={styles.monthBadgeText}>{formatMonthLabel(cashflow?.month_key)}</Text>
             </View>
             <View style={styles.reconciledPill}>
               <View style={styles.reconciledDot} />
@@ -97,23 +150,27 @@ export default function TransactionHistoryScreen({
             <View style={styles.metricItem}>
               <Text style={styles.metricLabel}>INCOME</Text>
               <Text style={[styles.metricValue, { color: colors.primary }]}>
-                +₹{totalIncome.toLocaleString('en-IN')}
+                +{formatPaise(totalIncomePaise)}
               </Text>
-              <Text style={styles.metricSub}>1 Credit</Text>
+              <Text style={styles.metricSub}>
+                {cashflow ? 'Monthly inflow' : `${creditTxs.length} Credit${creditTxs.length === 1 ? '' : 's'}`}
+              </Text>
             </View>
 
             <View style={styles.metricItem}>
               <Text style={styles.metricLabel}>EXPENSES</Text>
               <Text style={[styles.metricValue, { color: colors.error }]}>
-                -₹{totalExpenses.toLocaleString('en-IN')}
+                -{formatPaise(totalExpensesPaise)}
               </Text>
-              <Text style={styles.metricSub}>5 Debits</Text>
+              <Text style={styles.metricSub}>
+                {cashflow ? 'Monthly outflow' : `${debitTxs.length} Debit${debitTxs.length === 1 ? '' : 's'}`}
+              </Text>
             </View>
 
             <View style={styles.metricItem}>
               <Text style={styles.metricLabel}>NET SURPLUS</Text>
               <Text style={[styles.metricValue, { color: colors.textPrimary }]}>
-                +₹{netFlow.toLocaleString('en-IN')}
+                {(netFlowPaise > 0 ? '+' : '') + formatPaise(netFlowPaise)}
               </Text>
               <Text style={styles.metricSub}>{savingsPct}% Saved</Text>
             </View>
@@ -125,13 +182,13 @@ export default function TransactionHistoryScreen({
               <View
                 style={[
                   styles.ratioFillSpent,
-                  { flex: totalExpenses / totalIncome, backgroundColor: colors.error },
+                  { flex: spentFlex, backgroundColor: colors.error },
                 ]}
               />
               <View
                 style={[
                   styles.ratioFillSaved,
-                  { flex: netFlow / totalIncome, backgroundColor: colors.primary },
+                  { flex: savedFlex, backgroundColor: colors.primary },
                 ]}
               />
             </View>
@@ -233,10 +290,15 @@ export default function TransactionHistoryScreen({
                   <Text
                     style={[
                       styles.txAmount,
-                      tx.isCredit ? styles.txAmountCredit : styles.txAmountDebit,
+                      tx.isTransfer
+                        ? styles.txAmountDebit
+                        : tx.isCredit
+                        ? styles.txAmountCredit
+                        : styles.txAmountDebit,
                     ]}
                   >
-                    {tx.isCredit ? '+' : '-'}₹{tx.amountRupees.toLocaleString('en-IN')}.00
+                    {tx.isTransfer ? '' : tx.isCredit ? '+' : '-'}
+                    {formatPaise(tx.amountPaise)}
                   </Text>
                   <View style={styles.txBadgeBox}>
                     <Text

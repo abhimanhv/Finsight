@@ -12,6 +12,7 @@ export interface Transaction {
   amountPaise: number; // integer paise
   amountRupees: number;
   isCredit: boolean;
+  isTransfer?: boolean;
   dateStr: string;
   fullDate: string;
   badge: string;

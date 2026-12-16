@@ -6,11 +6,11 @@ from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel, ConfigDict, Field, field_validator
-from sqlalchemy import or_, select, func
+from sqlalchemy import and_, or_, select, func
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 
-from app.auth import get_current_user
+from app.auth import get_current_user, verify_user_payment_pin
 from app.database import get_db
 from app import models
 from app.services import transactions
@@ -176,8 +176,16 @@ class PaymentCreateRequest(BaseModel):
     recipient_handle: str | None = Field(default=None, min_length=3, max_length=64)
     qr_payload: str | None = Field(default=None, max_length=256)
     recipient_confirmed: Literal[True]
+    pin: str = Field(min_length=4, max_length=6)
     note: str | None = Field(default=None, max_length=2_000)
     idempotency_key: str = Field(min_length=1, max_length=128)
+
+    @field_validator("pin")
+    @classmethod
+    def validate_payment_pin(cls, value: str) -> str:
+        if not isinstance(value, str) or not re.fullmatch(r"\d{4,6}", value):
+            raise ValueError("Payment PIN must be 4 to 6 numeric digits")
+        return value
 
     @field_validator("recipient_handle", "note", "idempotency_key", mode="before")
     @classmethod
@@ -242,17 +250,27 @@ def _handle_from_qr(payload: str) -> str:
 
 def _payment_response(transaction: models.Transaction, viewer_id: str) -> PaymentResponse:
     sent = transaction.user_id == viewer_id
-    handle = transaction.counterparty_upi_id or "unknown@finsight"
+    if sent:
+        handle = transaction.counterparty_upi_id or "unknown@finsight"
+        counterparty_name = transaction.counterparty_name or ""
+    else:
+        sender_handle = (
+            (transaction.source_account.upi_vpa if transaction.source_account is not None else None)
+            or (transaction.user.upi_id if transaction.user is not None else None)
+            or "unknown@finsight"
+        )
+        handle = sender_handle
+        counterparty_name = transaction.user.display_name if transaction.user is not None else ""
     return PaymentResponse(
         id=transaction.id,
         amount_paise=transaction.amount_paise,
         status=transaction.status,
         direction="SENT" if sent else "RECEIVED",
-        recipient=RecipientPreview(handle=handle, display_name_masked=_masked_name(transaction.counterparty_name or "")),
+        recipient=RecipientPreview(handle=handle, display_name_masked=_masked_name(counterparty_name)),
         source_account_id=transaction.source_account_id if sent else None,
         transacted_at=transaction.transacted_at.isoformat(),
         reference=transaction.upi_reference,
-        note=transaction.description,
+        note=transaction.description if sent else None,
     )
 
 
@@ -277,7 +295,29 @@ def _owned_account_or_404(db: Session, user_id: str, account_id: str) -> models.
     return account
 
 
-def _transaction_response(transaction: models.Transaction) -> TransactionResponse:
+def _transaction_response(transaction: models.Transaction, viewer_id: str | None = None) -> TransactionResponse:
+    is_incoming_p2p = (
+        viewer_id is not None
+        and transaction.user_id != viewer_id
+        and transaction.transaction_type == models.TransactionType.UPI_PAYMENT
+    )
+    if is_incoming_p2p:
+        return TransactionResponse(
+            id=transaction.id,
+            transaction_type=models.TransactionType.UPI_RECEIPT,
+            status=transaction.status,
+            amount_paise=transaction.amount_paise,
+            currency=transaction.currency,
+            source_account_id=None,
+            destination_account_id=transaction.destination_account_id,
+            category_id=None,
+            description=None,
+            note=None,
+            idempotency_key=None,
+            original_transaction_id=None,
+            transacted_at=transaction.transacted_at.isoformat(),
+            created_at=transaction.created_at.isoformat(),
+        )
     return TransactionResponse(
         id=transaction.id,
         transaction_type=transaction.transaction_type,
@@ -365,22 +405,43 @@ def list_transactions(
     limit: int = Query(default=50, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
 ) -> list[TransactionResponse]:
+    owned_accounts = select(models.Account.id).where(models.Account.user_id == current_user.id)
     rows = db.scalars(
         select(models.Transaction)
-        .where(models.Transaction.user_id == current_user.id)
+        .where(
+            or_(
+                models.Transaction.user_id == current_user.id,
+                and_(
+                    models.Transaction.transaction_type == models.TransactionType.UPI_PAYMENT,
+                    models.Transaction.destination_account_id.in_(owned_accounts),
+                ),
+            )
+        )
         .order_by(models.Transaction.transacted_at.desc(), models.Transaction.id.desc())
         .limit(limit)
         .offset(offset)
     ).all()
-    return [_transaction_response(row) for row in rows]
+    return [_transaction_response(row, viewer_id=current_user.id) for row in rows]
 
 
 @router.get("/transactions/{transaction_id}", response_model=TransactionResponse)
 def get_transaction(transaction_id: str, current_user: models.User = Depends(get_current_user), db: Session = Depends(get_db)) -> TransactionResponse:
-    transaction = db.scalar(select(models.Transaction).where(models.Transaction.id == transaction_id, models.Transaction.user_id == current_user.id))
+    owned_accounts = select(models.Account.id).where(models.Account.user_id == current_user.id)
+    transaction = db.scalar(
+        select(models.Transaction).where(
+            models.Transaction.id == transaction_id,
+            or_(
+                models.Transaction.user_id == current_user.id,
+                and_(
+                    models.Transaction.transaction_type == models.TransactionType.UPI_PAYMENT,
+                    models.Transaction.destination_account_id.in_(owned_accounts),
+                ),
+            ),
+        )
+    )
     if transaction is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Transaction not found")
-    return _transaction_response(transaction)
+    return _transaction_response(transaction, viewer_id=current_user.id)
 
 
 @router.post("/transactions", response_model=TransactionResponse, status_code=status.HTTP_201_CREATED)
@@ -499,6 +560,7 @@ def create_payment(
     current_user: models.User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> PaymentResponse:
+    verify_user_payment_pin(db, current_user.id, payload.pin)
     _owned_account_or_404(
     db,
     current_user.id,
@@ -539,7 +601,9 @@ def create_payment(
 def _payment_for_user_or_404(db: Session, user_id: str, payment_id: str) -> models.Transaction:
     owned_accounts = select(models.Account.id).where(models.Account.user_id == user_id)
     payment = db.scalar(
-        select(models.Transaction).where(
+        select(models.Transaction)
+        .options(joinedload(models.Transaction.user), joinedload(models.Transaction.source_account))
+        .where(
             models.Transaction.id == payment_id,
             models.Transaction.transaction_type == models.TransactionType.UPI_PAYMENT,
             or_(
@@ -562,6 +626,7 @@ def list_payments(
     owned_accounts = select(models.Account.id).where(models.Account.user_id == current_user.id)
     rows = db.scalars(
         select(models.Transaction)
+        .options(joinedload(models.Transaction.user), joinedload(models.Transaction.source_account))
         .where(models.Transaction.transaction_type == models.TransactionType.UPI_PAYMENT)
         .where(or_(models.Transaction.user_id == current_user.id, models.Transaction.destination_account_id.in_(owned_accounts)))
         .order_by(models.Transaction.transacted_at.desc(), models.Transaction.id.desc()).limit(limit).offset(offset)

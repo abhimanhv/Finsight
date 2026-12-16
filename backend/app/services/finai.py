@@ -16,11 +16,11 @@ from pathlib import Path
 from uuid import UUID
 
 from dotenv import dotenv_values
-from sqlalchemy import case, func, select
+from sqlalchemy import and_, func, or_, select
 from sqlalchemy.orm import Session
 
 from app import models
-from app.services import analytics
+from app.services import analytics, transactions as transactions_service
 
 
 logger = logging.getLogger(__name__)
@@ -230,23 +230,7 @@ def _build_account_snapshot(
         .order_by(models.Account.name)
     ).all()
     account_ids = [account.id for account in accounts]
-    account_balances: dict[str, int] = {}
-    if account_ids:
-        signed_amount = case(
-            (models.LedgerEntry.direction == models.LedgerDirection.CREDIT, models.LedgerEntry.amount_paise),
-            else_=-models.LedgerEntry.amount_paise,
-        )
-        balance_rows = db.execute(
-            select(models.LedgerEntry.account_id, func.coalesce(func.sum(signed_amount), 0))
-            .join(models.Transaction, models.Transaction.id == models.LedgerEntry.transaction_id)
-            .where(
-                models.LedgerEntry.account_id.in_(account_ids),
-                models.Transaction.user_id == str(user_id),
-                models.Transaction.status == models.TransactionStatus.POSTED,
-            )
-            .group_by(models.LedgerEntry.account_id)
-        ).all()
-        account_balances = {account_id: int(balance) for account_id, balance in balance_rows}
+    account_balances = transactions_service.derive_account_balances(db, account_ids)
 
     account_snapshot = [
         {
@@ -373,10 +357,12 @@ def _build_account_snapshot(
         "trend_direction": forecast.get("trend_direction", forecast["status"]),
     }
     health_score = analytics.compute_financial_health_score(db, user_id, month_key)
+    all_owned_account_ids = analytics._owned_account_ids(db, user_id)
+    visibility_clause = analytics._user_transaction_visibility_clause(user_id, all_owned_account_ids)
     recorded_transaction_count = int(
         db.scalar(
             select(func.count(models.Transaction.id)).where(
-                models.Transaction.user_id == str(user_id),
+                visibility_clause,
                 models.Transaction.status == models.TransactionStatus.POSTED,
             )
         )

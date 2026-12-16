@@ -605,3 +605,63 @@ def test_concurrent_reversal_race(db_session):
     src_bal = transactions._account_balance(db_session, src)
     dst_bal = transactions._account_balance(db_session, dst)
     assert src_bal == 4000 and dst_bal == 0
+
+
+def test_cross_user_upi_payment_reversal_rejected_while_transfer_reversal_preserved(db_session):
+    sender_id = create_user(db_session, email="rev-sender@example.com")
+    receiver_id = create_user(db_session, email="rev-receiver@example.com")
+    sender_acc = create_account(db_session, sender_id, balance=10_000)
+    sender_sav = create_account(db_session, sender_id)
+    receiver_acc = create_account(db_session, receiver_id)
+
+    p2p = transactions.create_transaction(
+        user_id=sender_id,
+        transaction_type=models.TransactionType.UPI_PAYMENT,
+        amount_paise=2_000,
+        source_account_id=sender_acc,
+        destination_account_id=receiver_acc,
+        allow_cross_user_destination=True,
+        idempotency_key="rev-p2p",
+    )
+
+    with pytest.raises(transactions.InvalidTransactionError, match="Cross-user UPI payments"):
+        transactions.create_transaction(
+            user_id=sender_id,
+            transaction_type=models.TransactionType.REVERSAL,
+            amount_paise=2_000,
+            original_transaction_id=p2p.id,
+            idempotency_key="rev-p2p-attempt",
+        )
+
+    assert transactions._account_balance(db_session, sender_acc) == 8_000
+    assert transactions._account_balance(db_session, receiver_acc) == 2_000
+    reversals = db_session.scalars(
+        select(models.Transaction).where(
+            models.Transaction.original_transaction_id == p2p.id,
+            models.Transaction.transaction_type == models.TransactionType.REVERSAL,
+        )
+    ).all()
+    assert reversals == []
+
+    # Same-user transfer reversal still works cleanly
+    internal = transactions.create_transaction(
+        user_id=sender_id,
+        transaction_type=models.TransactionType.TRANSFER,
+        amount_paise=1_500,
+        source_account_id=sender_acc,
+        destination_account_id=sender_sav,
+        idempotency_key="rev-internal",
+    )
+    assert transactions._account_balance(db_session, sender_acc) == 6_500
+    assert transactions._account_balance(db_session, sender_sav) == 1_500
+
+    rev = transactions.create_transaction(
+        user_id=sender_id,
+        transaction_type=models.TransactionType.REVERSAL,
+        amount_paise=1_500,
+        original_transaction_id=internal.id,
+        idempotency_key="rev-internal-undo",
+    )
+    assert rev.status == models.TransactionStatus.POSTED
+    assert transactions._account_balance(db_session, sender_acc) == 8_000
+    assert transactions._account_balance(db_session, sender_sav) == 0

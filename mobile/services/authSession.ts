@@ -1,10 +1,12 @@
 import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
-import { ApiError } from './api';
+import { ApiError, normalizeApiBaseUrl } from './api';
 
 const ACCESS_TOKEN_KEY = 'finsight_access_token';
 const REFRESH_TOKEN_KEY = 'finsight_refresh_token';
+const AUTH_SERVER_URL_KEY = 'finsight_auth_server_url';
+const LEGACY_PIN_HASH_KEY = 'userPinHash';
 const CACHED_USER_KEY = '@finsight/cached_user_profile';
 
 export interface AuthTokens {
@@ -65,11 +67,12 @@ export async function clearCachedUserProfile(): Promise<void> {
   }
 }
 
-export async function readAuthTokens(): Promise<AuthTokens | null> {
+export async function readAuthTokens(expectedServerUrl?: string): Promise<AuthTokens | null> {
   assertNativeSecureStorage();
-  const [accessToken, refreshToken] = await Promise.all([
+  const [accessToken, refreshToken, tokenServerUrl] = await Promise.all([
     SecureStore.getItemAsync(ACCESS_TOKEN_KEY),
     SecureStore.getItemAsync(REFRESH_TOKEN_KEY),
+    SecureStore.getItemAsync(AUTH_SERVER_URL_KEY),
   ]);
 
   if (!accessToken && !refreshToken) {
@@ -80,16 +83,35 @@ export async function readAuthTokens(): Promise<AuthTokens | null> {
     return null;
   }
 
+  if (expectedServerUrl !== undefined) {
+    const normalizedExpected = normalizeApiBaseUrl(expectedServerUrl);
+    const normalizedStored = tokenServerUrl ? normalizeApiBaseUrl(tokenServerUrl) : '';
+    if (!normalizedExpected || !normalizedStored || normalizedExpected !== normalizedStored) {
+      await clearAuthTokens();
+      return null;
+    }
+  }
+
   return { accessToken, refreshToken };
 }
 
-export async function saveAuthTokens(tokens: AuthTokens): Promise<void> {
+export async function saveAuthTokens(tokens: AuthTokens, serverUrl?: string): Promise<void> {
   assertNativeSecureStorage();
   await SecureStore.setItemAsync(ACCESS_TOKEN_KEY, tokens.accessToken);
   try {
     await SecureStore.setItemAsync(REFRESH_TOKEN_KEY, tokens.refreshToken);
+    if (serverUrl !== undefined) {
+      const normalizedServerUrl = normalizeApiBaseUrl(serverUrl);
+      if (normalizedServerUrl) {
+        await SecureStore.setItemAsync(AUTH_SERVER_URL_KEY, normalizedServerUrl);
+      } else {
+        await SecureStore.deleteItemAsync(AUTH_SERVER_URL_KEY).catch(() => undefined);
+      }
+    }
   } catch (error) {
     await SecureStore.deleteItemAsync(ACCESS_TOKEN_KEY).catch(() => undefined);
+    await SecureStore.deleteItemAsync(REFRESH_TOKEN_KEY).catch(() => undefined);
+    await SecureStore.deleteItemAsync(AUTH_SERVER_URL_KEY).catch(() => undefined);
     throw error;
   }
 }
@@ -99,6 +121,8 @@ export async function clearAuthTokens(): Promise<void> {
   await Promise.all([
     SecureStore.deleteItemAsync(ACCESS_TOKEN_KEY),
     SecureStore.deleteItemAsync(REFRESH_TOKEN_KEY),
+    SecureStore.deleteItemAsync(AUTH_SERVER_URL_KEY).catch(() => undefined),
+    SecureStore.deleteItemAsync(LEGACY_PIN_HASH_KEY).catch(() => undefined),
     clearCachedUserProfile(),
   ]);
 }

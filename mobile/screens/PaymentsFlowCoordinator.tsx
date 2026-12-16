@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
+import * as Crypto from 'expo-crypto';
 
 import PaymentsHubScreen, { Account, Payee } from './PaymentsHubScreen';
 import RecipientConfirmationScreen from './RecipientConfirmationScreen';
@@ -19,9 +20,18 @@ interface PaymentState {
   amount: number;
   note: string;
   account: Account;
+  idempotencyKey: string;
   referenceId: string;
   timestamp: string;
   reconciledBalance: number;
+}
+
+function createIdempotencyKey(): string {
+  try {
+    return `fs-p2p-${Crypto.randomUUID()}`;
+  } catch {
+    return `fs-p2p-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+  }
 }
 
 const DEFAULT_PAYMENT_STATE: PaymentState = {
@@ -45,6 +55,7 @@ const DEFAULT_PAYMENT_STATE: PaymentState = {
     is_active: true,
     balance_paise: 0,
   },
+  idempotencyKey: '',
   referenceId: '',
   timestamp: '',
   reconciledBalance: 0,
@@ -73,6 +84,7 @@ export default function PaymentsFlowCoordinator({ onReturnToHome }: PaymentsFlow
       ...prev,
       recipient,
       amount: amount ?? prev.amount,
+      idempotencyKey: createIdempotencyKey(),
     }));
     setStep('confirmation');
 
@@ -123,6 +135,7 @@ export default function PaymentsFlowCoordinator({ onReturnToHome }: PaymentsFlow
       amount: data.amount,
       note: data.note,
       account: data.account,
+      idempotencyKey: createIdempotencyKey(),
     }));
     setStep('confirmation');
   };
@@ -150,8 +163,11 @@ export default function PaymentsFlowCoordinator({ onReturnToHome }: PaymentsFlow
     setStep('receipt');
   };
 
-  // Make another payment (resets to Hub)
-  const handleResetFlow = () => setStep('hub');
+  // Make another payment (resets to Hub with fresh state)
+  const handleResetFlow = () => {
+    setPaymentData({ ...DEFAULT_PAYMENT_STATE, idempotencyKey: '' });
+    setStep('hub');
+  };
 
   return (
     <View style={styles.container}>

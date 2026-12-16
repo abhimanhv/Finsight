@@ -37,6 +37,16 @@ function isValidDevelopmentHost(host: string): boolean {
 
 function resolveDefaultApiBaseUrl(): string {
   if (configuredApiBaseUrl) {
+    if (!__DEV__) {
+      try {
+        const parsed = new URL(configuredApiBaseUrl);
+        if (parsed.protocol !== 'https:') {
+          return '';
+        }
+      } catch {
+        return '';
+      }
+    }
     return configuredApiBaseUrl;
   }
   if (__DEV__) {
@@ -50,8 +60,26 @@ function resolveDefaultApiBaseUrl(): string {
 }
 
 let activeApiBaseUrl = resolveDefaultApiBaseUrl();
-let hasRuntimeOverride = false;
 const apiBaseUrlListeners = new Set<(url: string) => void>();
+const apiBaseUrlChangeHandlers = new Set<
+  (change: { previousUrl: string; nextUrl: string }) => Promise<void> | void
+>();
+
+export function registerApiBaseUrlChangeHandler(
+  handler: (change: { previousUrl: string; nextUrl: string }) => Promise<void> | void,
+): () => void {
+  apiBaseUrlChangeHandlers.add(handler);
+  return () => apiBaseUrlChangeHandlers.delete(handler);
+}
+
+async function notifyApiBaseUrlChanged(previousUrl: string, nextUrl: string): Promise<void> {
+  if (previousUrl === nextUrl) {
+    return;
+  }
+  for (const handler of apiBaseUrlChangeHandlers) {
+    await handler({ previousUrl, nextUrl });
+  }
+}
 
 function publishApiBaseUrl(url: string): void {
   apiBaseUrlListeners.forEach((listener) => {
@@ -90,6 +118,9 @@ function validateBaseUrlInput(url: string): string {
   if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
     throw new ApiError('Server URL must start with https:// or http://.', 'configuration');
   }
+  if (parsed.protocol !== 'https:' && !__DEV__) {
+    throw new ApiError('HTTPS is required for server URLs outside development builds.', 'configuration');
+  }
   return normalized;
 }
 
@@ -99,31 +130,31 @@ export async function initApiBaseUrl(): Promise<string> {
     if (stored && stored.trim()) {
       const normalized = validateBaseUrlInput(stored);
       activeApiBaseUrl = normalized;
-      hasRuntimeOverride = true;
       publishApiBaseUrl(activeApiBaseUrl);
       return activeApiBaseUrl;
     }
   } catch {
-    // Fall back to default URL if AsyncStorage read fails or stored URL is invalid
+    await AsyncStorage.removeItem(API_BASE_URL_STORAGE_KEY).catch(() => undefined);
   }
   activeApiBaseUrl = resolveDefaultApiBaseUrl();
-  hasRuntimeOverride = false;
   return activeApiBaseUrl;
 }
 
 export async function setApiBaseUrl(url: string): Promise<string> {
   const normalized = validateBaseUrlInput(url);
+  const previousUrl = activeApiBaseUrl;
   await AsyncStorage.setItem(API_BASE_URL_STORAGE_KEY, normalized);
   activeApiBaseUrl = normalized;
-  hasRuntimeOverride = true;
+  await notifyApiBaseUrlChanged(previousUrl, normalized);
   publishApiBaseUrl(activeApiBaseUrl);
   return activeApiBaseUrl;
 }
 
 export async function resetApiBaseUrl(): Promise<string> {
+  const previousUrl = activeApiBaseUrl;
   await AsyncStorage.removeItem(API_BASE_URL_STORAGE_KEY).catch(() => undefined);
   activeApiBaseUrl = resolveDefaultApiBaseUrl();
-  hasRuntimeOverride = false;
+  await notifyApiBaseUrlChanged(previousUrl, activeApiBaseUrl);
   publishApiBaseUrl(activeApiBaseUrl);
   return activeApiBaseUrl;
 }
@@ -153,7 +184,7 @@ export interface ApiRequestOptions extends Omit<RequestInit, 'body' | 'signal'> 
   baseUrl?: string;
 }
 
-function resolveApiUrl(path: string, baseUrl: string, allowHttp = false): string {
+function resolveApiUrl(path: string, baseUrl: string): string {
   const trimmedBaseUrl = normalizeApiBaseUrl(baseUrl);
   if (!trimmedBaseUrl) {
     throw new ApiError('API base URL is not configured.', 'configuration');
@@ -168,7 +199,7 @@ function resolveApiUrl(path: string, baseUrl: string, allowHttp = false): string
   if (base.protocol !== 'https:' && base.protocol !== 'http:') {
     throw new ApiError('Server URL must start with https:// or http://.', 'configuration');
   }
-  if (base.protocol !== 'https:' && !__DEV__ && !allowHttp) {
+  if (base.protocol !== 'https:' && !__DEV__) {
     throw new ApiError('HTTPS is required for API requests outside development builds.', 'configuration');
   }
 
@@ -214,14 +245,13 @@ export async function apiRequest<T>(
     timeoutMs = 10000,
     ...requestOptions
   } = options;
-  const allowHttp = hasRuntimeOverride || options.baseUrl !== undefined;
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
     let response: Response;
     try {
-      response = await fetch(resolveApiUrl(path, baseUrl, allowHttp), {
+      response = await fetch(resolveApiUrl(path, baseUrl), {
         ...requestOptions,
         signal: controller.signal,
         headers: {

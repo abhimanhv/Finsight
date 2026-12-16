@@ -15,6 +15,8 @@ interface ApiTransaction {
   created_at?: string;
   transacted_at?: string;
   amount_paise: number;
+  source_account_id?: string | null;
+  destination_account_id?: string | null;
   category_id?: string | null;
   idempotency_key?: string | null;
 }
@@ -26,6 +28,34 @@ interface ApiCategory {
   icon_symbol: string | null;
 }
 
+interface ApiAccount {
+  id: string;
+  name: string;
+  masked_number: string | null;
+}
+
+export interface AuthoritativeCashflow {
+  month_key: string;
+  inflow_paise: number;
+  outflow_paise: number;
+  net_savings_paise: number;
+  savings_rate_pct: number;
+  transaction_count: number;
+}
+
+interface OverviewPayload {
+  cashflow: AuthoritativeCashflow;
+}
+
+const CREDIT_TYPES = new Set([
+  'DEPOSIT',
+  'UPI_RECEIPT',
+  'REFUND',
+  'CASH_INCOME',
+  'OPENING_BALANCE',
+]);
+const TRANSFER_TYPES = new Set(['TRANSFER', 'REVERSAL']);
+
 interface TransactionsFlowCoordinatorProps {
   onBack?: () => void;
 }
@@ -35,6 +65,7 @@ export default function TransactionsFlowCoordinator({
 }: TransactionsFlowCoordinatorProps) {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [categories, setCategories] = useState<ApiCategory[]>([]);
+  const [cashflow, setCashflow] = useState<AuthoritativeCashflow | null>(null);
   const [selectedTx, setSelectedTx] = useState<Transaction | null>(null);
   const [loading, setLoading] = useState(true);
   const [requestError, setRequestError] = useState<string | null>(null);
@@ -43,37 +74,55 @@ export default function TransactionsFlowCoordinator({
     setLoading(true);
     setRequestError(null);
     try {
-      const [txData, catData] = await Promise.all([
+      const [txData, catData, acctData, overviewData] = await Promise.all([
         authenticatedGet<ApiTransaction[]>('/transactions'),
         authenticatedGet<ApiCategory[]>('/categories'),
+        authenticatedGet<ApiAccount[]>('/accounts').catch(() => [] as ApiAccount[]),
+        authenticatedGet<OverviewPayload>('/insights/overview').catch(() => null),
       ]);
       setCategories(catData);
+      setCashflow(overviewData?.cashflow ?? null);
 
       const catMap = new Map(catData.map((c) => [c.id, c.name]));
+      const acctMap = new Map(acctData.map((a) => [a.id, a]));
 
       const mapped: Transaction[] = txData.map((transaction) => {
-        const isCredit = transaction.transaction_type === 'DEPOSIT' || transaction.transaction_type === 'UPI_RECEIPT';
+        const isTransfer = TRANSFER_TYPES.has(transaction.transaction_type);
+        const isCredit = !isTransfer && CREDIT_TYPES.has(transaction.transaction_type);
         const catName = (transaction.category_id && catMap.get(transaction.category_id)) ||
-          (isCredit ? 'Income' : 'Transfer');
+          (isTransfer ? 'Transfer' : isCredit ? 'Income' : 'Transfer');
+
+        const accountRef =
+          acctMap.get(transaction.source_account_id ?? '') ||
+          acctMap.get(transaction.destination_account_id ?? '');
 
         const dateIso = transaction.transacted_at || transaction.created_at || new Date().toISOString();
         const dateObj = new Date(dateIso);
 
+        const defaultTitle = isTransfer
+          ? 'Internal Transfer'
+          : transaction.transaction_type === 'UPI_RECEIPT'
+          ? 'Payment Received'
+          : isCredit
+          ? 'Credit Received'
+          : 'Payment / Transfer';
+
         return {
           id: transaction.id,
-          title: transaction.note || transaction.description || (isCredit ? 'Credit Received' : 'Payment / Transfer'),
+          title: transaction.note || transaction.description || defaultTitle,
           subtitle: `Sandbox Ledger • ${dateObj.toLocaleDateString()}`,
           category: catName as Transaction['category'],
           amountPaise: transaction.amount_paise,
-          amountRupees: Math.round(transaction.amount_paise / 100),
+          amountRupees: transaction.amount_paise / 100,
           isCredit,
+          isTransfer,
           dateStr: dateObj.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }),
           fullDate: dateObj.toLocaleString('en-IN'),
           badge: transaction.transaction_type,
-          iconSymbol: isCredit ? '💼' : '💸',
+          iconSymbol: isTransfer ? '⇄' : isCredit ? '💼' : '💸',
           refId: transaction.idempotency_key || `FS-TX-${transaction.id.slice(0, 8)}`,
-          accountName: 'FinSight Wallet',
-          accountMasked: '•••• 1001',
+          accountName: accountRef?.name || 'FinSight Account',
+          accountMasked: accountRef?.masked_number ? `•••• ${accountRef.masked_number}` : 'SANDBOX',
         };
       });
       setTransactions(mapped);
@@ -123,6 +172,7 @@ export default function TransactionsFlowCoordinator({
       ) : (
         <TransactionHistoryScreen
           transactions={transactions}
+          cashflow={cashflow}
           onSelectTransaction={(tx) => setSelectedTx(tx)}
           onBack={onBack}
         />

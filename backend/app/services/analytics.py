@@ -8,10 +8,11 @@ import statistics
 from datetime import datetime, timedelta, timezone
 from uuid import UUID
 
-from sqlalchemy import case, func, select
+from sqlalchemy import and_, case, func, or_, select
 from sqlalchemy.orm import Session, joinedload
 
 from app import models
+from app.services import transactions as transactions_service
 
 
 _CATEGORY_RULES: tuple[tuple[str, tuple[str, ...], float], ...] = (
@@ -33,6 +34,11 @@ _DEBIT_TYPES = {
 _CREDIT_TYPES = {
     models.TransactionType.DEPOSIT,
     models.TransactionType.REFUND,
+    models.TransactionType.UPI_RECEIPT,
+    models.TransactionType.CASH_INCOME,
+}
+_PREDICTABLE_INCOME_TYPES = {
+    models.TransactionType.DEPOSIT,
     models.TransactionType.UPI_RECEIPT,
     models.TransactionType.CASH_INCOME,
 }
@@ -72,23 +78,81 @@ def _month_shift(value: datetime, offset: int) -> datetime:
     return datetime(month_index // 12, month_index % 12 + 1, 1, tzinfo=timezone.utc)
 
 
-def _is_debit(transaction: models.Transaction) -> bool:
+def _owned_account_ids(
+    db: Session,
+    user_id: UUID | str,
+    *,
+    liquid_only: bool = False,
+    active_only: bool = False,
+) -> set[str]:
+    stmt = select(models.Account.id).where(models.Account.user_id == str(user_id))
+    if active_only:
+        stmt = stmt.where(models.Account.is_active.is_(True))
+    if liquid_only:
+        stmt = stmt.where(models.Account.account_type.in_(_LIQUID_ACCOUNT_TYPES))
+    return set(db.scalars(stmt).all())
+
+
+def _user_transaction_visibility_clause(user_id: UUID | str, owned_account_ids: set[str]):
+    user_key = str(user_id)
+    if not owned_account_ids:
+        return models.Transaction.user_id == user_key
+    return or_(
+        models.Transaction.user_id == user_key,
+        and_(
+            models.Transaction.transaction_type == models.TransactionType.UPI_PAYMENT,
+            models.Transaction.destination_account_id.in_(owned_account_ids),
+        ),
+    )
+
+
+def _is_incoming_p2p(
+    transaction: models.Transaction,
+    user_id: str | None = None,
+    owned_account_ids: set[str] | None = None,
+) -> bool:
+    if user_id is None or owned_account_ids is None:
+        return False
+    return (
+        transaction.transaction_type == models.TransactionType.UPI_PAYMENT
+        and transaction.user_id != user_id
+        and transaction.destination_account_id in owned_account_ids
+    )
+
+
+def _is_debit(
+    transaction: models.Transaction,
+    user_id: str | None = None,
+    owned_account_ids: set[str] | None = None,
+) -> bool:
     if transaction.transaction_type == models.TransactionType.TRANSFER:
         return False
+    if transaction.transaction_type == models.TransactionType.UPI_PAYMENT:
+        if user_id is not None and transaction.user_id != user_id:
+            return False
+        return True
     return transaction.transaction_type in _DEBIT_TYPES or (
         transaction.transaction_type == models.TransactionType.REVERSAL
         and transaction.source_account_id is not None
     )
 
 
-def _is_credit(transaction: models.Transaction) -> bool:
+def _is_credit(
+    transaction: models.Transaction,
+    user_id: str | None = None,
+    owned_account_ids: set[str] | None = None,
+) -> bool:
+    if _is_incoming_p2p(transaction, user_id, owned_account_ids):
+        return True
     return transaction.transaction_type in _CREDIT_TYPES or (
         transaction.transaction_type == models.TransactionType.REVERSAL
         and transaction.destination_account_id is not None
     )
 
 
-def _transaction_category(transaction: models.Transaction) -> str:
+def _transaction_category(transaction: models.Transaction, user_id: str | None = None) -> str:
+    if user_id is not None and transaction.user_id != user_id:
+        return "Transfer"
     if transaction.category is not None and transaction.category.name:
         return transaction.category.name
     category, _ = auto_categorize_text(
@@ -104,14 +168,16 @@ def _monthly_transactions(
     db: Session,
     user_id: UUID | str,
     month_key: str,
+    owned_account_ids: set[str] | None = None,
 ) -> list[models.Transaction]:
     start, end = _month_bounds(month_key)
+    account_ids = owned_account_ids if owned_account_ids is not None else _owned_account_ids(db, user_id)
     return list(
         db.scalars(
             select(models.Transaction)
             .options(joinedload(models.Transaction.category))
             .where(
-                models.Transaction.user_id == str(user_id),
+                _user_transaction_visibility_clause(user_id, account_ids),
                 models.Transaction.status == models.TransactionStatus.POSTED,
                 models.Transaction.transacted_at >= start,
                 models.Transaction.transacted_at < end,
@@ -121,17 +187,19 @@ def _monthly_transactions(
 
 
 def compute_monthly_cashflow(db: Session, user_id: UUID, month_key: str) -> dict:
-    transactions = _monthly_transactions(db, user_id, month_key)
+    user_key = str(user_id)
+    owned_account_ids = _owned_account_ids(db, user_key)
+    transactions = _monthly_transactions(db, user_key, month_key, owned_account_ids)
     inflow = 0
     outflow = 0
     by_category: dict[str, int] = {}
 
     for transaction in transactions:
-        if _is_credit(transaction):
+        if _is_credit(transaction, user_key, owned_account_ids):
             inflow += transaction.amount_paise
-        elif _is_debit(transaction):
+        elif _is_debit(transaction, user_key, owned_account_ids):
             outflow += transaction.amount_paise
-            category = _transaction_category(transaction)
+            category = _transaction_category(transaction, user_key)
             by_category[category] = by_category.get(category, 0) + transaction.amount_paise
 
     breakdown = [
@@ -282,25 +350,9 @@ def forecast_next_month_expenses(db: Session, user_id: UUID) -> dict:
 
 
 def _liquid_balance(db: Session, user_id: UUID | str) -> int:
-    account_ids = select(models.Account.id).where(
-        models.Account.user_id == str(user_id),
-        models.Account.is_active.is_(True),
-        models.Account.account_type.in_(_LIQUID_ACCOUNT_TYPES),
-    )
-    signed_amount = case(
-        (models.LedgerEntry.direction == models.LedgerDirection.CREDIT, models.LedgerEntry.amount_paise),
-        else_=-models.LedgerEntry.amount_paise,
-    )
-    balance = db.scalar(
-        select(func.coalesce(func.sum(signed_amount), 0))
-        .join(models.Transaction, models.Transaction.id == models.LedgerEntry.transaction_id)
-        .where(
-            models.LedgerEntry.account_id.in_(account_ids),
-            models.Transaction.user_id == str(user_id),
-            models.Transaction.status == models.TransactionStatus.POSTED,
-        )
-    )
-    return int(balance or 0)
+    account_ids = _owned_account_ids(db, user_id, liquid_only=True, active_only=True)
+    balances = transactions_service.derive_account_balances(db, account_ids)
+    return sum(balances.values())
 
 
 def _category_spend(monthly: dict, category_name: str) -> int:
@@ -481,11 +533,13 @@ def forecast_multi_horizon_cashflow(
     current_month = datetime(now.year, now.month, 1, tzinfo=timezone.utc)
     first_month = _month_shift(current_month, -11)
 
+    user_key = str(user_id)
+    owned_account_ids = _owned_account_ids(db, user_key)
     transactions = db.scalars(
         select(models.Transaction)
         .options(joinedload(models.Transaction.category))
         .where(
-            models.Transaction.user_id == str(user_id),
+            _user_transaction_visibility_clause(user_key, owned_account_ids),
             models.Transaction.status == models.TransactionStatus.POSTED,
             models.Transaction.transacted_at >= first_month,
             models.Transaction.transacted_at < _month_shift(current_month, 1),
@@ -496,10 +550,10 @@ def forecast_multi_horizon_cashflow(
     monthly_income: dict[str, list[int]] = {}
     for transaction in transactions:
         key = _month_key(transaction.transacted_at)
-        if _is_credit(transaction):
+        if transaction.transaction_type in _PREDICTABLE_INCOME_TYPES and transaction.user_id == user_key:
             monthly_income.setdefault(key, []).append(transaction.amount_paise)
-        elif _is_debit(transaction):
-            category = _transaction_category(transaction)
+        elif _is_debit(transaction, user_key, owned_account_ids):
+            category = _transaction_category(transaction, user_key)
             category_history.setdefault(category, {})
             category_history[category][key] = category_history[category].get(key, 0) + transaction.amount_paise
 

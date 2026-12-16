@@ -11,7 +11,7 @@ import jwt
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jwt.exceptions import InvalidTokenError
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from pwdlib import PasswordHash
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -28,6 +28,9 @@ password_hasher = PasswordHash.recommended()
 ACCESS_TOKEN_TTL_MINUTES = 15
 REFRESH_TOKEN_TTL_DAYS = 30
 PHONE_E164_PATTERN = re.compile(r"^\+[1-9][0-9]{7,14}$")
+PAYMENT_PIN_PATTERN = re.compile(r"^\d{4,6}$")
+MAX_PIN_FAILED_ATTEMPTS = 5
+PIN_LOCKOUT_MINUTES = 15
 
 
 class RegisterRequest(BaseModel):
@@ -287,6 +290,123 @@ def me(current_user: User = Depends(get_current_user)) -> UserResponse:
 
 class UpdateProfileRequest(BaseModel):
     display_name: str
+
+
+class PinStatusResponse(BaseModel):
+    has_pin: bool
+    is_locked: bool
+    locked_until: datetime | None = None
+
+
+class PinSetupRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    pin: str = Field(min_length=4, max_length=6)
+    current_pin: str | None = Field(default=None, min_length=4, max_length=6)
+
+    @field_validator("pin")
+    @classmethod
+    def validate_pin_digits(cls, value: str) -> str:
+        if not isinstance(value, str) or not PAYMENT_PIN_PATTERN.fullmatch(value):
+            raise ValueError("Payment PIN must be 4 to 6 numeric digits")
+        return value
+
+    @field_validator("current_pin")
+    @classmethod
+    def validate_current_pin_digits(cls, value: str | None) -> str | None:
+        if value is not None and (not isinstance(value, str) or not PAYMENT_PIN_PATTERN.fullmatch(value)):
+            raise ValueError("Current payment PIN must be 4 to 6 numeric digits")
+        return value
+
+
+def _pin_status_for_user(user: User, now: datetime | None = None) -> PinStatusResponse:
+    current_time = now or _utcnow()
+    is_locked = bool(user.payment_pin_locked_until and user.payment_pin_locked_until > current_time)
+    return PinStatusResponse(
+        has_pin=user.payment_pin_hash is not None,
+        is_locked=is_locked,
+        locked_until=user.payment_pin_locked_until if is_locked else None,
+    )
+
+
+def _check_and_verify_pin_row(db: Session, user: User, candidate_pin: str, now: datetime) -> None:
+    if user.payment_pin_locked_until is not None:
+        if user.payment_pin_locked_until > now:
+            raise HTTPException(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                detail="Too many failed PIN attempts. Try again later.",
+            )
+        user.payment_pin_locked_until = None
+        user.payment_pin_failed_attempts = 0
+
+    if user.payment_pin_hash is None:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Payment PIN must be configured before making payments",
+        )
+
+    if not password_hasher.verify(candidate_pin, user.payment_pin_hash):
+        user.payment_pin_failed_attempts = (user.payment_pin_failed_attempts or 0) + 1
+        if user.payment_pin_failed_attempts >= MAX_PIN_FAILED_ATTEMPTS:
+            user.payment_pin_locked_until = now + timedelta(minutes=PIN_LOCKOUT_MINUTES)
+            db.commit()
+            raise HTTPException(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                detail="Too many failed PIN attempts. Payment PIN is temporarily locked.",
+            )
+        db.commit()
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Incorrect payment PIN",
+        )
+
+    user.payment_pin_failed_attempts = 0
+    user.payment_pin_locked_until = None
+
+
+def verify_user_payment_pin(db: Session, user_id: str, pin: str) -> None:
+    if not PAYMENT_PIN_PATTERN.fullmatch(pin):
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail="Payment PIN must be 4 to 6 numeric digits",
+        )
+    user = db.scalar(select(User).where(User.id == user_id).with_for_update())
+    if user is None or not user.is_active:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Authentication required")
+    _check_and_verify_pin_row(db, user, pin, _utcnow())
+    db.commit()
+
+
+@router.get("/pin/status", response_model=PinStatusResponse)
+def get_payment_pin_status(current_user: User = Depends(get_current_user)) -> PinStatusResponse:
+    return _pin_status_for_user(current_user)
+
+
+@router.post("/pin", response_model=PinStatusResponse)
+def set_payment_pin(
+    payload: PinSetupRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> PinStatusResponse:
+    user = db.scalar(select(User).where(User.id == current_user.id).with_for_update())
+    if user is None or not user.is_active:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Authentication required")
+
+    now = _utcnow()
+    if user.payment_pin_hash is not None:
+        if payload.current_pin is None:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Current payment PIN is required to update your PIN",
+            )
+        _check_and_verify_pin_row(db, user, payload.current_pin, now)
+
+    user.payment_pin_hash = password_hasher.hash(payload.pin)
+    user.payment_pin_failed_attempts = 0
+    user.payment_pin_locked_until = None
+    db.commit()
+    db.refresh(user)
+    return _pin_status_for_user(user, now)
 
 
 @router.patch("/me", response_model=UserResponse)

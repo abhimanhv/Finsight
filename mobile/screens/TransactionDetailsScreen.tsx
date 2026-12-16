@@ -25,6 +25,15 @@ export default function TransactionDetailsScreen({
 
   const [toastMsg, setToastMsg] = useState('');
 
+  const rupees = Number.isFinite(transaction.amountPaise)
+    ? transaction.amountPaise / 100
+    : transaction.amountRupees;
+  const formattedAmount = `₹${rupees.toLocaleString('en-IN', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+  const amountPrefix = transaction.isTransfer ? '' : transaction.isCredit ? '+' : '-';
+
   const showToast = (msg: string) => {
     setToastMsg(msg);
     setTimeout(() => setToastMsg(''), 2000);
@@ -74,10 +83,14 @@ export default function TransactionDetailsScreen({
           <Text
             style={[
               styles.amountDisplay,
-              transaction.isCredit ? styles.amountCredit : styles.amountDebit,
+              transaction.isTransfer
+                ? styles.amountDebit
+                : transaction.isCredit
+                ? styles.amountCredit
+                : styles.amountDebit,
             ]}
           >
-            {transaction.isCredit ? '+' : '-'}₹{transaction.amountRupees.toLocaleString('en-IN')}.00
+            {amountPrefix}{formattedAmount}
           </Text>
 
           <View style={styles.settlementBadge}>
@@ -99,10 +112,14 @@ export default function TransactionDetailsScreen({
             <Text
               style={[
                 styles.impactAmount,
-                transaction.isCredit ? styles.amountCredit : styles.impactDebit,
+                transaction.isTransfer
+                  ? styles.amountDebit
+                  : transaction.isCredit
+                  ? styles.amountCredit
+                  : styles.impactDebit,
               ]}
             >
-              {transaction.isCredit ? '+' : '-'}₹{transaction.amountRupees.toLocaleString('en-IN')}
+              {amountPrefix}{formattedAmount}
             </Text>
           </View>
 
@@ -148,8 +165,12 @@ export default function TransactionDetailsScreen({
               </View>
             </View>
             <Text style={styles.aiGuardBody}>
-              {transaction.isCredit
-                ? 'Recurring monthly compensation detected. Automatically scheduled ₹15,000 to Emergency Fund mandate.'
+              {transaction.badge === 'UPI_RECEIPT'
+                ? 'Incoming simulated P2P payment credited to your account. Sender private notes and source account details are omitted.'
+                : transaction.isTransfer
+                ? 'Internal ledger movement recorded between your FinSight sandbox accounts.'
+                : transaction.isCredit
+                ? 'Incoming credit posted to your FinSight sandbox ledger.'
                 : 'Expense verified under normal patterns. No duplicate mandates or micro-charge anomalies found in the ledger.'}
             </Text>
           </View>

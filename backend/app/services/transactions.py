@@ -95,29 +95,33 @@ def _ensure_user_owns_category(user_id: str, category: Optional[models.Category]
         raise PermissionError("Category does not belong to the requesting user")
 
 
+def derive_account_balances(db: Session, account_ids) -> dict[str, int]:
+    """Derive current posted balances for the given accounts from ledger entries."""
+    ids = list({str(aid) for aid in account_ids if aid})
+    if not ids:
+        return {}
+    signed_amount = case(
+        (models.LedgerEntry.direction == models.LedgerDirection.CREDIT, models.LedgerEntry.amount_paise),
+        else_=-models.LedgerEntry.amount_paise,
+    )
+    rows = db.execute(
+        select(models.LedgerEntry.account_id, func.coalesce(func.sum(signed_amount), 0))
+        .join(models.Transaction, models.Transaction.id == models.LedgerEntry.transaction_id)
+        .where(
+            models.LedgerEntry.account_id.in_(ids),
+            models.Transaction.status == models.TransactionStatus.POSTED,
+        )
+        .group_by(models.LedgerEntry.account_id)
+    ).all()
+    return {account_id: int(balance) for account_id, balance in rows}
+
+
 def _account_balance(db: Session, account_id: str) -> int:
     """Derive the current balance of an account from posted ledger entries.
 
     Positive balance = sum of credits minus debits.
     """
-    bal_stmt = (
-        select(
-            func.coalesce(
-                func.sum(
-                    case(
-                        (models.LedgerEntry.direction == models.LedgerDirection.CREDIT, models.LedgerEntry.amount_paise),
-                        else_=-models.LedgerEntry.amount_paise,
-                    )
-                ),
-                0,
-            )
-        )
-        .select_from(models.LedgerEntry)
-        .join(models.Transaction, models.Transaction.id == models.LedgerEntry.transaction_id)
-        .where(models.LedgerEntry.account_id == account_id)
-        .where(models.Transaction.status == models.TransactionStatus.POSTED)
-    )
-    return db.execute(bal_stmt).scalar_one()
+    return derive_account_balances(db, [account_id]).get(account_id, 0)
 
 # ---------------------------------------------------------------------------
 def _lock_transaction(db: Session, txn_id: str) -> models.Transaction:
@@ -287,6 +291,8 @@ def create_transaction(
                 raise PermissionError("Original transaction does not belong to the requesting user")
             if original_txn.status != models.TransactionStatus.POSTED:
                 raise InvalidTransactionError("Original transaction must be posted for reversal")
+            if original_txn.transaction_type == models.TransactionType.UPI_PAYMENT:
+                raise InvalidTransactionError("Cross-user UPI payments cannot be reversed")
             # Prevent double reversal
             existing_rev = (
                 db.query(models.Transaction)
@@ -304,6 +310,9 @@ def create_transaction(
             )
             if not original_entries:
                 raise InvalidTransactionError("Original transaction has no ledger entries")
+            for affected_account_id in sorted({entry.account_id for entry in original_entries}):
+                affected_account = _lock_account(db, affected_account_id)
+                _ensure_user_owns_account(user_id, affected_account)
             if amount_paise != original_txn.amount_paise:
                 raise InvalidTransactionError("Reversal amount must match original transaction amount")
 

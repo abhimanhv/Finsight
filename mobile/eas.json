@@ -9,7 +9,7 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://track-win-longitude-interstate.trycloudflare.com"
+        "EXPO_PUBLIC_API_URL": "https://finsight-72cd.onrender.com"
       }
     },
     "production": {

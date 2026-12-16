@@ -355,7 +355,7 @@ function AuthGate() {
     return <AuthScreen />;
   }
 
-  return <AuthenticatedNavigator user={auth.user} />;
+  return <AuthenticatedNavigator key={auth.user.id} user={auth.user} />;
 }
 
 const FALLBACK_INITIAL_METRICS = {

@@ -158,6 +158,21 @@ class User(Base):
         nullable=True,
         comment="Argon2id password hash",
     )
+    payment_pin_hash: Mapped[str | None] = mapped_column(
+        String(255),
+        nullable=True,
+        comment="Argon2id payment PIN hash",
+    )
+    payment_pin_failed_attempts: Mapped[int] = mapped_column(
+        Integer,
+        nullable=False,
+        default=0,
+        server_default="0",
+    )
+    payment_pin_locked_until: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, default=_utcnow
