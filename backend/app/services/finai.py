@@ -1297,6 +1297,7 @@ _SUPPORTED_TOOLS = {
 _GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
 _GROQ_TIMEOUT_SECONDS = 12
 _GROQ_RATE_LIMIT_UNTIL = 0.0
+_GEMINI_SLOW_MODEL_UNTIL: dict[str, float] = {}
 
 
 def _month_key_for_offset(month_offset: int = 0) -> str:
@@ -1981,7 +1982,7 @@ def _two_pass_groq_orchestration(
             synth_messages,
             0.2,
             json_mode=True,
-            max_completion_tokens=900,
+            max_completion_tokens=1200,
             reasoning_effort="low",
         )
         total_usage = _merge_token_usage(total_usage, _extract_groq_token_usage(synthesis_result))
@@ -1998,14 +1999,15 @@ def _two_pass_groq_orchestration(
             }
 
         draft = _extract_groq_text(synthesis_result)
-        if not draft:
+        parsed_draft = _parse_structured_json(draft)
+        if not draft or (draft.lstrip().startswith("{") and parsed_draft is None):
             mismatch = [float("nan")]
             retries = attempt + 1
             continue
 
         mismatch = audit_numeric_response(draft, audit_payload, prompt_allowlist)
         if not mismatch:
-            parsed = _parse_structured_json(draft)
+            parsed = parsed_draft
             if parsed and _is_structured_response(parsed):
                 rendered_markdown = render_structured_response_to_markdown(parsed)
             else:
@@ -2189,6 +2191,13 @@ def _gemini_request(
         if fallback_models is not None
         else get_free_tier_fallback_models(model)
     )
+    now_mono = time.monotonic()
+    fast_candidates = [
+        m for m in candidate_models
+        if _GEMINI_SLOW_MODEL_UNTIL.get(m, 0.0) <= now_mono
+    ]
+    if fast_candidates:
+        candidate_models = fast_candidates
 
     for current_model in candidate_models:
         request_payload: dict = {
@@ -2237,6 +2246,7 @@ def _gemini_request(
             )
             return None
         except TimeoutError:
+            _GEMINI_SLOW_MODEL_UNTIL[current_model] = time.monotonic() + 300.0
             logger.warning(
                 "FinAI Gemini request to %s timed out; trying next free-tier model.",
                 current_model,
@@ -2299,6 +2309,8 @@ def _two_pass_gemini_orchestration(
     verified_payload: dict,
     model: str,
     api_key: str,
+    *,
+    intent: str = "overview",
 ) -> dict:
     history = load_recent_conversation_history(db, user_id, limit=6)
     tool_contents = build_multi_turn_contents(history, scrubbed_query)
@@ -2341,6 +2353,12 @@ def _two_pass_gemini_orchestration(
             if name in _SUPPORTED_TOOLS:
                 execution_payload[name] = verified_payload.get(name, {})
 
+    prompt_payload = sanitize_tool_payload(
+        {
+            "tier3_verified": execution_payload,
+            "account_summary": _compact_account_summary(intent, legacy_metrics),
+        }
+    )
     synthesis_payload = sanitize_tool_payload(
         {"tier3_verified": execution_payload, "legacy_metrics": legacy_metrics}
     )
@@ -2372,7 +2390,7 @@ def _two_pass_gemini_orchestration(
             "- Acknowledge PII was redacted if relevant."
             + mismatch_instruction
             + "\nVERIFIED_TIER3_CONTEXT:\n"
-            + json.dumps(synthesis_payload, ensure_ascii=False, separators=(",", ":"))
+            + json.dumps(prompt_payload, ensure_ascii=False, separators=(",", ":"))
         )
         synthesis_temperature = 0.25 if active_model in FREE_TIER_MODELS else 0.2
         synthesis_result = _gemini_request(
@@ -2383,18 +2401,19 @@ def _two_pass_gemini_orchestration(
             synthesis_temperature,
             response_mime_type="application/json",
             response_schema=FINAI_RESPONSE_SCHEMA,
-            max_output_tokens=1024,
+            max_output_tokens=2048,
         )
         total_usage = _merge_token_usage(total_usage, _extract_gemini_token_usage(synthesis_result))
         draft = _extract_response_text(synthesis_result)
-        if not draft:
+        parsed_draft = _parse_structured_json(draft)
+        if not draft or (draft.lstrip().startswith("{") and parsed_draft is None):
             mismatch = [float("nan")]
-            retries = attempt
+            retries = attempt + 1
             continue
 
         mismatch = audit_numeric_response(draft, synthesis_payload, prompt_allowlist)
         if not mismatch:
-            parsed = _parse_structured_json(draft)
+            parsed = parsed_draft
             if parsed and _is_structured_response(parsed):
                 rendered_markdown = render_structured_response_to_markdown(parsed)
             else:
@@ -2540,6 +2559,7 @@ def chat(db: Session, user_id: UUID | str, message: str) -> dict:
                         verified_payload,
                         config["gemini_model"],
                         config["gemini_api_key"],
+                        intent=intent,
                     )
                 token_usage = _merge_token_usage(token_usage, llm_result.get("token_usage"))
                 if llm_result.get("text") is not None:
