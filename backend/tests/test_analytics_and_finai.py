@@ -463,3 +463,344 @@ def test_opening_balance_not_treated_as_income_in_cashflow_or_forecast(db_sessio
     forecast = analytics.forecast_multi_horizon_cashflow(db_session, user.id, horizon_months=3)
     assert forecast["projections"][0]["variable_income_paise"] == 150_000
     assert forecast["initial_unencumbered_liquid_reserves_paise"] == 550_000
+
+
+def test_finai_conversational_intents_context_followup_and_isolation(db_session, monkeypatch):
+    from app.models import SavingsGoal
+
+    client, user, account, headers = _client_and_user(db_session, monkeypatch)
+    now = datetime.now(timezone.utc)
+    month_key = now.strftime("%Y-%m")
+
+    _add_posted_transaction(
+        db_session,
+        user_id=user.id,
+        account_id=account.id,
+        amount_paise=100_000,
+        transaction_type=TransactionType.DEPOSIT,
+        transacted_at=now,
+    )
+    _add_posted_transaction(
+        db_session,
+        user_id=user.id,
+        account_id=account.id,
+        amount_paise=25_000,
+        transaction_type=TransactionType.UPI_PAYMENT,
+        transacted_at=now,
+        category_name="Food",
+    )
+    _add_posted_transaction(
+        db_session,
+        user_id=user.id,
+        account_id=account.id,
+        amount_paise=10_000,
+        transaction_type=TransactionType.UPI_PAYMENT,
+        transacted_at=now,
+        category_name="Transit",
+    )
+    db_session.add(
+        Budget(
+            user_id=user.id,
+            category_name="Food",
+            month_key=month_key,
+            limit_paise=50_000,
+        )
+    )
+    db_session.add(
+        SavingsGoal(
+            user_id=user.id,
+            name="Laptop Upgrade",
+            category="electronics",
+            target_paise=200_000,
+            current_paise=50_000,
+            deadline_label="Within 12 months",
+            monthly_pace_paise=25_000,
+            icon_symbol="💻",
+            status="active",
+        )
+    )
+    db_session.commit()
+
+    # 1. Natural greeting does not dump financial summary or fetch accounts
+    greeting = client.post(
+        "/api/finai/chat",
+        headers=headers,
+        json={"message": "Hey, how are you?"},
+    )
+    assert greeting.status_code == 200
+    g_body = greeting.json()
+    assert g_body["intent"] == "greeting"
+    assert "accounts" not in g_body["grounded_metrics"]
+    assert "₹" not in g_body["assistant_message"]["content"]
+
+    # 2. Monthly cashflow query
+    cashflow = client.post(
+        "/api/finai/chat",
+        headers=headers,
+        json={"message": "How much did I spend this month?"},
+    )
+    assert cashflow.status_code == 200
+    assert cashflow.json()["intent"] == "cashflow"
+    assert cashflow.json()["grounded_metrics"]["cashflow"]["outflow_paise"] == 35_000
+    assert "₹350.00" in cashflow.json()["assistant_message"]["content"]
+
+    # 3. Context-aware follow-up ("Where did most of it go?")
+    followup = client.post(
+        "/api/finai/chat",
+        headers=headers,
+        json={"message": "Where did most of it go?"},
+    )
+    assert followup.status_code == 200
+    f_body = followup.json()
+    assert f_body["intent"] == "category_spending"
+    assert "Food" in f_body["assistant_message"]["content"]
+    assert "₹250.00" in f_body["assistant_message"]["content"]
+
+    # 4. Account balance query
+    balance = client.post(
+        "/api/finai/chat",
+        headers=headers,
+        json={"message": "What is my account balance?"},
+    )
+    assert balance.status_code == 200
+    assert balance.json()["intent"] == "balance"
+    assert balance.json()["grounded_metrics"]["total_liquid_paise"] == 65_000
+    assert "₹650.00" in balance.json()["assistant_message"]["content"]
+
+    # 5. Budget analysis
+    budget = client.post(
+        "/api/finai/chat",
+        headers=headers,
+        json={"message": "How are my budgets looking?"},
+    )
+    assert budget.status_code == 200
+    assert budget.json()["intent"] == "budget"
+    assert "Food" in budget.json()["assistant_message"]["content"]
+    assert "₹500.00" in budget.json()["assistant_message"]["content"]
+
+    # 6. Savings goal recommendation
+    goals = client.post(
+        "/api/finai/chat",
+        headers=headers,
+        json={"message": "Am I on track for my savings goals?"},
+    )
+    assert goals.status_code == 200
+    assert goals.json()["intent"] == "goals"
+    assert goals.json()["grounded_metrics"]["goals"][0]["name"] == "Laptop Upgrade"
+    assert "On-Track" in goals.json()["assistant_message"]["content"]
+
+    # 7. User data isolation: second user sees empty data & empty FinAI history
+    other_reg = client.post(
+        "/api/auth/register",
+        json={
+            "email": "isolated.other@example.com",
+            "display_name": "Other User",
+            "phone": "+919876543299",
+            "password": "a-long-test-password",
+        },
+    )
+    assert other_reg.status_code == 201
+    other_headers = {"Authorization": f"Bearer {other_reg.json()['access_token']}"}
+    assert client.get("/api/finai/history", headers=other_headers).json() == []
+    other_bal = client.post(
+        "/api/finai/chat",
+        headers=other_headers,
+        json={"message": "What is my balance?"},
+    )
+    assert other_bal.status_code == 200
+    assert other_bal.json()["grounded_metrics"]["total_liquid_paise"] == 0
+    assert "Laptop Upgrade" not in other_bal.json()["assistant_message"]["content"]
+
+
+def test_finai_groq_primary_gemini_fallback_and_rate_limit_timeout(db_session, monkeypatch):
+    client, user, account, headers = _client_and_user(db_session, monkeypatch)
+    now = datetime.now(timezone.utc)
+    _add_posted_transaction(
+        db_session,
+        user_id=user.id,
+        account_id=account.id,
+        amount_paise=80_000,
+        transaction_type=TransactionType.DEPOSIT,
+        transacted_at=now,
+    )
+    _add_posted_transaction(
+        db_session,
+        user_id=user.id,
+        account_id=account.id,
+        amount_paise=20_000,
+        transaction_type=TransactionType.UPI_PAYMENT,
+        transacted_at=now,
+        category_name="Food",
+    )
+
+    monkeypatch.setenv("FINAI_DISABLE_REMOTE_LLM", "0")
+    monkeypatch.setenv("FINAI_PROVIDER", "groq")
+    monkeypatch.setenv("GROQ_API_KEY", "test-groq-key")
+    monkeypatch.setenv("GROQ_MODEL", "openai/gpt-oss-120b")
+    monkeypatch.setenv("GEMINI_API_KEY", "test-gemini-key")
+    monkeypatch.setenv("GEMINI_MODEL", "gemini-3.8-flash")
+    monkeypatch.setattr(finai, "_GROQ_RATE_LIMIT_UNTIL", 0.0)
+
+    seen_urls: list[str] = []
+    groq_mode = {"mode": "ok"}
+
+    class MockHttpResponse:
+        def __init__(self, body_dict: dict):
+            self._raw = json.dumps(body_dict).encode("utf-8")
+            self.headers = {}
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_):
+            return None
+
+        def read(self):
+            return self._raw
+
+    def mock_urlopen(request, timeout):
+        seen_urls.append(request.full_url)
+        if "api.groq.com" in request.full_url:
+            payload = json.loads(request.data)
+            assert payload["model"] == "openai/gpt-oss-120b"
+            assert payload["reasoning_effort"] == "low"
+            if groq_mode["mode"] == "both_down":
+                raise HTTPError(request.full_url, 503, "Groq down", {}, io.BytesIO(b""))
+            if groq_mode["mode"] == "429":
+                raise HTTPError(request.full_url, 429, "Rate limit", {"Retry-After": "30"}, io.BytesIO(b""))
+            if groq_mode["mode"] == "timeout":
+                raise TimeoutError("timed out")
+            if groq_mode["mode"] == "fabricated":
+                if "tools" in payload:
+                    return MockHttpResponse({
+                        "model": "openai/gpt-oss-120b",
+                        "choices": [{"message": {"content": None, "tool_calls": []}}],
+                        "usage": {"prompt_tokens": 50, "completion_tokens": 10, "total_tokens": 60},
+                    })
+                return MockHttpResponse({
+                    "model": "openai/gpt-oss-120b",
+                    "choices": [{"message": {"content": json.dumps({
+                        "headline": "You spent ₹99,999 this month.",
+                        "explanation": "Fabricated number.",
+                        "action_steps": ["Check ledger."],
+                        "cited_metrics": [{"field": "fake", "value": 99999}],
+                    })}}],
+                    "usage": {"prompt_tokens": 60, "completion_tokens": 20, "total_tokens": 80},
+                })
+            if "tools" in payload:
+                return MockHttpResponse({
+                    "model": "openai/gpt-oss-120b",
+                    "choices": [{"message": {"content": None, "tool_calls": [{
+                        "id": "call_1",
+                        "type": "function",
+                        "function": {"name": "get_monthly_cashflow", "arguments": "{\"month_offset\": 0}"},
+                    }]}}],
+                    "usage": {"prompt_tokens": 80, "completion_tokens": 15, "total_tokens": 95},
+                })
+            if payload.get("response_format") == {"type": "json_object"}:
+                return MockHttpResponse({
+                    "model": "openai/gpt-oss-120b",
+                    "choices": [{"message": {"content": json.dumps({
+                        "headline": "You spent ₹200.00 this month against ₹800.00 in inflows.",
+                        "explanation": "Your net savings are ₹600.00.",
+                        "action_steps": ["Keep tracking Food spending."],
+                        "cited_metrics": [
+                            {"field": "outflow_paise", "value": 20000},
+                            {"field": "inflow_paise", "value": 80000},
+                            {"field": "net_savings_paise", "value": 60000},
+                        ],
+                    })}}],
+                    "usage": {"prompt_tokens": 120, "completion_tokens": 45, "total_tokens": 165},
+                })
+            return MockHttpResponse({
+                "model": "openai/gpt-oss-120b",
+                "choices": [{"message": {"content": "Hey there! How can I help with your finances today?"}}],
+                "usage": {"prompt_tokens": 40, "completion_tokens": 12, "total_tokens": 52},
+            })
+
+        # Gemini secondary mock
+        if groq_mode["mode"] == "both_down":
+            raise HTTPError(request.full_url, 503, "Unavailable", {}, io.BytesIO(b""))
+        payload = json.loads(request.data)
+        if "tools" in payload:
+            return MockHttpResponse({"candidates": [{"content": {"parts": []}}]})
+        return MockHttpResponse({
+            "candidates": [{"content": {"parts": [{"text": json.dumps({
+                "headline": "Your current liquid balance is ₹600.00.",
+                "explanation": "Backed by your FinSight wallet.",
+                "action_steps": ["Keep your reserve steady."],
+                "cited_metrics": [{"field": "total_liquid_paise", "value": 60000}],
+            })}]}}],
+            "usageMetadata": {"promptTokenCount": 90, "candidatesTokenCount": 30, "totalTokenCount": 120},
+        })
+
+    monkeypatch.setattr(finai.urllib.request, "urlopen", mock_urlopen)
+
+    # A. Single-pass greeting on Groq (1 HTTP call only)
+    seen_urls.clear()
+    greet = client.post("/api/finai/chat", headers=headers, json={"message": "Hey, how are you?"})
+    assert greet.status_code == 200
+    assert len(seen_urls) == 1
+    assert "api.groq.com" in seen_urls[0]
+    assert greet.json()["grounded_metrics"]["provider_used"] == "groq"
+    assert greet.json()["grounded_metrics"]["token_usage"]["total_tokens"] == 52
+
+    # B. Two-pass Groq financial query with tool selection and numeric audit
+    seen_urls.clear()
+    cashflow = client.post("/api/finai/chat", headers=headers, json={"message": "How much did I spend this month?"})
+    assert cashflow.status_code == 200
+    c_body = cashflow.json()
+    assert c_body["grounded_metrics"]["provider_used"] == "groq"
+    assert c_body["grounded_metrics"]["synthesis_mode"] == "groq_grounded"
+    assert c_body["grounded_metrics"]["fallback_used"] is False
+    assert c_body["tools_used"] == ["get_monthly_cashflow"]
+    assert "₹200.00" in c_body["assistant_message"]["content"]
+    assert len(seen_urls) == 2
+
+    # C. Fabricated Groq numbers caught by auditor -> falls back cleanly to Gemini
+    groq_mode["mode"] = "fabricated"
+    seen_urls.clear()
+    aud = client.post("/api/finai/chat", headers=headers, json={"message": "What is my balance?"})
+    assert aud.status_code == 200
+    a_body = aud.json()
+    assert a_body["grounded_metrics"]["provider_used"] == "gemini"
+    assert a_body["grounded_metrics"]["synthesis_mode"] == "gemini_grounded"
+    assert "groq_audit_failed" in a_body["grounded_metrics"]["fallback_reason"]
+    assert "99,999" not in a_body["assistant_message"]["content"]
+
+    # D. Groq timeout falls back to Gemini
+    groq_mode["mode"] = "timeout"
+    seen_urls.clear()
+    tout = client.post("/api/finai/chat", headers=headers, json={"message": "What is my balance?"})
+    assert tout.status_code == 200
+    assert tout.json()["grounded_metrics"]["provider_used"] == "gemini"
+    assert "groq_timeout" in tout.json()["grounded_metrics"]["fallback_reason"]
+
+    # E. Groq HTTP 429 triggers Gemini fallback AND sets cooldown for subsequent requests
+    groq_mode["mode"] = "429"
+    seen_urls.clear()
+    rl = client.post("/api/finai/chat", headers=headers, json={"message": "What is my balance?"})
+    assert rl.status_code == 200
+    assert rl.json()["grounded_metrics"]["provider_used"] == "gemini"
+    assert "groq_http_429" in rl.json()["grounded_metrics"]["fallback_reason"]
+    assert any("api.groq.com" in u for u in seen_urls)
+
+    # Next request skips Groq during cooldown without hitting api.groq.com
+    seen_urls.clear()
+    cd = client.post("/api/finai/chat", headers=headers, json={"message": "What is my balance?"})
+    assert cd.status_code == 200
+    assert cd.json()["grounded_metrics"]["provider_used"] == "gemini"
+    assert not any("api.groq.com" in u for u in seen_urls)
+    assert "groq_rate_limit_cooldown" in cd.json()["grounded_metrics"]["fallback_reason"]
+
+    # F. Both providers down -> deterministic fallback
+    groq_mode["mode"] = "both_down"
+    monkeypatch.setattr(finai, "_GROQ_RATE_LIMIT_UNTIL", 0.0)
+    both = client.post("/api/finai/chat", headers=headers, json={"message": "What is my balance?"})
+    assert both.status_code == 200
+    b_body = both.json()
+    assert b_body["grounded_metrics"]["provider_used"] == "deterministic"
+    assert b_body["grounded_metrics"]["synthesis_mode"] == "deterministic_fallback"
+    assert b_body["grounded_metrics"]["fallback_used"] is True
+    assert "₹600.00" in b_body["assistant_message"]["content"]
+    monkeypatch.setattr(finai, "_GROQ_RATE_LIMIT_UNTIL", 0.0)
